@@ -1,5 +1,6 @@
 import React from 'react'
 import Image from 'next/image'
+import Link from 'next/link'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
 import { Container } from '@/components/container'
@@ -14,7 +15,7 @@ export default function SponsorsPage() {
         <Container>
           <h1 className="text-4xl font-bold text-center text-white">Sponsors</h1>
           <p className="text-center mt-2 text-gray-300">
-            This is our 2024-2025 Robotics Executive Board
+            These are our 2025-2026 Robotics Sponsors
           </p>
         </Container>
       </section>
@@ -54,11 +55,16 @@ export default function SponsorsPage() {
           <div className="max-w-2xl mx-auto text-center space-y-6">
             <h2 className="text-3xl font-bold text-white">How to Become a Sponsor</h2>
             <p className="text-gray-300">
-              Click below to view the 2024 - 2025 Team 2554 Sponsorship Packet
+              Click below to view the 2025 - 2026 Team 2554 Sponsorship Packet
             </p>
-            <Button className="bg-green-700 hover:bg-green-800 text-white">
-              2024 - 2025 Team 2554 Sponsorship Packet
-            </Button>
+            <Link 
+              href="https://drive.google.com/file/d/1M03mSDGwLQENxz_oKAIUJEUfwoqdf22G/view?usp=sharing"
+              target="_blank"
+            >
+              <Button className="bg-green-700 hover:bg-green-800 text-white">
+                2025 - 2026 Team 2554 Sponsorship Packet
+              </Button>
+            </Link>
           </div>
         </Container>
       </section>
