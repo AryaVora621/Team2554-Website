@@ -1,19 +1,29 @@
-import { Button } from "@/components/ui/button"
+import { Nav } from "@/components/site/Nav"
+import { Hero } from "@/components/site/Hero"
+import { About } from "@/components/site/About"
+import { Season } from "@/components/site/Season"
+import { Events } from "@/components/site/Events"
+import { Team } from "@/components/site/Team"
+import { Sponsors } from "@/components/site/Sponsors"
+import { Press } from "@/components/site/Press"
+import { Join } from "@/components/site/Join"
+import { Footer } from "@/components/site/Footer"
 
 export function App() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="font-mono text-xs text-muted-foreground">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
+    <div className="min-h-svh">
+      <Nav />
+      <main>
+        <Hero />
+        <About />
+        <Season />
+        <Events />
+        <Team />
+        <Sponsors />
+        <Press />
+        <Join />
+      </main>
+      <Footer />
     </div>
   )
 }

@@ -131,3 +131,225 @@
     @apply font-sans;
     }
 }
+
+/* ──────────────────────────────────────────────────────────────
+   Linear-clean design layer — premium, restrained.
+   One accent, one glow, one texture. Hairlines over shadows.
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  --hairline: var(--border);
+}
+
+/* Finer hairline + slightly deeper surface in dark */
+.dark {
+  --card: oklch(0.185 0 0);
+  --border: oklch(1 0 0 / 8%);
+}
+
+/* Display headings: tight tracking */
+.text-display {
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+  font-weight: 600;
+}
+.section-title {
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* Eyebrow / mono metadata label — the signature "designed" tell */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-weight: 500;
+  color: var(--muted-foreground);
+}
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* The one glow (hero only) */
+.hero-glow {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 9999px;
+  filter: blur(90px);
+  background: color-mix(in oklch, var(--primary) 50%, transparent);
+  opacity: 0.16;
+}
+
+/* The one texture: a faint grid, masked to fade (hero only) */
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 90% 65% at 15% 0%, #000 25%, transparent 78%);
+          mask-image: radial-gradient(ellipse 90% 65% at 15% 0%, #000 25%, transparent 78%);
+  opacity: 0.6;
+}
+
+/* Oversized outlined team-number anchor */
+.numeral-ghost {
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--border);
+  user-select: none;
+}
+
+/* The single entrance animation (hero, once). Reduced-motion disables it. */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.hero-rise > * {
+  animation: hero-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.hero-rise > *:nth-child(1) { animation-delay: 0ms; }
+.hero-rise > *:nth-child(2) { animation-delay: 60ms; }
+.hero-rise > *:nth-child(3) { animation-delay: 120ms; }
+.hero-rise > *:nth-child(4) { animation-delay: 180ms; }
+.hero-rise > *:nth-child(5) { animation-delay: 240ms; }
+
+/* Quiet row hover for list/table rows */
+.row-hover {
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.row-hover:hover {
+  background-color: color-mix(in oklch, var(--foreground) 3%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-rise > * { animation: none; }
+}
+
+/* ──────────────────────────────────────────────────────────────
+   Color-per-category + images + motion
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+  --c-green:  oklch(0.74 0.17 150);
+  --c-blue:   oklch(0.70 0.15 240);
+  --c-amber:  oklch(0.80 0.14 75);
+  --c-violet: oklch(0.70 0.18 300);
+  --c-rose:   oklch(0.71 0.19 12);
+  --c-cyan:   oklch(0.78 0.12 200);
+}
+
+/* Brighter, more "penetrating" accent in dark; dark text on the accent. */
+.dark {
+  --primary: oklch(0.64 0.16 152);
+  --primary-foreground: oklch(0.16 0 0);
+}
+
+/* Per-item accent — set --accent inline, e.g. style={{ '--accent': 'var(--c-blue)' }} */
+.accent-text { color: var(--accent, var(--primary)); }
+.accent-border { border-color: color-mix(in oklch, var(--accent, var(--primary)) 45%, var(--border)); }
+.dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: var(--accent, var(--primary));
+  box-shadow: 0 0 12px -1px color-mix(in oklch, var(--accent, var(--primary)) 70%, transparent);
+}
+.tint { background: color-mix(in oklch, var(--accent, var(--primary)) 13%, transparent); }
+.chip {
+  color: color-mix(in oklch, var(--accent, var(--primary)) 75%, var(--foreground));
+  background: color-mix(in oklch, var(--accent, var(--primary)) 12%, transparent);
+  border: 1px solid color-mix(in oklch, var(--accent, var(--primary)) 26%, transparent);
+}
+
+/* Image placeholder slot — tinted by --accent; swap for a real <img> later. */
+.img-slot {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 120% at 25% 15%,
+      color-mix(in oklch, var(--accent, var(--primary)) 26%, transparent),
+      transparent 60%),
+    linear-gradient(150deg,
+      color-mix(in oklch, var(--accent, var(--primary)) 10%, var(--card)),
+      var(--card));
+  border: 1px solid var(--border);
+}
+.img-slot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(to right, var(--border) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
+  background-size: 28px 28px;
+  opacity: 0.25;
+  pointer-events: none;
+}
+.img-slot > img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Scroll reveal (subtle) */
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+}
+.reveal.in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Hover lift for image cards, tinted by --accent */
+.lift {
+  transition:
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.lift:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in oklch, var(--accent, var(--primary)) 55%, var(--border));
+  box-shadow: 0 16px 44px -20px color-mix(in oklch, var(--accent, var(--primary)) 60%, transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .lift:hover { transform: none; }
+}
+
+/* Hero color-forward accents */
+.numeral-fill {
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  background: linear-gradient(
+    145deg,
+    var(--c-green) 0%,
+    var(--c-cyan) 38%,
+    var(--c-blue) 68%,
+    var(--c-violet) 100%
+  );
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+.text-vivid {
+  background: linear-gradient(100deg, var(--c-green), var(--c-cyan) 90%);
+  -webkit-background-clip: text;
+          background-clip: text;
+  color: transparent;
+}
