@@ -149,32 +149,61 @@ export const board: {
   },
 ]
 
-export const sponsors: { name: string; blurb: string; logo?: string }[] = [
+/**
+ * `logoInvert` handles mixed-polarity source art. These logos ship with
+ * baked-in backgrounds: most are dark marks on white, one is a dark mark
+ * on transparency, one is light-on-red. Inverting the dark-on-light ones
+ * turns their background near-black (so it vanishes into the page) and
+ * their mark light. Set it per logo — there is no filter that is correct
+ * for all of them at once.
+ */
+export const sponsors: {
+  name: string
+  blurb: string
+  logo?: string
+  logoInvert?: boolean
+}[] = [
   {
     name: "Optimum",
     blurb: "Cost-effective, reliable internet and television services across the U.S.",
+    logo: "/sponsors/optimum.png",
+    logoInvert: true,
   },
   {
     name: "Hack Club",
     blurb: "A global community of students who build projects and learn to code together.",
+    logo: "/sponsors/hack-club.png",
   },
   {
     name: "GradeScout",
     blurb: "A startup app that helps students stay on top of grades and assignments.",
+    logo: "/sponsors/gradescout.png",
+    logoInvert: true,
   },
   {
     name: "Kasa Baella Realty",
     blurb:
       "A real estate agency serving Edison, Colonia, Metuchen, Woodbridge, and Piscataway.",
+    logo: "/sponsors/kasa-bella-realty.png",
+    logoInvert: true,
   },
   {
     name: "Electronic Technology Society of NJ",
     blurb:
       "Members share an interest in electronics through workshops, seminars, and community projects.",
+    logo: "/sponsors/etsnj.png",
+    logoInvert: true,
   },
   {
     name: "168 Hibachi Grill Inc.",
     blurb: "Local hibachi restaurant supporting the Warhawks.",
+  },
+  {
+    name: "EMS Marcon",
+    blurb: "A proud supporter of Team 2554.",
+    // Source art is a photo collage, not a logo — it cannot read at 28px
+    // in monochrome. Falls back to the set name until a real mark exists.
+    // logo: "/sponsors/ems-marcon.png",
   },
   {
     name: "ValueMate",
@@ -197,34 +226,34 @@ export const press: { title: string; outlet: string; image?: string }[] = [
   },
 ]
 
-// ── Color-per-category ──────────────────────────────────────────
-// Each subteam / board group carries its own hue. Used for dots,
-// chips, image tints, rails, and hover accents.
-export const categoryColor: Record<string, string> = {
-  Mechanical: "var(--c-green)",
-  Electrical: "var(--c-blue)",
-  Programming: "var(--c-amber)",
-  Operations: "var(--c-violet)",
-  Leadership: "var(--c-rose)",
-}
+// ─────────────────────────────────────────────────────────────
+// Robot spec sheet — the hero cards read from here.
+//
+// ⚠ PLACEHOLDER VALUES. Replace every number below with the real
+// machine's figures. Nothing here needs an external lookup — the
+// team built the robot, so these are all known internally.
+// Tracked as E11 in the design doc.
+// ─────────────────────────────────────────────────────────────
 
-// Section header hues (the numbered eyebrow + rail per section).
-export const sectionColor = {
-  about: "var(--c-green)",
-  season: "var(--c-amber)",
-  events: "var(--c-cyan)",
-  team: "var(--c-blue)",
-  sponsors: "var(--c-violet)",
-  press: "var(--c-rose)",
-  contact: "var(--c-green)",
+export const robot = {
+  drivetrain: { type: "Swerve", modules: 4, of: 8, topSpeed: "16.2 ft/s" },
+  weight: { lb: 118, limitLb: 125 },
+  cycle: { sec: 4.8, deltaSec: -1.2, history: [92, 80, 71, 60, 50, 39] },
+  code: { lines: 14208, language: "Java", trend: [58, 52, 44, 40, 26, 18, 6] },
+  board: { members: 21, groups: 5 },
 } as const
 
-// Rotating hues for per-item accents (events, press, sponsors).
-export const hueCycle = [
-  "var(--c-green)",
-  "var(--c-blue)",
-  "var(--c-amber)",
-  "var(--c-violet)",
-  "var(--c-rose)",
-  "var(--c-cyan)",
-]
+// ─────────────────────────────────────────────────────────────
+// Section accents. One green family, separated by lightness.
+// Used ONLY on the index numeral, its rule, and small marks.
+// ─────────────────────────────────────────────────────────────
+
+export const sectionColor = {
+  about: "var(--c-about)",
+  season: "var(--c-season)",
+  events: "var(--c-events)",
+  team: "var(--c-team)",
+  sponsors: "var(--c-sponsors)",
+  press: "var(--c-press)",
+  contact: "var(--c-contact)",
+} as const

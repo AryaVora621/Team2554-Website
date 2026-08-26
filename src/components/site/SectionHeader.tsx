@@ -9,11 +9,22 @@ type SectionHeaderProps = {
   title: React.ReactNode
   description?: React.ReactNode
   action?: React.ReactNode
-  /** Section hue, e.g. "var(--c-blue)". */
+  /** Section hue, e.g. sectionColor.about. Colours the index + rule only. */
   accent?: string
   className?: string
 }
 
+/**
+ * Section masthead.
+ *
+ *   01 ──── ABOUT THE TEAM        <- index + rule take the section hue
+ *   Four subteams, one robot.     <- title stays foreground
+ *   Supporting line.              <- body stays muted
+ *
+ * The accent is deliberately confined to the index numeral and the short
+ * rule. Title and body never take it — the hue marks WHERE you are, it
+ * does not decorate the content.
+ */
 export function SectionHeader({
   index,
   eyebrow,
@@ -31,17 +42,12 @@ export function SectionHeader({
       <Reveal className="max-w-2xl">
         <p className="eyebrow flex items-center gap-2.5">
           <span className="accent-text font-semibold">{index}</span>
-          <span
-            className="h-px w-6"
-            style={{ background: accent ?? "var(--primary)" }}
-          />
+          <span className="accent-rule h-px w-6" />
           {eyebrow}
         </p>
-        <h2 className="section-title mt-4 text-3xl font-semibold text-balance sm:text-4xl">
-          {title}
-        </h2>
+        <h2 className="section-title mt-4 text-3xl sm:text-4xl">{title}</h2>
         {description ? (
-          <p className="mt-4 text-muted-foreground text-pretty">{description}</p>
+          <p className="text-muted-foreground mt-4 text-pretty">{description}</p>
         ) : null}
       </Reveal>
       {action ? <Reveal delay={80} className="shrink-0">{action}</Reveal> : null}

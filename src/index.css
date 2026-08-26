@@ -8,6 +8,8 @@
 @theme inline {
     --font-heading: var(--font-sans);
     --font-sans: 'Inter Variable', sans-serif;
+    --color-up: var(--up);
+    --color-down: var(--down);
     --color-sidebar-ring: var(--sidebar-ring);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -48,73 +50,67 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-:root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.145 0 0);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.527 0.154 150.069);
-    --primary-foreground: oklch(0.982 0.018 155.826);
-    --secondary: oklch(0.967 0.001 286.375);
-    --secondary-foreground: oklch(0.21 0.006 285.885);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
-    --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.708 0 0);
-    --chart-1: oklch(0.845 0.143 164.978);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.596 0.145 163.225);
-    --chart-4: oklch(0.508 0.118 165.612);
-    --chart-5: oklch(0.432 0.095 166.913);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.985 0 0);
-    --sidebar-foreground: oklch(0.145 0 0);
-    --sidebar-primary: oklch(0.627 0.194 149.214);
-    --sidebar-primary-foreground: oklch(0.982 0.018 155.826);
-    --sidebar-accent: oklch(0.97 0 0);
-    --sidebar-accent-foreground: oklch(0.205 0 0);
-    --sidebar-border: oklch(0.922 0 0);
-    --sidebar-ring: oklch(0.708 0 0);
-}
+/* ──────────────────────────────────────────────────────────────
+   Schematic Monochrome — the only theme.
+   There is no light mode. See DESIGN.md.
 
-.dark {
+   Contrast, measured (WCAG, sRGB), all AA for body text:
+     foreground       #fafafa   18.96 : 1 on bg
+     muted-foreground #989898    6.87 : 1
+     ring             #808080    5.01 : 1
+     up               #55c975    9.47 : 1
+     down             #f75c61    6.29 : 1
+   card vs background is 1.06 : 1 — surfaces have almost no
+   luminance separation, so a Panel's border is LOAD-BEARING.
+   A borderless panel does not look flat, it disappears.
+   ────────────────────────────────────────────────────────────── */
+
+:root, .dark {
     --background: oklch(0.145 0 0);
     --foreground: oklch(0.985 0 0);
-    --card: oklch(0.205 0 0);
+    --card: oklch(0.185 0 0);
     --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.205 0 0);
+    --popover: oklch(0.185 0 0);
     --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.448 0.119 151.328);
-    --primary-foreground: oklch(0.982 0.018 155.826);
-    --secondary: oklch(0.274 0.006 286.033);
+    --primary: oklch(0.97 0 0);
+    --primary-foreground: oklch(0.16 0 0);
+    --secondary: oklch(0.24 0 0);
     --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
+    --muted: oklch(0.24 0 0);
+    --muted-foreground: oklch(0.68 0 0);
+    --accent: oklch(0.24 0 0);
     --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.704 0.191 22.216);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 15%);
-    --ring: oklch(0.556 0 0);
-    --chart-1: oklch(0.845 0.143 164.978);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.596 0.145 163.225);
-    --chart-4: oklch(0.508 0.118 165.612);
-    --chart-5: oklch(0.432 0.095 166.913);
-    --sidebar: oklch(0.205 0 0);
+    --destructive: oklch(0.68 0.19 22);
+    --border: oklch(1 0 0 / 8%);
+    --input: oklch(1 0 0 / 12%);
+    --ring: oklch(0.60 0 0);
+
+    /* Semantic colour. The ONLY chroma that ships.
+       Never the sole signal for a state — always paired with a
+       sign or an arrow glyph. */
+    --up: oklch(0.75 0.16 150);
+    --down: oklch(0.68 0.19 22);
+    --amber: oklch(0.80 0.14 75);
+
+    /* Reserved: one accent slot for the Warhawks colour, added
+       later, meaning-bearing only. See TODOS.md. */
+
+    --chart-1: oklch(0.95 0 0);
+    --chart-2: oklch(0.82 0 0);
+    --chart-3: oklch(0.68 0 0);
+    --chart-4: oklch(0.54 0 0);
+    --chart-5: oklch(0.40 0 0);
+    --radius: 0.75rem;
+    --sidebar: oklch(0.185 0 0);
     --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.723 0.219 149.579);
-    --sidebar-primary-foreground: oklch(0.982 0.018 155.826);
-    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-primary: oklch(0.97 0 0);
+    --sidebar-primary-foreground: oklch(0.16 0 0);
+    --sidebar-accent: oklch(0.24 0 0);
     --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.556 0 0);
+    --sidebar-border: oklch(1 0 0 / 8%);
+    --sidebar-ring: oklch(0.60 0 0);
+
+    --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 @layer base {
@@ -132,39 +128,27 @@
     }
 }
 
-/* ──────────────────────────────────────────────────────────────
-   Linear-clean design layer — premium, restrained.
-   One accent, one glow, one texture. Hairlines over shadows.
-   ────────────────────────────────────────────────────────────── */
+/* ── Type roles ──────────────────────────────────────────────── */
 
-:root {
-  --font-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
-  --hairline: var(--border);
-}
-
-/* Finer hairline + slightly deeper surface in dark */
-.dark {
-  --card: oklch(0.185 0 0);
-  --border: oklch(1 0 0 / 8%);
-}
-
-/* Display headings: tight tracking */
 .text-display {
-  letter-spacing: -0.03em;
-  line-height: 1.02;
-  font-weight: 600;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+  font-weight: 800;
+  text-transform: uppercase;
 }
 .section-title {
   letter-spacing: -0.02em;
-  line-height: 1.1;
+  line-height: 1.15;
+  font-weight: 700;
 }
 
-/* Eyebrow / mono metadata label — the signature "designed" tell */
+/* Mono metadata — eyebrows, labels, the title block. The single
+   biggest "designed" tell in the system. */
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: 0.6875rem;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.16em;
   font-weight: 500;
   color: var(--muted-foreground);
 }
@@ -172,44 +156,17 @@
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
+.tabular { font-variant-numeric: tabular-nums; }
 
-/* The one glow (hero only) */
-.hero-glow {
-  position: absolute;
-  pointer-events: none;
-  border-radius: 9999px;
-  filter: blur(90px);
-  background: color-mix(in oklch, var(--primary) 50%, transparent);
-  opacity: 0.16;
-}
+/* Two-tone headline emphasis. The DISTINCTIVE word takes
+   foreground; the generic word takes this. Never inverted. */
+.dim { color: oklch(0.46 0 0); }
 
-/* The one texture: a faint grid, masked to fade (hero only) */
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 64px 64px;
-  -webkit-mask-image: radial-gradient(ellipse 90% 65% at 15% 0%, #000 25%, transparent 78%);
-          mask-image: radial-gradient(ellipse 90% 65% at 15% 0%, #000 25%, transparent 78%);
-  opacity: 0.6;
-}
+/* ── Motion ──────────────────────────────────────────────────── */
 
-/* Oversized outlined team-number anchor */
-.numeral-ghost {
-  font-weight: 700;
-  letter-spacing: -0.04em;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--border);
-  user-select: none;
-}
-
-/* The single entrance animation (hero, once). Reduced-motion disables it. */
 @keyframes hero-rise {
   from { opacity: 0; transform: translateY(12px); }
-  to   { opacity: 1; transform: translateY(0); }
+  to   { opacity: 1; transform: none; }
 }
 .hero-rise > * {
   animation: hero-rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -220,7 +177,6 @@
 .hero-rise > *:nth-child(4) { animation-delay: 180ms; }
 .hero-rise > *:nth-child(5) { animation-delay: 240ms; }
 
-/* Quiet row hover for list/table rows */
 .row-hover {
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
@@ -228,84 +184,15 @@
   background-color: color-mix(in oklch, var(--foreground) 3%, transparent);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .hero-rise > * { animation: none; }
-}
-
-/* ──────────────────────────────────────────────────────────────
-   Color-per-category + images + motion
-   ────────────────────────────────────────────────────────────── */
-
-:root {
-  --c-green:  oklch(0.74 0.17 150);
-  --c-blue:   oklch(0.70 0.15 240);
-  --c-amber:  oklch(0.80 0.14 75);
-  --c-violet: oklch(0.70 0.18 300);
-  --c-rose:   oklch(0.71 0.19 12);
-  --c-cyan:   oklch(0.78 0.12 200);
-}
-
-/* Brighter, more "penetrating" accent in dark; dark text on the accent. */
-.dark {
-  --primary: oklch(0.64 0.16 152);
-  --primary-foreground: oklch(0.16 0 0);
-}
-
-/* Per-item accent — set --accent inline, e.g. style={{ '--accent': 'var(--c-blue)' }} */
-.accent-text { color: var(--accent, var(--primary)); }
-.accent-border { border-color: color-mix(in oklch, var(--accent, var(--primary)) 45%, var(--border)); }
-.dot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 9999px;
-  background: var(--accent, var(--primary));
-  box-shadow: 0 0 12px -1px color-mix(in oklch, var(--accent, var(--primary)) 70%, transparent);
-}
-.tint { background: color-mix(in oklch, var(--accent, var(--primary)) 13%, transparent); }
-.chip {
-  color: color-mix(in oklch, var(--accent, var(--primary)) 75%, var(--foreground));
-  background: color-mix(in oklch, var(--accent, var(--primary)) 12%, transparent);
-  border: 1px solid color-mix(in oklch, var(--accent, var(--primary)) 26%, transparent);
-}
-
-/* Image placeholder slot — tinted by --accent; swap for a real <img> later. */
-.img-slot {
-  position: relative;
-  overflow: hidden;
-  background:
-    radial-gradient(120% 120% at 25% 15%,
-      color-mix(in oklch, var(--accent, var(--primary)) 26%, transparent),
-      transparent 60%),
-    linear-gradient(150deg,
-      color-mix(in oklch, var(--accent, var(--primary)) 10%, var(--card)),
-      var(--card));
-  border: 1px solid var(--border);
-}
-.img-slot::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, var(--border) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--border) 1px, transparent 1px);
-  background-size: 28px 28px;
-  opacity: 0.25;
-  pointer-events: none;
-}
-.img-slot > img {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  width: 100%;
-  object-fit: cover;
-}
-
-/* Scroll reveal (subtle) */
-.reveal {
+/* Scroll reveal. Only hides once JS has confirmed it can reveal
+   again — see Reveal.tsx. Without the .reveal-armed gate the
+   content stays invisible forever for print, crawlers, and
+   screenshots, which is what the live site does today. */
+.reveal-armed .reveal {
   opacity: 0;
   transform: translateY(14px);
 }
-.reveal.in {
+.reveal-armed .reveal.in {
   opacity: 1;
   transform: none;
   transition:
@@ -313,43 +200,77 @@
     transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Hover lift for image cards, tinted by --accent */
-.lift {
-  transition:
-    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
-}
-.lift:hover {
-  transform: translateY(-4px);
-  border-color: color-mix(in oklch, var(--accent, var(--primary)) 55%, var(--border));
-  box-shadow: 0 16px 44px -20px color-mix(in oklch, var(--accent, var(--primary)) 60%, transparent);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .reveal { opacity: 1; transform: none; transition: none; }
-  .lift:hover { transform: none; }
+  .hero-rise > * { animation: none; }
+  .reveal-armed .reveal { opacity: 1; transform: none; transition: none; }
 }
 
-/* Hero color-forward accents */
-.numeral-fill {
+/* Sponsor marquee. The track is rendered twice; travelling exactly -50%
+   lands the clone where the original began, so the loop is seamless. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── Section accents ─────────────────────────────────────────────
+   One hue FAMILY, not six unrelated colours. Every section is a green,
+   separated by lightness and a small hue drift (140-168) so they read as
+   a ladder rather than a rainbow — and green is the team's own accent.
+
+   Lightness stays at 0.70 or above so every shade clears AA on
+   --background. Measured ratios, darkest first:
+     team 7.87 · events 9.50 · press 10.16 · season/contact 11.28
+     sponsors 12.49 · about 13.64
+
+   Where they are allowed: the section index numeral, the rule beside it,
+   and small marks (dots, chips, tags). NEVER a fill, a gradient, or a
+   large surface.
+   ────────────────────────────────────────────────────────────── */
+
+:root {
+  --c-about:    oklch(0.86 0.14 158);
+  --c-season:   oklch(0.80 0.17 150);
+  --c-events:   oklch(0.75 0.16 155);
+  --c-team:     oklch(0.70 0.15 150);
+  --c-sponsors: oklch(0.83 0.16 160);
+  --c-press:    oklch(0.77 0.17 146);
+  --c-contact:  oklch(0.80 0.17 150);
+}
+
+/* Set --accent on a section root; these read it. Falls back to neutral
+   so any component still works standalone. */
+.accent-text   { color: var(--accent, var(--primary)); }
+.accent-rule   { background: var(--accent, var(--border)); }
+.accent-dot {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--accent, var(--muted-foreground));
+}
+.accent-chip {
+  color: color-mix(in oklch, var(--accent, var(--foreground)) 78%, var(--foreground));
+  background: color-mix(in oklch, var(--accent, var(--foreground)) 11%, transparent);
+  border: 1px solid color-mix(in oklch, var(--accent, var(--foreground)) 24%, transparent);
+}
+
+/* Oversized outlined team numeral (footer). Stroke only, no fill — a
+   solid numeral at that size would dominate the footer.
+   NOTE: this class was in use by Footer.tsx while its definition had
+   been deleted, so the numeral silently rendered as plain body text. */
+.numeral-ghost {
   font-weight: 800;
   letter-spacing: -0.04em;
-  background: linear-gradient(
-    145deg,
-    var(--c-green) 0%,
-    var(--c-cyan) 38%,
-    var(--c-blue) 68%,
-    var(--c-violet) 100%
-  );
-  -webkit-background-clip: text;
-          background-clip: text;
   color: transparent;
+  -webkit-text-stroke: 1.5px color-mix(in oklch, var(--c-season) 60%, transparent);
   user-select: none;
 }
-.text-vivid {
-  background: linear-gradient(100deg, var(--c-green), var(--c-cyan) 90%);
-  -webkit-background-clip: text;
-          background-clip: text;
-  color: transparent;
+
+/* Solid green action. Dark label, because white on this green measures
+   1.68:1 and fails badly — dark text measures 11.07:1. */
+.btn-green {
+  background-color: var(--c-season);
+  color: oklch(0.16 0 0);
+}
+.btn-green:hover:not(:disabled) {
+  background-color: oklch(0.85 0.17 150);
 }

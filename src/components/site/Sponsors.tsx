@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { ImageSlot } from "@/components/site/ImageSlot"
 import { Reveal } from "@/components/site/Reveal"
 import { SectionHeader } from "@/components/site/SectionHeader"
-import { hueCycle, sectionColor, sponsors, team } from "@/data/site"
+import { sectionColor, sponsors, team } from "@/data/site"
 
 function monogram(name: string) {
   return name
@@ -20,36 +20,37 @@ function monogram(name: string) {
 
 export function Sponsors() {
   return (
-    <section id="sponsors" className="border-b">
+    <section id="sponsors" className="border-b"
+      style={{ ["--accent"]: sectionColor.sponsors } as React.CSSProperties}
+    >
       <div className="mx-auto w-full max-w-6xl px-6 py-24 sm:py-32">
         <SectionHeader
           index="05"
           eyebrow="Our sponsors"
-          accent={sectionColor.sponsors}
           title="Powered by our supporters."
           description="Every bolt, battery, and competition entry is made possible by our 2025–2026 sponsors and community."
         />
 
         <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {sponsors.map((s, i) => {
-            const accent = hueCycle[i % hueCycle.length]
             return (
               <Reveal key={s.name} delay={i * 60}>
                 <div
-                  className="lift flex h-full flex-col rounded-2xl border p-6"
-                  style={{ ["--accent"]: accent } as React.CSSProperties}
+                  className="row-hover flex h-full flex-col rounded-2xl border p-6"
                 >
                   <div className="flex items-center gap-4">
                     <ImageSlot
                       src={s.logo}
                       alt={s.name}
-                      accent={accent}
                       aspect="aspect-square"
                       rounded="rounded-lg"
                       className="size-14 shrink-0"
                       label={monogram(s.name)}
                     />
-                    <h3 className="text-lg font-semibold tracking-tight">{s.name}</h3>
+                    <h3 className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+                      <span className="accent-dot shrink-0" />
+                      {s.name}
+                    </h3>
                   </div>
                   <p className="mt-4 text-sm text-muted-foreground text-pretty">{s.blurb}</p>
                 </div>
@@ -61,7 +62,10 @@ export function Sponsors() {
         <Reveal className="mt-8">
           <div className="flex flex-col items-start justify-between gap-5 border-t pt-8 sm:flex-row sm:items-center">
             <div>
-              <p className="text-lg font-semibold tracking-tight">Want to see your logo here?</p>
+              <p className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
+                <span className="accent-dot shrink-0" />
+                Want to see your logo here?
+              </p>
               <p className="mt-1 text-sm text-muted-foreground text-pretty">
                 View the 2025–2026 Team 2554 sponsorship packet and help power the next
                 generation of engineers.

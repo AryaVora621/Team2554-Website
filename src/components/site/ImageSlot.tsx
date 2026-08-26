@@ -1,50 +1,55 @@
 import * as React from "react"
-import { ImagePlus } from "lucide-react"
 
 import { cn } from "@/lib/utils"
 
 type ImageSlotProps = {
-  /** Provide a URL/import to show a real image; omit to show the placeholder. */
+  /** Provide a URL to show a real image; omit for the hairline placeholder. */
   src?: string
   alt?: string
-  /** Accent color, e.g. "var(--c-blue)". Falls back to the brand accent. */
-  accent?: string
   /** e.g. "aspect-square", "aspect-video", "aspect-[3/4]". */
   aspect?: string
-  /** Big glyph shown centered on the placeholder (initials, etc.). */
+  /** Fixed-width mono monogram shown when there is no image. */
   label?: React.ReactNode
-  /** Small icon element for the placeholder (defaults to ImagePlus). */
-  icon?: React.ReactNode
   rounded?: string
   className?: string
 }
 
 /**
- * A place to drop an image later. With `src` it renders the photo; without it,
- * a tinted, on-brand placeholder that still looks intentional.
+ * A framed image slot. Hairline border, no tint, no gradient.
+ *
+ * width/height are set explicitly so a lazy-loaded image cannot shift
+ * layout as it arrives — the aspect class reserves the box, and the
+ * intrinsic attributes stop the browser guessing before load.
  */
 export function ImageSlot({
   src,
   alt = "",
-  accent,
   aspect = "aspect-video",
   label,
-  icon,
   rounded = "rounded-xl",
   className,
 }: ImageSlotProps) {
   return (
     <div
-      className={cn("img-slot flex items-center justify-center", aspect, rounded, className)}
-      style={accent ? ({ ["--accent"]: accent } as React.CSSProperties) : undefined}
+      className={cn(
+        "bg-card relative flex items-center justify-center overflow-hidden border",
+        aspect,
+        rounded,
+        className
+      )}
     >
       {src ? (
-        <img src={src} alt={alt} loading="lazy" />
+        <img
+          src={src}
+          alt={alt}
+          loading="lazy"
+          width={640}
+          height={640}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
       ) : label ? (
-        <span className="relative mono text-2xl font-semibold accent-text">{label}</span>
-      ) : (
-        <span className="relative accent-text opacity-80">{icon ?? <ImagePlus className="size-6" />}</span>
-      )}
+        <span className="mono accent-text text-2xl font-semibold opacity-80">{label}</span>
+      ) : null}
     </div>
   )
 }

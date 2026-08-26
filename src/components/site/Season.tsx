@@ -1,15 +1,17 @@
+import * as React from "react"
 import { Reveal } from "@/components/site/Reveal"
 import { SectionHeader } from "@/components/site/SectionHeader"
 import { season, sectionColor } from "@/data/site"
 
 export function Season() {
   return (
-    <section id="season" className="border-b">
+    <section id="season" className="border-b"
+      style={{ ["--accent"]: sectionColor.season } as React.CSSProperties}
+    >
       <div className="mx-auto w-full max-w-6xl px-6 py-24 sm:py-32">
         <SectionHeader
           index="02"
           eyebrow="Current season"
-          accent={sectionColor.season}
           title={`The ${season.year} challenge`}
           description="Each January, FIRST reveals a brand-new game. Here's what we're building toward."
         />

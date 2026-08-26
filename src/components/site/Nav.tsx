@@ -35,7 +35,7 @@ export function Nav() {
           <span className="eyebrow text-[0.7rem]">2554</span>
         </a>
 
-        <nav className="ml-auto hidden items-center gap-7 md:flex">
+        <nav className="ml-auto hidden items-center gap-7 lg:flex">
           {nav.map((item, i) => (
             <a
               key={item.href}
@@ -53,7 +53,7 @@ export function Nav() {
           </Button>
         </nav>
 
-        <div className="ml-auto md:hidden">
+        <div className="ml-auto lg:hidden">
           <Sheet>
             <SheetTrigger render={<Button variant="ghost" size="icon" aria-label="Open menu" />}>
               <Menu />

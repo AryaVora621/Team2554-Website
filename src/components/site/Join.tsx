@@ -33,12 +33,13 @@ export function Join() {
   ]
 
   return (
-    <section id="contact" className="border-b">
+    <section id="contact" className="border-b"
+      style={{ ["--accent"]: sectionColor.contact } as React.CSSProperties}
+    >
       <div className="mx-auto w-full max-w-6xl px-6 py-24 sm:py-32">
         <SectionHeader
           index="07"
           eyebrow="Get involved"
-          accent={sectionColor.contact}
           title="Say hello to the Warhawks."
           description="Students, mentors, and future sponsors are always welcome. Reach out and we'll get back to you."
         />
@@ -135,7 +136,7 @@ export function Join() {
                   required
                 />
               </div>
-              <Button type="submit" disabled={status === "submitting"}>
+              <Button type="submit" className="btn-green" disabled={status === "submitting"}>
                 {status === "submitting" ? (
                   <>
                     <Loader2 className="animate-spin" />
