@@ -107,7 +107,7 @@ const cards = [
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden border-b">
+    <section id="top" className="relative overflow-hidden border-b">
       <div className="relative min-h-[38rem] py-20 lg:flex lg:items-center lg:justify-center">
         {/*
           Card layer is a SIBLING of the text container, not a child.

@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/sheet"
 import { cn } from "@/lib/utils"
 import { nav } from "@/data/site"
+import warhawksLogo from "../../../images/Warhawks.png"
 
 export function Nav() {
   const [scrolled, setScrolled] = React.useState(false)
@@ -30,8 +31,12 @@ export function Nav() {
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-6">
-        <a href="#top" className="flex items-baseline gap-2">
-          <span className="font-semibold tracking-tight">The Warhawks</span>
+        <a href="#top" className="flex shrink-0 items-center gap-2">
+          <img
+            src={warhawksLogo}
+            alt="The Warhawks"
+            className="h-10 w-auto object-contain"
+          />
           <span className="eyebrow text-[0.7rem]">2554</span>
         </a>
 

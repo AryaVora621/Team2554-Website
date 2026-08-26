@@ -3,6 +3,12 @@
 // Sourced from jpsrobotics2554.org. Edit here to update the site.
 // ─────────────────────────────────────────────────────────────
 
+import dodStemImage from "../../images/DoD STEM Sponsors Student Innovators Through FIRST Robotics.webp"
+import hackJpsImage from "../../images/HackJPS.jpeg"
+import senatorDiegnanImage from "../../images/Office of Senator Patrick Diegnan.png"
+import stemDayImage from "../../images/StemDay.jpg"
+import visualEyesImage from "../../images/VisualEyes.png"
+
 export const team = {
   number: "2554",
   name: "The Warhawks",
@@ -81,12 +87,14 @@ export const events: {
     name: "JPS STEM Day",
     blurb:
       "Explore the exciting world of STEM through interactive demonstrations and hands-on activities.",
+    image: stemDayImage,
   },
   {
     name: "Hack.JPS '25",
     blurb:
       "Our annual hackathon where students collaborate and innovate to solve real-world problems.",
     href: "https://hackjps.org",
+    image: hackJpsImage,
   },
   {
     name: "Video Game Night",
@@ -215,14 +223,17 @@ export const press: { title: string; outlet: string; image?: string }[] = [
   {
     title: "'First' Team 'WarHawks' Creates Device To Help Aid The Blind",
     outlet: "Cheddar News",
+    image: visualEyesImage,
   },
   {
     title: "Award-winning J.P. Stevens High School FIRST Robotics team honored",
     outlet: "Office of Senator Patrick Diegnan",
+    image: senatorDiegnanImage,
   },
   {
     title: "DoD STEM Sponsors Student Innovators Through FIRST Robotics",
     outlet: "Department of Defense STEM",
+    image: dodStemImage,
   },
 ]
 

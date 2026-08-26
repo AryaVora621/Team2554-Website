@@ -27,6 +27,7 @@ function EventCard({
     >
       <ImageSlot
         src={e.image}
+        alt={e.image ? `${e.name} event` : ""}
         aspect={featured ? "aspect-video sm:aspect-auto sm:w-[46%]" : "aspect-video"}
         rounded="rounded-none"
       />

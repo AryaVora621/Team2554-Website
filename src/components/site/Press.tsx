@@ -42,6 +42,7 @@ export function Press() {
                 >
                   <ImageSlot
                     src={p.image}
+                    alt={p.image ? `${p.outlet}: ${p.title}` : ""}
                     aspect="aspect-video"
                     rounded="rounded-none"
                   />
