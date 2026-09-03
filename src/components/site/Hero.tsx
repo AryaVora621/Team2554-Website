@@ -1,8 +1,9 @@
 import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { Link } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
 import { LogoMarquee, Panel, Stat } from "@/components/schematic"
-import { robot, sponsors, team } from "@/data/site"
+import { awards, awardsByRecentSeason, seasonsCompeted, sponsors, team } from "@/data/site"
 
 /**
  * Hero — orbit arrangement with chart-led cards.
@@ -17,17 +18,22 @@ import { robot, sponsors, team } from "@/data/site"
  *
  * Below lg the orbit collapses to a plain grid beneath the copy —
  * absolute positioning has nowhere to go on a phone.
+ *
+ * EVERY figure on these cards is sourced (The Blue Alliance for the
+ * record and awards, the linked press for the outreach number). The
+ * cards previously charted invented robot telemetry; see the note on
+ * `robot` in src/data/site.ts.
  */
 
-function Bars({ values }: { values: readonly number[] }) {
+/** One tick per season competed. Reads as a run of unbroken years. */
+function SeasonTicks({ count }: { count: number }) {
   return (
-    <div className="flex h-[66px] items-end gap-[9px] px-1">
-      {values.map((v, i) => (
+    <div className="flex h-[66px] items-end gap-[3px]" aria-hidden>
+      {Array.from({ length: count }, (_, i) => (
         <i
           key={i}
-          style={{ height: `${v}%` }}
-          className={`w-[9px] rounded-t-sm ${
-            i === values.length - 1 ? "bg-up" : "bg-muted-foreground/45"
+          className={`h-full w-[4px] rounded-t-sm ${
+            i === count - 1 ? "bg-up" : "bg-muted-foreground/35"
           }`}
         />
       ))}
@@ -35,71 +41,66 @@ function Bars({ values }: { values: readonly number[] }) {
   )
 }
 
-function Spark({ points }: { points: readonly number[] }) {
-  const d = points.map((y, i) => `${(i / (points.length - 1)) * 200},${y}`).join(" ")
+/** Awards won per season. A zero season keeps a visible floor so the
+ *  gap reads as "none that year", not as a rendering fault. */
+function AwardBars({ data }: { data: { year: number; count: number }[] }) {
+  const max = Math.max(...data.map((d) => d.count), 1)
   return (
-    <svg viewBox="0 0 200 66" width="100%" height="66" aria-hidden>
-      <polyline points={d} fill="none" stroke="var(--up)" strokeWidth="2.5" />
-    </svg>
+    <div className="flex h-[66px] items-end gap-[9px] px-1" aria-hidden>
+      {data.map((d, i) => (
+        <i
+          key={d.year}
+          style={{ height: `${Math.max((d.count / max) * 100, 4)}%` }}
+          className={`w-[9px] rounded-t-sm ${
+            i === data.length - 1 ? "bg-up" : "bg-muted-foreground/45"
+          }`}
+        />
+      ))}
+    </div>
   )
 }
 
 const cards = [
   {
-    key: "drivetrain",
+    key: "founded",
     pos: "lg:absolute lg:top-[17%] lg:left-0 lg:w-[218px]",
     tilt: -10,
     scale: 1,
-    node: (
-      <Stat
-        label="Drivetrain"
-        value={robot.drivetrain.type}
-        delta={robot.drivetrain.topSpeed}
-      />
-    ),
+    node: <Stat label="Founded" value={team.rookieYear} delta={team.location} />,
   },
   {
-    key: "weight",
+    key: "district",
     pos: "lg:absolute lg:top-[17%] lg:right-0 lg:w-[218px]",
     tilt: 8,
     scale: 0.94,
-    node: (
-      <Stat
-        label="Weight"
-        value={robot.weight.lb}
-        unit="lb"
-        delta={`${robot.weight.limitLb - robot.weight.lb} lb under`}
-        direction="up"
-      />
-    ),
+    node: <Stat label="District" value="FMA" delta="Mid-Atlantic" />,
   },
   {
-    key: "cycle",
+    key: "seasons",
     pos: "lg:absolute lg:bottom-[12%] lg:left-[7%] lg:w-[238px]",
     tilt: 5,
     scale: 1.04,
     node: (
       <Stat
-        label="Cycle time"
-        value={robot.cycle.sec}
-        unit="sec"
-        delta={`${robot.cycle.deltaSec}s`}
+        label="Seasons competed"
+        value={seasonsCompeted}
+        delta="unbroken"
         direction="up"
-        chart={<Bars values={robot.cycle.history} />}
+        chart={<SeasonTicks count={seasonsCompeted} />}
       />
     ),
   },
   {
-    key: "code",
+    key: "awards",
     pos: "lg:absolute lg:right-[7%] lg:bottom-[12%] lg:w-[238px]",
     tilt: -6,
     scale: 0.9,
     node: (
       <Stat
-        label="Lines of code"
-        value={robot.code.lines.toLocaleString()}
-        delta={robot.code.language}
-        chart={<Spark points={robot.code.trend} />}
+        label="Awards won"
+        value={awards.length}
+        delta="last 6 seasons"
+        chart={<AwardBars data={awardsByRecentSeason} />}
       />
     ),
   },
@@ -144,7 +145,7 @@ export function Hero() {
           >
             <div className="text-center">
               <div className="mono text-[15px] font-semibold">{team.number}</div>
-              <div className="mono text-[var(--amber)] mt-0.5 text-[8.5px] tracking-[0.14em]">
+              <div className="mono mt-0.5 text-[8.5px] tracking-[0.14em] text-[var(--amber)]">
                 FRC
               </div>
             </div>
@@ -157,13 +158,21 @@ export function Hero() {
           <h1 className="text-display mt-6 text-[clamp(2.4rem,10.5vw,6.2rem)]">
             <span className="dim">The</span> Warhawks
           </h1>
-          <p className="text-muted-foreground mt-4 text-lg">{team.school}</p>
+          <p className="text-muted-foreground mx-auto mt-5 max-w-xl text-lg text-pretty">
+            {team.school}'s robotics team. We build a competition robot in six weeks — and
+            spend the rest of the year getting other people into engineering.
+          </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
-            <Button size="lg" nativeButton={false} render={<a href="#contact" />}>
+            <Button size="lg" nativeButton={false} render={<Link to="/#contact" />}>
               Join the team
               <ArrowRight className="opacity-50" />
             </Button>
-            <Button size="lg" variant="outline" nativeButton={false} render={<a href="#sponsors" />}>
+            <Button
+              size="lg"
+              variant="outline"
+              nativeButton={false}
+              render={<Link to="/#sponsors" />}
+            >
               Sponsor us
               <ArrowUpRight className="opacity-50" />
             </Button>
