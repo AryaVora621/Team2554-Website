@@ -115,22 +115,47 @@ The system is five primitives. `<Connector>` was specified and cut — static SV
 positions and rendered as stray marks. Do not reintroduce without measured
 anchors and a `ResizeObserver`.
 
+## Pages
+
+The site is four routes, not one scroll. Everything used to live on the front
+page, which meant the front page argued for nothing in particular.
+
+| Route | Job |
+|---|---|
+| `/` | Who we are, why it matters, what we build. Nothing else. |
+| `/journey` | How a season runs, the four subteams, the full award history. |
+| `/team` | The executive board. |
+| `/press` | Every article, each linked to the real thing. |
+
+Client-side routing (`react-router-dom`, `BrowserRouter`). Static hosts need an
+SPA fallback: `public/_redirects` covers Netlify, `vercel.json` covers Vercel,
+and the build copies `index.html` to `404.html` for GitHub Pages.
+
 ## Section layouts (each avoids one named slop pattern)
 
-| Section | Audience | Job | Layout (not this) |
-|---|---|---|---|
-| Hero | both | Identify + two paths | **Orbit**: centred type, five chart-led cards ringing it at varied tilt and scale, `2554` tile breaking the plane. See LOCKED HERO in the design doc. |
-| About | recruit | Show the work | Numbered ledger rows (not 4 icon cards) |
-| Join | recruit | Convert | Promoted out of 8th place |
-| Season | both | Prove it's current | Dossier: wordmark + definition list (not a glowing feature card) |
-| Team | both | Names and faces | Masthead credits table (not an avatar grid) |
-| Events | recruit | First contact | Agenda rows with type pills (not 3 icon cards) |
-| Sponsors | sponsor | Who backs us | Patrons wall in one frame (not logo tiles) |
-| Press | sponsor | Credibility | Editorial pull-quotes (not 3 quote cards) |
-| Footer | both | Complete index | Masthead columns under an oversized `2554` |
+| Section | Page | Audience | Job | Layout (not this) |
+|---|---|---|---|---|
+| Hero | `/` | both | Identify + two paths | **Orbit**: centred type, four chart-led cards ringing it at varied tilt and scale, `2554` tile breaking the plane. See LOCKED HERO in the design doc. |
+| Impact | `/` | both | Why the club matters | Four bare figures on a hairline grid, then ONE project told properly (not a six-thumbnail outreach grid) |
+| Robot | `/` | both | Prove we build | One wide photo band + a spec row. Both data-gated — see `robot` in `src/data/site.ts` |
+| Events | `/` | recruit | First contact | A three-across strip, no imagery. Events are something we run, not the headline |
+| Sponsors | `/` | sponsor | Who backs us | Patrons wall in one frame (not logo tiles) |
+| Join | `/` | recruit | Convert | Last section, promoted out of 8th place |
+| Season arc | `/journey` | recruit | Show the work | Numbered ledger rows (not 5 icon cards) |
+| Subteams | `/journey` | recruit | Show the craft | Numbered ledger rows (not 4 icon cards) |
+| Awards | `/journey` | sponsor | Credibility | Year-grouped ledger (not badge tiles) |
+| Board | `/team` | both | Names and faces | Masthead credits table (not an avatar grid) |
+| Press | `/press` | sponsor | Credibility | Editorial cards, every one linked out |
+| Footer | all | both | Complete index | Masthead columns under an oversized `2554` |
 
-Nav keeps five links plus a primary **Join** button. The footer is the complete
-index.
+Nav keeps four links plus a primary **Join** button. The footer is the complete
+index. It links nothing back to `jpsrobotics2554.org` — this site IS that site.
+
+**The season section is gone.** It hard-coded REBUILT, the 2026 game. A section
+whose whole job is "prove it's current" goes stale faster than anything else on
+the site, and it did. The current-season signal now lives where it cannot rot:
+the hero's unbroken-seasons tick strip and the award ledger, both derived from
+data.
 
 ## Motion
 

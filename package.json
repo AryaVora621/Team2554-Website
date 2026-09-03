@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && cp dist/index.html dist/404.html",
     "lint": "eslint .",
     "format": "prettier --write \"**/*.{ts,tsx}\"",
     "typecheck": "tsc --noEmit",
@@ -27,6 +27,7 @@
     "react-day-picker": "^10.0.1",
     "react-dom": "^19.2.6",
     "react-resizable-panels": "^4.12.3",
+    "react-router-dom": "^7.18.3",
     "recharts": "^3.8.0",
     "shadcn": "^4.19.0",
     "tailwind-merge": "^3.6.0",

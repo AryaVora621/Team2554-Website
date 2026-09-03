@@ -20,15 +20,15 @@ function monogram(name: string) {
 
 export function Sponsors() {
   return (
-    <section id="sponsors" className="border-b"
+    <section id="sponsors" className="scroll-mt-16 border-b"
       style={{ ["--accent"]: sectionColor.sponsors } as React.CSSProperties}
     >
       <div className="mx-auto w-full max-w-6xl px-6 py-24 sm:py-32">
         <SectionHeader
-          index="05"
+          index="04"
           eyebrow="Our sponsors"
           title="Powered by our supporters."
-          description="Every bolt, battery, and competition entry is made possible by our 2025–2026 sponsors and community."
+          description="Every bolt, battery, and competition entry is paid for by the companies and neighbours below. We are a public-school club — none of this is funded by the school."
         />
 
         <div className="mt-16 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -67,7 +67,7 @@ export function Sponsors() {
                 Want to see your logo here?
               </p>
               <p className="mt-1 text-sm text-muted-foreground text-pretty">
-                View the 2025–2026 Team 2554 sponsorship packet and help power the next
+                Email us for the Team 2554 sponsorship packet and help power the next
                 generation of engineers.
               </p>
             </div>
@@ -75,7 +75,13 @@ export function Sponsors() {
               size="lg"
               nativeButton={false}
               className="group shrink-0"
-              render={<a href={team.sponsorshipPacketUrl} target="_blank" rel="noreferrer" />}
+              render={
+                <a
+                  href={`mailto:${team.email}?subject=${encodeURIComponent(
+                    "Sponsorship enquiry — FRC Team 2554"
+                  )}`}
+                />
+              }
             >
               Become a sponsor
               <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
