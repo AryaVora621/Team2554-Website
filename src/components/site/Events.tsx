@@ -23,7 +23,7 @@ export function Events() {
     >
       <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24">
         <SectionHeader
-          index="03"
+          index="04"
           eyebrow="Outreach"
           title="Things we run, open to anyone."
         />
@@ -34,7 +34,9 @@ export function Events() {
             return (
               <Reveal key={e.name} delay={i * 70} className="bg-background">
                 <Tag
-                  {...(e.href ? { href: e.href, target: "_blank", rel: "noreferrer" } : {})}
+                  {...(e.href
+                    ? { href: e.href, target: "_blank", rel: "noreferrer" }
+                    : {})}
                   className="row-hover flex h-full flex-col px-1 py-7 sm:px-5"
                 >
                   <span className="mono accent-chip w-fit rounded-full px-2.5 py-1 text-[0.7rem] tracking-wide uppercase">
@@ -43,10 +45,12 @@ export function Events() {
                   <h3 className="mt-4 flex items-center gap-2 text-lg font-semibold tracking-tight">
                     {e.name}
                     {e.href ? (
-                      <ArrowUpRight className="text-muted-foreground size-4" />
+                      <ArrowUpRight className="size-4 text-muted-foreground" />
                     ) : null}
                   </h3>
-                  <p className="text-muted-foreground mt-2 text-sm text-pretty">{e.blurb}</p>
+                  <p className="mt-2 text-sm text-pretty text-muted-foreground">
+                    {e.blurb}
+                  </p>
                 </Tag>
               </Reveal>
             )

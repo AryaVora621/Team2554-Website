@@ -135,7 +135,7 @@ and the build copies `index.html` to `404.html` for GitHub Pages.
 
 | Section | Page | Audience | Job | Layout (not this) |
 |---|---|---|---|---|
-| Hero | `/` | both | Identify + two paths | **Orbit**: centred type, four chart-led cards ringing it at varied tilt and scale, `2554` tile breaking the plane. See LOCKED HERO in the design doc. |
+| Hero | `/` | both | Identify + two paths | **Orbit**: centred type, four large photo tiles ringing it at varied tilt and scale, `2554` tile breaking the plane. The tiles carry the team mark, Hack.JPS, STEM day, and the VisualEyes broadcast — each captioned in mono so the image is evidence, not decoration. |
 | Impact | `/` | both | Why the club matters | Four bare figures on a hairline grid, then ONE project told properly (not a six-thumbnail outreach grid) |
 | Robot | `/` | both | Prove we build | One wide photo band + a spec row. Both data-gated — see `robot` in `src/data/site.ts` |
 | Events | `/` | recruit | First contact | A three-across strip, no imagery. Events are something we run, not the headline |
@@ -154,8 +154,9 @@ index. It links nothing back to `jpsrobotics2554.org` — this site IS that site
 **The season section is gone.** It hard-coded REBUILT, the 2026 game. A section
 whose whole job is "prove it's current" goes stale faster than anything else on
 the site, and it did. The current-season signal now lives where it cannot rot:
-the hero's unbroken-seasons tick strip and the award ledger, both derived from
-data.
+Impact's seasons-competed figure and the award ledger, both derived from data.
+(The hero's tick strip carried that signal until the hero went to photographs;
+the derived figures survived the change, the chart did not.)
 
 ## Motion
 

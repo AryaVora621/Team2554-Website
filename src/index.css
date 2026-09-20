@@ -200,9 +200,62 @@
     transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* ── Construction dressing ───────────────────────────────────
+   The robot card is a placeholder for a photo that does not exist
+   yet, so it leans into the shop it stands in for: hazard tape on
+   the edges, a faint cutting-mat grid behind. All of it is driven
+   by --build-orange set on the card, so nothing here hardcodes a
+   colour the theme does not own. */
+.hazard-band {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    var(--build-orange) 0 10px,
+    transparent 10px 20px
+  );
+  background-size: 28.28px 28.28px;
+  opacity: 0.55;
+}
+.hazard-band-animated {
+  animation: hazard-march 2.4s linear infinite;
+}
+@keyframes hazard-march {
+  from { background-position: 0 0; }
+  to   { background-position: 28.28px 0; }
+}
+
+/* Cutting-mat grid. Faded out toward the bottom so the footer strip
+   reads as a separate surface rather than a continuation. */
+.build-grid {
+  background-image:
+    linear-gradient(
+      to right,
+      color-mix(in oklch, var(--foreground) 5%, transparent) 1px,
+      transparent 1px
+    ),
+    linear-gradient(
+      to bottom,
+      color-mix(in oklch, var(--foreground) 5%, transparent) 1px,
+      transparent 1px
+    );
+  background-size: 34px 34px;
+  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
+}
+
+/* The live pip next to BUILD IN PROGRESS. */
+.build-pulse {
+  animation: build-pulse 2s ease-in-out infinite;
+}
+@keyframes build-pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-rise > * { animation: none; }
   .reveal-armed .reveal { opacity: 1; transform: none; transition: none; }
+  .tryouts-track { animation: none; }
+  .hazard-band-animated { animation: none; }
+  .build-pulse { animation: none; }
 }
 
 /* Sponsor marquee. The track is rendered twice; travelling exactly -50%
@@ -210,6 +263,91 @@
 @keyframes marquee {
   from { transform: translateX(0); }
   to   { transform: translateX(-50%); }
+}
+
+/* Recruitment alert. Two identical messages cross the viewport so the loop
+   is seamless; a caution mark leads each part, so the warning reads wherever
+   the ticker happens to be. */
+.tryouts-banner {
+  position: sticky;
+  top: 4rem;
+  z-index: 40;
+  display: flex;
+  min-height: 3rem;
+  overflow: hidden;
+  border-block: 1px solid color-mix(in oklch, var(--down) 82%, transparent);
+  background: oklch(0.095 0.008 22);
+  color: var(--down);
+  box-shadow: inset 0 0 24px color-mix(in oklch, var(--down) 8%, transparent);
+}
+
+.tryouts-ticker {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: center;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, black 2.5rem, black calc(100% - 2.5rem), transparent);
+}
+
+.tryouts-track {
+  display: flex;
+  width: max-content;
+  min-width: max-content;
+  animation: tryouts-scroll 34s linear infinite;
+  will-change: transform;
+}
+
+.tryouts-message {
+  display: inline-flex;
+  min-width: 100vw;
+  flex: 0 0 auto;
+  align-items: center;
+  /* space-around, NOT flex-start. Each copy is forced to 100vw so the
+     track always outruns the viewport, and with flex-start the surplus
+     piled up as dead space at the end of every copy — the visible gap
+     when the loop came around. Distributing it puts that width between
+     the parts instead. Edge space is half the inter-part space, so copy
+     A's tail plus copy B's head add up to exactly one internal gap and
+     the seam is invisible. padding-inline is half of gap for the same
+     reason, for the case where the parts overflow 100vw on their own. */
+  justify-content: space-around;
+  gap: 3rem;
+  padding-inline: 1.5rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tryouts-part {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.tryouts-caution {
+  width: 1.05rem;
+  height: 1.05rem;
+  flex: 0 0 auto;
+  color: var(--down);
+}
+
+.tryouts-countdown {
+  display: inline-flex;
+  gap: 0.55rem;
+  border: 1px solid color-mix(in oklch, var(--down) 58%, transparent);
+  padding: 0.45rem 0.65rem;
+  background: #090909;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+@keyframes tryouts-scroll {
+  to { transform: translateX(-50%); }
 }
 
 /* ── Section accents ─────────────────────────────────────────────
@@ -235,6 +373,10 @@
   --c-sponsors: oklch(0.83 0.16 160);
   --c-press:    oklch(0.77 0.17 146);
   --c-contact:  oklch(0.80 0.17 150);
+
+  /* The one non-green accent: recruiting. Kept out of the ladder above
+     on purpose — it marks a single call to action, not a section. */
+  --c-join:     oklch(0.55 0.21 25);
 }
 
 /* Set --accent on a section root; these read it. Falls back to neutral
@@ -273,4 +415,15 @@
 }
 .btn-green:hover:not(:disabled) {
   background-color: oklch(0.85 0.17 150);
+}
+
+/* Solid red action — the one recruiting CTA ("Join the team"), which is
+   deliberately the only thing on the site that is not green. White label:
+   this red measures 4.9:1 against white, clearing AA. */
+.btn-red {
+  background-color: var(--c-join);
+  color: oklch(0.99 0 0);
+}
+.btn-red:hover:not(:disabled) {
+  background-color: oklch(0.61 0.21 25);
 }

@@ -26,26 +26,15 @@ export function TeamPage() {
   return (
     <>
       <PageHeader
-        eyebrow="The executive board"
+        eyebrow="Student leadership"
         title={
           <>
-            <span className="dim">The people</span> behind the machine.
+            <span className="dim">Our</span> executive board.
           </>
         }
-        description="Captains and managers across every subteam keep the Warhawks running, season after season. This is the 2024–2025 board."
+        description={`${total} students lead the build, run the team, and pass what they know on to the next season.`}
         accent={sectionColor.team}
-      >
-        <dl className="mt-10 flex flex-wrap gap-x-14 gap-y-6 border-t pt-8">
-          <div>
-            <dt className="eyebrow">Board members</dt>
-            <dd className="mono mt-1.5 text-2xl font-bold tabular-nums">{total}</dd>
-          </div>
-          <div>
-            <dt className="eyebrow">Areas</dt>
-            <dd className="mono mt-1.5 text-2xl font-bold tabular-nums">{board.length}</dd>
-          </div>
-        </dl>
-      </PageHeader>
+      />
 
       <section
         className="border-b"
@@ -89,7 +78,7 @@ export function TeamPage() {
               The board is elected from the team each spring — every one of these roles is
               filled by a student.
             </p>
-            <Button variant="outline" nativeButton={false} render={<Link to="/#contact" />}>
+            <Button className="btn-red" nativeButton={false} render={<Link to="/join" />}>
               Join the team
               <ArrowRight className="opacity-50" />
             </Button>

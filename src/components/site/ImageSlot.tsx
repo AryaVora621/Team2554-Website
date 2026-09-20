@@ -12,6 +12,12 @@ type ImageSlotProps = {
   label?: React.ReactNode
   rounded?: string
   className?: string
+  /**
+   * "cover" fills the slot and crops — right for photos. "contain"
+   * fits the whole mark inside with a little breathing room, which is
+   * what a logo needs: a cropped wordmark is an unreadable logo.
+   */
+  fit?: "cover" | "contain"
 }
 
 /**
@@ -28,6 +34,7 @@ export function ImageSlot({
   label,
   rounded = "rounded-xl",
   className,
+  fit = "cover",
 }: ImageSlotProps) {
   return (
     <div
@@ -45,7 +52,10 @@ export function ImageSlot({
           loading="lazy"
           width={640}
           height={640}
-          className="absolute inset-0 h-full w-full object-cover"
+          className={cn(
+            "absolute inset-0 h-full w-full",
+            fit === "contain" ? "object-contain p-1.5" : "object-cover"
+          )}
         />
       ) : label ? (
         <span className="mono accent-text text-2xl font-semibold opacity-80">{label}</span>
