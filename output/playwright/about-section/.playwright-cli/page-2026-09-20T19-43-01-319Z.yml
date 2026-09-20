@@ -1,0 +1,296 @@
+- generic [ref=e3]:
+  - banner [ref=e4]:
+    - generic [ref=e5]:
+      - link "The Warhawks — home 2554" [ref=e6] [cursor=pointer]:
+        - /url: /
+        - img "The Warhawks — home" [ref=e7]
+        - generic [ref=e8]: "2554"
+      - navigation [ref=e9]:
+        - link "01Home" [ref=e10] [cursor=pointer]:
+          - /url: /
+        - link "02Team" [ref=e11] [cursor=pointer]:
+          - /url: /team
+        - link "03Press" [ref=e12] [cursor=pointer]:
+          - /url: /press
+        - link "04Sponsors" [ref=e13] [cursor=pointer]:
+          - /url: /#sponsors
+        - button "Join the team" [ref=e14] [cursor=pointer]
+  - main [ref=e15]:
+    - generic [ref=e16]:
+      - generic [ref=e17]:
+        - generic:
+          - figure "Team 2554 Est. 2008" [ref=e19]:
+            - img "The Warhawks, FRC Team 2554" [ref=e20]
+            - generic [ref=e21]:
+              - generic [ref=e22]: Team 2554
+              - generic [ref=e23]: Est. 2008
+          - figure "Hack.JPS Student hackathon" [ref=e25]:
+            - img "The Hack.JPS opening screen at John P. Stevens High School" [ref=e26]
+            - generic [ref=e27]:
+              - generic [ref=e28]: Hack.JPS
+              - generic [ref=e29]: Student hackathon
+          - figure "STEM Day Edison, NJ" [ref=e31]:
+            - img "The 2554 competition robot driving the track at the school STEM day" [ref=e32]
+            - generic [ref=e33]:
+              - generic [ref=e34]: STEM Day
+              - generic [ref=e35]: Edison, NJ
+          - figure "VisualEyes Cheddar News" [ref=e37]:
+            - img "Cheddar News covering VisualEyes, the team's AI wearable for the blind" [ref=e38]
+            - generic [ref=e39]:
+              - generic [ref=e40]: VisualEyes
+              - generic [ref=e41]: Cheddar News
+        - generic [ref=e42]:
+          - generic [ref=e44]:
+            - generic [ref=e45]: "2554"
+            - generic [ref=e46]: FRC
+          - paragraph [ref=e47]: FIRST Robotics · Team 2554 · Edison, NJ
+          - heading "The Warhawks" [level=1] [ref=e48]
+          - paragraph [ref=e49]: John P. Stevens High School's robotics team. We build a competition robot in six weeks — and spend the rest of the year getting other people into engineering.
+          - generic [ref=e50]:
+            - button "Join the team" [ref=e51] [cursor=pointer]
+            - button "Sponsor us" [ref=e52] [cursor=pointer]
+      - generic [ref=e55]:
+        - list [ref=e56]:
+          - listitem:
+            - img "Optimum"
+          - listitem:
+            - img "Hack Club"
+          - listitem:
+            - img "GradeScout"
+          - listitem:
+            - img "Kasa Baella Realty"
+          - listitem:
+            - img "Electronic Technology Society of NJ"
+          - listitem [ref=e57]: 168 Hibachi Grill Inc.
+          - listitem [ref=e58]: EMS Marcon
+          - listitem [ref=e59]: ValueMate
+          - generic [aria-hidden] [ref=e60]:
+            - listitem [ref=e61]: 168 Hibachi Grill Inc.
+            - listitem [ref=e62]: EMS Marcon
+            - listitem [ref=e63]: ValueMate
+          - generic [aria-hidden] [ref=e64]:
+            - listitem [ref=e65]: 168 Hibachi Grill Inc.
+            - listitem [ref=e66]: EMS Marcon
+            - listitem [ref=e67]: ValueMate
+        - list [aria-hidden] [ref=e68]:
+          - generic [aria-hidden] [ref=e69]:
+            - listitem [ref=e70]: 168 Hibachi Grill Inc.
+            - listitem [ref=e71]: EMS Marcon
+            - listitem [ref=e72]: ValueMate
+          - generic [aria-hidden] [ref=e73]:
+            - listitem [ref=e74]: 168 Hibachi Grill Inc.
+            - listitem [ref=e75]: EMS Marcon
+            - listitem [ref=e76]: ValueMate
+          - generic [aria-hidden] [ref=e77]:
+            - listitem [ref=e78]: 168 Hibachi Grill Inc.
+            - listitem [ref=e79]: EMS Marcon
+            - listitem [ref=e80]: ValueMate
+    - generic [ref=e83]:
+      - generic [ref=e84]:
+        - paragraph [ref=e85]:
+          - generic [ref=e86]: "01"
+          - text: Who we are
+        - heading "Team 2554. The Warhawks." [level=2] [ref=e88]
+        - generic [ref=e89]:
+          - paragraph [ref=e90]: We are John P. Stevens High School's FIRST Robotics Competition team, based in Edison, NJ. Since 2008, students have designed, built, wired, and programmed competition robots from the ground up.
+          - paragraph [ref=e91]: Every January, FIRST releases a new challenge. We turn it into a working machine—testing ideas, machining parts, writing autonomous code, and learning to perform under the pressure of competition.
+          - paragraph [ref=e92]: Mechanical, Electrical, Programming, and Operations each bring a different discipline. Together, we build robots, run outreach programs, and create a path into engineering for the students around us.
+      - generic [ref=e93]: "2554"
+    - generic [ref=e96]:
+      - generic [ref=e98]:
+        - paragraph [ref=e99]:
+          - generic [ref=e100]: "02"
+          - text: Our impact
+        - heading "Reach beyond the field." [level=2] [ref=e102]
+        - paragraph [ref=e103]: A robot is six weeks of the year. The rest of it we spend getting other people into engineering — running a hackathon, teaching kids to code, and building things that solve real problems for real people.
+      - generic [ref=e104]:
+        - generic [ref=e106]:
+          - paragraph [ref=e107]: 3,500+
+          - paragraph [ref=e108]: Students reached
+          - paragraph [ref=e109]: Free programming courses, taught worldwide
+        - generic [ref=e111]:
+          - paragraph [ref=e112]: "19"
+          - paragraph [ref=e113]: Seasons competed
+          - paragraph [ref=e114]: Every year since 2008
+        - generic [ref=e116]:
+          - paragraph [ref=e117]: "389"
+          - paragraph [ref=e118]: Official matches
+          - paragraph [ref=e119]: FIRST Mid-Atlantic district
+        - generic [ref=e121]:
+          - paragraph [ref=e122]: "4"
+          - paragraph [ref=e123]: Subteams
+          - paragraph [ref=e124]: Mechanical, Electrical, Programming, Operations
+      - generic [ref=e125]:
+        - img "VisualEyes — an AI wearable built by Team 2554" [ref=e127]
+        - generic [ref=e128]:
+          - paragraph [ref=e129]: Project spotlight
+          - heading "VisualEyes" [level=3] [ref=e131]
+          - paragraph [ref=e132]: An AI-powered wearable that recognises objects out loud for people who are blind or have low vision. It won the team Altice USA's Excellence in Innovation Award and put the Warhawks on national television.
+      - generic [ref=e133]:
+        - generic [ref=e134]:
+          - paragraph [ref=e135]: Recent recognition
+          - link "Read all 14 awards" [ref=e137] [cursor=pointer]:
+            - /url: /awards
+        - list [ref=e141]:
+          - listitem [ref=e142]:
+            - generic [ref=e143]: "2026"
+            - generic [ref=e144]: Gracious Professionalism Award
+            - generic [ref=e145]: FMA District Seneca Event
+          - listitem [ref=e146]:
+            - generic [ref=e147]: "2026"
+            - generic [ref=e148]:
+              - text: FIRST Leadership Award Semi-Finalist
+              - generic [ref=e149]: — Vedanth R.
+            - generic [ref=e150]: FMA District Championship
+          - listitem [ref=e151]:
+            - generic [ref=e152]: "2025"
+            - generic [ref=e153]: Team Sustainability Award sponsored by Dow
+            - generic [ref=e154]: FMA District Centennial Event
+          - listitem [ref=e155]:
+            - generic [ref=e156]: "2025"
+            - generic [ref=e157]: District Event Finalist
+            - generic [ref=e158]: FMA District Seneca Event
+      - generic [ref=e159]:
+        - generic [ref=e160]: As covered by
+        - generic [ref=e161]: Cheddar News
+        - generic [ref=e162]: Office of Senator Patrick Diegnan
+        - generic [ref=e163]: Optimum (Altice USA)
+        - generic [ref=e164]: Department of Defense STEM
+        - link "Read the coverage" [ref=e165] [cursor=pointer]:
+          - /url: /press
+    - generic [ref=e170]:
+      - generic [ref=e172]:
+        - paragraph [ref=e173]:
+          - generic [ref=e174]: "03"
+          - text: The robot
+        - heading "Six weeks, start to finish." [level=2] [ref=e176]
+        - paragraph [ref=e177]: FIRST reveals a new game every January. From that morning we have six weeks to take a robot from an empty shop floor to competition-legal — designed, machined, wired, and programmed by students.
+      - img "The next Team 2554 robot is under construction" [ref=e179]:
+        - generic [ref=e185]:
+          - generic [ref=e186]: Fabrication status
+          - generic [ref=e188]: Season 2027 · Stage 01
+        - generic [ref=e201]:
+          - paragraph [ref=e202]: Next game loading
+          - paragraph [ref=e203]: Robot underconstruction.
+          - paragraph [ref=e204]: The challenge has not dropped yet. When it does, this space becomes six weeks of sketches, sparks, code, and one entirely new machine.
+        - generic [ref=e205]:
+          - generic [ref=e207]: Build in progress
+          - generic [ref=e209]: Build in progress
+          - generic [ref=e211]: Build in progress
+          - generic [ref=e213]: Build in progress
+          - generic [ref=e215]: Build in progress
+          - generic [ref=e217]: Build in progress
+          - generic [ref=e219]: Build in progress
+          - generic [ref=e221]: Build in progress
+          - generic [ref=e223]: Build in progress
+    - generic [ref=e225]:
+      - generic [ref=e227]:
+        - paragraph [ref=e228]:
+          - generic [ref=e229]: "04"
+          - text: Outreach
+        - heading "Things we run, open to anyone." [level=2] [ref=e231]
+      - generic [ref=e232]:
+        - link "Hackathon Hack.JPS Our annual hackathon — students build and ship a project over one weekend." [ref=e234] [cursor=pointer]:
+          - /url: https://hackjps.org
+          - generic [ref=e235]: Hackathon
+          - heading "Hack.JPS" [level=3] [ref=e236]
+          - paragraph [ref=e240]: Our annual hackathon — students build and ship a project over one weekend.
+        - generic [ref=e242]:
+          - generic [ref=e243]: Outreach
+          - heading "JPS STEM Day" [level=3] [ref=e244]
+          - paragraph [ref=e245]: Hands-on demos that put younger students in front of a real robot.
+        - generic [ref=e247]:
+          - generic [ref=e248]: Social
+          - heading "Video Game Night" [level=3] [ref=e249]
+          - paragraph [ref=e250]: An open evening for anyone curious about the team. No experience needed.
+    - generic [ref=e252]:
+      - generic [ref=e254]:
+        - paragraph [ref=e255]:
+          - generic [ref=e256]: "05"
+          - text: Our sponsors
+        - heading "Powered by our supporters." [level=2] [ref=e258]
+        - paragraph [ref=e259]: Every bolt, battery, and competition entry is paid for by the companies and neighbours below. We are a public-school club — none of this is funded by the school.
+      - generic [ref=e260]:
+        - generic [ref=e262]:
+          - generic [ref=e263]:
+            - img "Optimum" [ref=e265]
+            - heading "Optimum" [level=3] [ref=e266]
+          - paragraph [ref=e268]: Cost-effective, reliable internet and television services across the U.S.
+        - generic [ref=e270]:
+          - generic [ref=e271]:
+            - img "Hack Club" [ref=e273]
+            - heading "Hack Club" [level=3] [ref=e274]
+          - paragraph [ref=e276]: A global community of students who build projects and learn to code together.
+        - generic [ref=e278]:
+          - generic [ref=e279]:
+            - img "GradeScout" [ref=e281]
+            - heading "GradeScout" [level=3] [ref=e282]
+          - paragraph [ref=e284]: A startup app that helps students stay on top of grades and assignments.
+        - generic [ref=e286]:
+          - generic [ref=e287]:
+            - img "Kasa Baella Realty" [ref=e289]
+            - heading "Kasa Baella Realty" [level=3] [ref=e290]
+          - paragraph [ref=e292]: A real estate agency serving Edison, Colonia, Metuchen, Woodbridge, and Piscataway.
+        - generic [ref=e294]:
+          - generic [ref=e295]:
+            - img "Electronic Technology Society of NJ" [ref=e297]
+            - heading "Electronic Technology Society of NJ" [level=3] [ref=e298]
+          - paragraph [ref=e300]: Members share an interest in electronics through workshops, seminars, and community projects.
+        - generic [ref=e302]:
+          - generic [ref=e303]:
+            - generic [ref=e304]: HG
+            - heading "168 Hibachi Grill Inc." [level=3] [ref=e306]
+          - paragraph [ref=e308]: Local hibachi restaurant supporting the Warhawks.
+        - generic [ref=e310]:
+          - generic [ref=e311]:
+            - generic [ref=e312]: EM
+            - heading "EMS Marcon" [level=3] [ref=e314]
+          - paragraph [ref=e316]: A proud supporter of Team 2554.
+        - generic [ref=e318]:
+          - generic [ref=e319]:
+            - generic [ref=e320]: V
+            - heading "ValueMate" [level=3] [ref=e322]
+          - paragraph [ref=e324]: A proud supporter of Team 2554.
+      - generic [ref=e326]:
+        - generic [ref=e327]:
+          - paragraph [ref=e328]: Want to see your logo here?
+          - paragraph [ref=e330]: Email us for the Team 2554 sponsorship packet and help power the next generation of engineers.
+        - button "Become a sponsor" [ref=e331] [cursor=pointer]
+  - contentinfo [ref=e332]:
+    - generic [ref=e333]:
+      - generic [ref=e334]:
+        - generic [ref=e335]:
+          - paragraph [ref=e336]: The Warhawks
+          - paragraph [ref=e337]: FRC Team 2554 · Edison, NJ
+          - paragraph [ref=e338]: John P. Stevens High School's FIRST Robotics Competition team, FIRST Mid-Atlantic district.
+          - link "warhawks2554@gmail.com" [ref=e339] [cursor=pointer]:
+            - /url: mailto:warhawks2554@gmail.com
+        - generic [ref=e340]:
+          - paragraph [ref=e341]: Pages
+          - navigation [ref=e342]:
+            - link "Home" [ref=e343] [cursor=pointer]:
+              - /url: /
+            - link "Team" [ref=e344] [cursor=pointer]:
+              - /url: /team
+            - link "Press" [ref=e345] [cursor=pointer]:
+              - /url: /press
+            - link "Sponsors" [ref=e346] [cursor=pointer]:
+              - /url: /#sponsors
+            - link "Contact" [ref=e347] [cursor=pointer]:
+              - /url: /#contact
+        - generic [ref=e348]:
+          - paragraph [ref=e349]: Elsewhere
+          - navigation [ref=e350]:
+            - link "Hack.JPS" [ref=e351] [cursor=pointer]:
+              - /url: https://hackjps.org
+            - link "YouTube" [ref=e352] [cursor=pointer]:
+              - /url: https://www.youtube.com/@warhawksteam2554
+            - link "Instagram" [ref=e353] [cursor=pointer]:
+              - /url: https://www.instagram.com/jpsrobotics2554/
+            - link "Facebook" [ref=e354] [cursor=pointer]:
+              - /url: https://www.facebook.com/jpsrobotics/
+            - link "The Blue Alliance" [ref=e355] [cursor=pointer]:
+              - /url: https://www.thebluealliance.com/team/2554
+      - generic [ref=e356]:
+        - paragraph [ref=e357]: © 2026 Team 2554
+        - generic [aria-hidden] [ref=e358]: "2554"

@@ -3,9 +3,12 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-route
 
 import { Nav } from "@/components/site/Nav"
 import { Footer } from "@/components/site/Footer"
+import { TryoutsBanner } from "@/components/site/TryoutsBanner"
+import { AwardsPage } from "@/pages/AwardsPage"
 import { HomePage } from "@/pages/HomePage"
-import { JourneyPage } from "@/pages/JourneyPage"
+import { JoinPage } from "@/pages/JoinPage"
 import { PressPage } from "@/pages/PressPage"
+import { SponsorsPage } from "@/pages/SponsorsPage"
 import { TeamPage } from "@/pages/TeamPage"
 
 /**
@@ -38,12 +41,15 @@ export function App() {
       <ScrollBehaviour />
       <div className="flex min-h-svh flex-col">
         <Nav />
+        <TryoutsBanner />
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
-            <Route path="/journey" element={<JourneyPage />} />
+            <Route path="/awards" element={<AwardsPage />} />
+            <Route path="/join" element={<JoinPage />} />
             <Route path="/team" element={<TeamPage />} />
             <Route path="/press" element={<PressPage />} />
+            <Route path="/sponsors" element={<SponsorsPage />} />
             {/* Anything unknown lands on the front page rather than a
                 blank screen — this site is small enough not to need a
                 dedicated 404. */}

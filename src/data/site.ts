@@ -10,6 +10,7 @@
 // articles themselves.
 // ─────────────────────────────────────────────────────────────
 
+import aboutUsImage from "../../images/about_us_image/about_us_front.jpg"
 import dodStemImage from "../../images/DoD STEM Sponsors Student Innovators Through FIRST Robotics.webp"
 import hackJpsImage from "../../images/HackJPS.jpeg"
 import senatorDiegnanImage from "../../images/Office of Senator Patrick Diegnan.png"
@@ -29,6 +30,38 @@ export const team = {
   location: "Edison, NJ",
   email: "warhawks2554@gmail.com",
   hackathonUrl: "https://hackjps.org",
+  /** Team photo shown beside the "Who we are" copy in the About section. */
+  photo: aboutUsImage as string | null,
+}
+
+/**
+ * Tryouts. The deadline is the ONLY date claimed anywhere on the site, so
+ * it lives here — the ticker banner and the robot-section callout both read
+ * it rather than each hardcoding their own copy of September 30.
+ */
+export const tryouts = {
+  /** Local time, end of day. */
+  deadline: new Date("2026-09-30T23:59:59-04:00"),
+  deadlineLabel: "September 30",
+  facts: [
+    { label: "Deadline", value: "September 30" },
+    { label: "Experience", value: "None required" },
+    { label: "Open to", value: "All JPS students" },
+  ],
+}
+
+/**
+ * How to join, step by step — the content of /join.
+ *
+ * `slideshowUrl` is deliberately null: drop the Google Slides *embed*
+ * URL in (File → Share → Publish to web → Embed) and the page swaps the
+ * placeholder for the real deck with no other change.
+ */
+export const joining = {
+  classroomCode: "3g4wrlfw",
+  classroomUrl: "https://classroom.google.com/",
+  slideshowUrl: null as string | null,
+  slideshowTitle: "Interest meeting slideshow",
 }
 
 /** Seasons competed, inclusive of the rookie year. */
@@ -39,10 +72,10 @@ export const seasonsCompeted = 2026 - team.rookieYear + 1
 // ─────────────────────────────────────────────────────────────
 
 export const nav = [
-  { label: "Journey", href: "/journey" },
+  { label: "Home", href: "/" },
   { label: "Team", href: "/team" },
   { label: "Press", href: "/press" },
-  { label: "Sponsors", href: "/#sponsors" },
+  { label: "Sponsors", href: "/sponsors" },
 ]
 
 // ─────────────────────────────────────────────────────────────
@@ -55,7 +88,10 @@ export const elsewhere: { label: string; href: string }[] = [
   { label: "YouTube", href: "https://www.youtube.com/@warhawksteam2554" },
   { label: "Instagram", href: "https://www.instagram.com/jpsrobotics2554/" },
   { label: "Facebook", href: "https://www.facebook.com/jpsrobotics/" },
-  { label: "The Blue Alliance", href: "https://www.thebluealliance.com/team/2554" },
+  {
+    label: "The Blue Alliance",
+    href: "https://www.thebluealliance.com/team/2554",
+  },
 ]
 
 // ─────────────────────────────────────────────────────────────
@@ -74,9 +110,21 @@ export const impact = {
       label: "Students reached",
       note: "Free programming courses, taught worldwide",
     },
-    { value: String(seasonsCompeted), label: "Seasons competed", note: "Every year since 2008" },
-    { value: "389", label: "Official matches", note: "FIRST Mid-Atlantic district" },
-    { value: "4", label: "Subteams", note: "Mechanical, Electrical, Programming, Operations" },
+    {
+      value: String(seasonsCompeted),
+      label: "Seasons competed",
+      note: "Every year since 2008",
+    },
+    {
+      value: "389",
+      label: "Official matches",
+      note: "FIRST Mid-Atlantic district",
+    },
+    {
+      value: "4",
+      label: "Subteams",
+      note: "Mechanical, Electrical, Programming, Operations",
+    },
   ],
   /** The one project that best explains why the team exists. */
   spotlight: {
@@ -101,7 +149,11 @@ export const awards: {
   event: string
   person?: string
 }[] = [
-  { year: 2026, name: "Gracious Professionalism Award", event: "FMA District Seneca Event" },
+  {
+    year: 2026,
+    name: "Gracious Professionalism Award",
+    event: "FMA District Seneca Event",
+  },
   {
     year: 2026,
     name: "FIRST Leadership Award Semi-Finalist",
@@ -113,7 +165,11 @@ export const awards: {
     name: "Team Sustainability Award sponsored by Dow",
     event: "FMA District Centennial Event",
   },
-  { year: 2025, name: "District Event Finalist", event: "FMA District Seneca Event" },
+  {
+    year: 2025,
+    name: "District Event Finalist",
+    event: "FMA District Seneca Event",
+  },
   { year: 2025, name: "Quality Award", event: "FMA District Seneca Event" },
   {
     year: 2025,
@@ -127,8 +183,16 @@ export const awards: {
     event: "FMA District Championship",
     person: "Sai Voruganti",
   },
-  { year: 2022, name: "Excellence in Innovation Award", event: "Altice USA, for VisualEyes" },
-  { year: 2022, name: "Excellence in Inspiration Award", event: "Optimum Innovator Awards" },
+  {
+    year: 2022,
+    name: "Excellence in Innovation Award",
+    event: "Altice USA, for VisualEyes",
+  },
+  {
+    year: 2022,
+    name: "Excellence in Inspiration Award",
+    event: "Optimum Innovator Awards",
+  },
   { year: 2022, name: "Judges' Award", event: "FMA District Bensalem Event" },
   {
     year: 2021,
@@ -142,80 +206,21 @@ export const awards: {
     person: "Sanmathi Priya Abiram Lakshmi Devi",
   },
   { year: 2009, name: "Website Award", event: "New York City Regional" },
-  { year: 2008, name: "Rookie Participation Award", event: "New York City Regional" },
+  {
+    year: 2008,
+    name: "Rookie Participation Award",
+    event: "New York City Regional",
+  },
 ]
 
 /** Awards per season, 2021 → 2026. Derived from `awards`; the hero
  *  charts it, so it is computed rather than hand-typed. */
-export const awardsByRecentSeason = [2021, 2022, 2023, 2024, 2025, 2026].map((year) => ({
-  year,
-  count: awards.filter((a) => a.year === year).length,
-}))
-
-// ─────────────────────────────────────────────────────────────
-// The journey — what a season actually looks like, and who does
-// which part of it. Lives on /journey, not the front page.
-// ─────────────────────────────────────────────────────────────
-
-export const journey = {
-  summary:
-    "FIRST reveals a brand-new game every January. From that moment we have six weeks to go from an empty shop floor to a competition-legal robot — and then a spring of district events to prove it works.",
-  phases: [
-    {
-      title: "Kickoff",
-      window: "Week 0",
-      blurb:
-        "The game drops. The whole team watches the reveal together, reads the rulebook cover to cover, and argues about strategy until we know what the robot has to be good at.",
-    },
-    {
-      title: "Design",
-      window: "Weeks 1–2",
-      blurb:
-        "Prototypes get built out of scrap to answer one question each. What survives becomes CAD, and CAD becomes a parts order.",
-    },
-    {
-      title: "Build",
-      window: "Weeks 2–5",
-      blurb:
-        "Mechanical machines and assembles. Electrical lays out the board and wires it. Programming writes autonomous routines against a robot that does not exist yet.",
-    },
-    {
-      title: "Drive practice",
-      window: "Week 6",
-      blurb:
-        "The robot finally moves. Drivers run cycles until the motions are muscle memory, and everything that breaks under real load gets fixed before it breaks at a competition.",
-    },
-    {
-      title: "Competition",
-      window: "March–April",
-      blurb:
-        "FIRST Mid-Atlantic district events, then the district championship. Between matches the pit crew repairs, iterates, and scouts every other robot on the field.",
-    },
-  ],
-}
-
-export const subteams = [
-  {
-    name: "Mechanical",
-    blurb: "Designs and builds the robot — chassis, drivetrain, mechanisms — and runs the shop.",
-    focus: ["Robot Design", "Shop Safety", "CAD", "Field Building"],
-  },
-  {
-    name: "Electrical",
-    blurb: "Wires the robot: power distribution, pneumatics, motors, and sensors.",
-    focus: ["Board Design", "Power Systems", "Sensors", "Motors"],
-  },
-  {
-    name: "Programming",
-    blurb: "Writes the Java that drives it — autonomous, vision, and controls.",
-    focus: ["Autonomous", "Vision", "Controls", "Data Analysis"],
-  },
-  {
-    name: "Operations",
-    blurb: "Grants, outreach, funding, PR — and this website.",
-    focus: ["Grants", "Impact", "Outreach", "Web & PR"],
-  },
-]
+export const awardsByRecentSeason = [2021, 2022, 2023, 2024, 2025, 2026].map(
+  (year) => ({
+    year,
+    count: awards.filter((a) => a.year === year).length,
+  })
+)
 
 // ─────────────────────────────────────────────────────────────
 // Outreach events. Deliberately a short strip on the front page —
@@ -232,7 +237,8 @@ export const events: {
   {
     name: "Hack.JPS",
     tag: "Hackathon",
-    blurb: "Our annual hackathon — students build and ship a project over one weekend.",
+    blurb:
+      "Our annual hackathon — students build and ship a project over one weekend.",
     href: "https://hackjps.org",
     image: hackJpsImage,
   },
@@ -245,70 +251,138 @@ export const events: {
   {
     name: "Video Game Night",
     tag: "Social",
-    blurb: "An open evening for anyone curious about the team. No experience needed.",
+    blurb:
+      "An open evening for anyone curious about the team. No experience needed.",
   },
 ]
 
-// Executive Board 2024–2025, grouped by area.
+// Executive Board 2026–2027, grouped by area.
 // Add a photo per person: give any member an `image: "/path.jpg"`.
 export const board: {
   group: string
   members: { name: string; role: string; image?: string }[]
 }[] = [
   {
-    group: "Leadership",
+    group: "Build Leadership",
     members: [
-      { name: "Shridhar Garg", role: "Build President", image: "/exec_images/shridhar.png" },
-      { name: "Medhansh Gada", role: "Build President", image: "/exec_images/medhansh.png" },
       {
-        name: "Trisha Panchangmath",
-        role: "Administrative President",
-        image: "/exec_images/trisha.png",
+        name: "Ishaan",
+        role: "Build President",
+      },
+      {
+        name: "Harshil K",
+        role: "Build President",
+      },
+    ],
+  },
+  {
+    group: "Mechanical",
+    members: [
+      {
+        name: "Shastha",
+        role: "Mechanical Captain",
+      },
+      {
+        name: "Dhairya P",
+        role: "Mechanical Captain",
+      },
+      {
+        name: "Asad",
+        role: "Mechanical Captain",
+      },
+      {
+        name: "Vivek",
+        role: "Mechanical Captain",
+      },
+    ],
+  },
+  {
+    group: "Field Design",
+    members: [
+      {
+        name: "Mandar Padole",
+        role: "Field Design Captain",
+      },
+      {
+        name: "Kaushik C",
+        role: "Field Design Captain",
+      },
+    ],
+  },
+  {
+    group: "Electrical",
+    members: [
+      {
+        name: "Olivia",
+        role: "Electrical Captain",
+      },
+      {
+        name: "Advik",
+        role: "Electrical Captain",
+      },
+      {
+        name: "Advait",
+        role: "Electrical Captain",
+      },
+      {
+        name: "Ahaan",
+        role: "Electrical Captain",
       },
     ],
   },
   {
     group: "Programming",
     members: [
-      { name: "Dhairya Sarvaiya", role: "Programming Captain", image: "/exec_images/dhairya.png" },
-      { name: "Rohan Saxena", role: "Programming Captain", image: "/exec_images/rohan.png" },
       {
-        name: "Abhinav Senthilkumar",
+        name: "Sarthak",
         role: "Programming Captain",
-        image: "/exec_images/abhinav.png",
       },
-      { name: "Sarthak Kumar", role: "Programming Captain", image: "/exec_images/sarthak.png" },
+      {
+        name: "Kriday",
+        role: "Programming Captain",
+      },
     ],
   },
   {
-    group: "Mechanical",
+    group: "Safety & Organization",
     members: [
-      { name: "Ishaan Ghai", role: "Mech Captain", image: "/exec_images/ishaan.png" },
-      { name: "Shastha Venkatesh", role: "Mech Captain", image: "/exec_images/shastha.png" },
-      { name: "Jahnavi Singh", role: "Mech Captain", image: "/exec_images/jahnavi.png" },
-      { name: "Dhairya Punatar", role: "Mech Captain", image: "/exec_images/dhairya1.png" },
-      { name: "Mandar Padole", role: "Safety Captain", image: "/exec_images/mandar.png" },
-    ],
-  },
-  {
-    group: "Electrical",
-    members: [
-      { name: "Priya Patel", role: "Electrical Captain", image: "/exec_images/priya.png" },
-      { name: "Harshil Kakabalia", role: "Electrical Captain", image: "/exec_images/harshil.png" },
-      { name: "Olivia Dutta", role: "Electrical Captain", image: "/exec_images/olivia.png" },
+      {
+        name: "Arjun",
+        role: "Safety & Organization Captain",
+      },
     ],
   },
   {
     group: "Operations",
     members: [
-      { name: "Namya Purani", role: "Operations Manager", image: "/exec_images/namya.png" },
-      // NOTE: listed as "Programming Captain" on the old site under
-      // Operations. Confirm the real title before the next edit.
-      { name: "Neerav Gupta", role: "Programming Captain", image: "/exec_images/neerav.png" },
-      { name: "Prathmesh Ghorpade", role: "Visual Production", image: "/exec_images/prathmesh.png" },
-      { name: "Aayushi Juthani", role: "Funding Manager", image: "/exec_images/aayushi.png" },
-      { name: "Olivia Dutta", role: "Outreach Coordinator", image: "/exec_images/olivia.png" },
-      { name: "Meer Patel", role: "PR Manager", image: "/exec_images/meer.png" },
+      {
+        name: "Meer",
+        role: "Operations President",
+      },
+      {
+        name: "Aryan",
+        role: "Operations Programming Manager",
+      },
+      {
+        name: "Prathmesh",
+        role: "Director of Visuals Production",
+      },
+      {
+        name: "Aadi",
+        role: "Mentoring Liaison",
+      },
+      {
+        name: "Olivia",
+        role: "Funding Manager",
+      },
+      {
+        name: "Ibrahim Ahmad",
+        role: "PR Manager",
+      },
+      {
+        name: "Arya Vora",
+        role: "PR Manager",
+      },
     ],
   },
 ]
@@ -329,32 +403,36 @@ export const sponsors: {
 }[] = [
   {
     name: "Optimum",
-    blurb: "Cost-effective, reliable internet and television services across the U.S.",
-    logo: "/sponsors/optimum.png",
+    blurb:
+      "Cost-effective, reliable internet and television services across the U.S.",
+    logo: "/sponsor-logos/optimum.png",
     logoInvert: true,
   },
   {
     name: "Hack Club",
-    blurb: "A global community of students who build projects and learn to code together.",
-    logo: "/sponsors/hack-club.png",
+    blurb:
+      "A global community of students who build projects and learn to code together.",
+    logo: "/sponsor-logos/hack-club.png",
   },
   {
     name: "GradeScout",
-    blurb: "A startup app that helps students stay on top of grades and assignments.",
-    logo: "/sponsors/gradescout.png",
+    blurb:
+      "A startup app that helps students stay on top of grades and assignments.",
+    logo: "/sponsor-logos/gradescout.png",
     logoInvert: true,
   },
   {
     name: "Kasa Baella Realty",
-    blurb: "A real estate agency serving Edison, Colonia, Metuchen, Woodbridge, and Piscataway.",
-    logo: "/sponsors/kasa-bella-realty.png",
+    blurb:
+      "A real estate agency serving Edison, Colonia, Metuchen, Woodbridge, and Piscataway.",
+    logo: "/sponsor-logos/kasa-bella-realty.png",
     logoInvert: true,
   },
   {
     name: "Electronic Technology Society of NJ",
     blurb:
       "Members share an interest in electronics through workshops, seminars, and community projects.",
-    logo: "/sponsors/etsnj.png",
+    logo: "/sponsor-logos/etsnj.png",
     logoInvert: true,
   },
   {
@@ -366,13 +444,91 @@ export const sponsors: {
     blurb: "A proud supporter of Team 2554.",
     // Source art is a photo collage, not a logo — it cannot read at 28px
     // in monochrome. Falls back to the set name until a real mark exists.
-    // logo: "/sponsors/ems-marcon.png",
+    // logo: "/sponsor-logos/ems-marcon.png",
   },
   {
     name: "ValueMate",
     blurb: "A proud supporter of Team 2554.",
   },
 ]
+
+// ─────────────────────────────────────────────────────────────
+// Sponsorship. Every word below is transcribed from the team's own
+// 2025-2026 Sponsorship Packet (public/sponsorship-packet.pdf) — the
+// tiers, the dollar ranges, and the benefits are the packet's, not
+// the site's. If the packet is reissued, replace the PDF and edit
+// these tiers to match it; the two must never disagree, because a
+// sponsor will read both.
+//
+// `contactEmail` is the marketing address the packet itself gives for
+// confirming sponsorship, which is deliberately not `team.email`.
+// ─────────────────────────────────────────────────────────────
+
+export const sponsorship = {
+  packetUrl: "/sponsorship-packet.pdf",
+  packetSeason: "2025-2026",
+  packetPages: 4,
+  contactEmail: "jpsroboticsmarketing@gmail.com",
+  /**
+   * Each tier is additive: it carries everything the tier above it in
+   * this list does, so `adds` lists only what is new at that level.
+   * The card copy says "plus everything before it" rather than
+   * repeating benefits six times.
+   */
+  tiers: [
+    {
+      name: "Friend",
+      range: "$50-$99",
+      adds: ["Name or logo on the team website"],
+    },
+    {
+      name: "Supporter",
+      range: "$100-$299",
+      adds: [
+        "Website logo links back to your site",
+        "Logo on promotional materials and social media",
+        "Opt-in: a flyer for your customers showing you support local STEM",
+      ],
+    },
+    {
+      name: "Bronze",
+      range: "$300-$499",
+      adds: [
+        "Logo displayed on the robot",
+        "A blurb about your organisation on the website",
+        "Logo on the poster in our pit at competitions",
+      ],
+    },
+    {
+      name: "Silver",
+      range: "$500-$999",
+      adds: [
+        "Logo on official team uniforms and merchandise",
+        "Logo and supporter info on the pit display slideshow",
+      ],
+    },
+    {
+      name: "Gold",
+      range: "$1,000-$2,999",
+      adds: [
+        "A dedicated video on our YouTube channel and social media",
+        "Verbal mention at every outreach event",
+      ],
+    },
+    {
+      name: "Platinum",
+      range: "$3,000+",
+      adds: [
+        "Logo and link on the website homepage, not just the sponsor list",
+        "Your product and support described in detail at outreach events",
+        "Opt-in: send us a banner to display at events",
+      ],
+    },
+  ],
+  /** Straight from the packet — non-cash help counts. */
+  inKindNote:
+    "Non-monetary contributions count too. If your organisation would rather give materials, machining, or expertise, tell us — it may qualify for a higher sponsorship level.",
+}
 
 // ─────────────────────────────────────────────────────────────
 // Press. Every item carries a real `href` to the actual article.
@@ -464,6 +620,7 @@ export const robot: {
 // ─────────────────────────────────────────────────────────────
 
 export const sectionColor = {
+  about: "var(--c-about)",
   impact: "var(--c-about)",
   build: "var(--c-season)",
   events: "var(--c-events)",
@@ -471,5 +628,4 @@ export const sectionColor = {
   sponsors: "var(--c-sponsors)",
   press: "var(--c-press)",
   contact: "var(--c-contact)",
-  journey: "var(--c-about)",
 } as const

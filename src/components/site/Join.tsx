@@ -62,7 +62,7 @@ export function Join() {
     >
       <div className="mx-auto w-full max-w-6xl px-6 py-24 sm:py-32">
         <SectionHeader
-          index="05"
+          index="06"
           eyebrow="Get involved"
           title="Say hello to the Warhawks."
           description="Students, mentors, and future sponsors are always welcome. No experience needed — most of the team joined knowing nothing about robots."
@@ -98,10 +98,12 @@ export function Join() {
                   size="sm"
                   nativeButton={false}
                   className="group"
-                  render={<a href={item.href} target="_blank" rel="noreferrer" />}
+                  render={
+                    <a href={item.href} target="_blank" rel="noreferrer" />
+                  }
                 >
                   {item.label}
-                  <ArrowUpRight className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                  <ArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Button>
               ))}
             </div>
@@ -110,10 +112,16 @@ export function Join() {
           {status === "success" ? (
             <div className="flex items-start border-t pt-8 lg:border-t-0 lg:pt-0">
               <div>
-                <p className="text-pretty">Your email app should have opened with the message ready to send.</p>
-                <p className="text-muted-foreground mt-3 text-sm text-pretty">
+                <p className="text-pretty">
+                  Your email app should have opened with the message ready to
+                  send.
+                </p>
+                <p className="mt-3 text-sm text-pretty text-muted-foreground">
                   If nothing happened, write to{" "}
-                  <a href={`mailto:${team.email}`} className="text-foreground underline">
+                  <a
+                    href={`mailto:${team.email}`}
+                    className="text-foreground underline"
+                  >
                     {team.email}
                   </a>{" "}
                   directly — we read everything.
@@ -142,7 +150,7 @@ export function Join() {
                   required
                 />
                 {emailError ? (
-                  <p id="email-error" className="text-destructive text-sm">
+                  <p id="email-error" className="text-sm text-destructive">
                     {emailError}
                   </p>
                 ) : null}
@@ -159,7 +167,11 @@ export function Join() {
                   required
                 />
               </div>
-              <Button type="submit" className="btn-green" disabled={status === "submitting"}>
+              <Button
+                type="submit"
+                className="btn-green"
+                disabled={status === "submitting"}
+              >
                 {status === "submitting" ? (
                   <>
                     <Loader2 className="animate-spin" />

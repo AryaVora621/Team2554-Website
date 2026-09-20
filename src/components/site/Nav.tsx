@@ -27,7 +27,7 @@ export function Nav() {
   }, [])
 
   /** A page link is current when the pathname matches. Hash links
-   *  (`/#sponsors`) point into the front page and are never marked —
+   *  (`/#contact`) point into the front page and are never marked —
    *  scroll position, not the route, decides where you are there. */
   const isCurrent = (href: string) => !href.includes("#") && pathname === href
 
@@ -71,7 +71,12 @@ export function Nav() {
               {item.label}
             </Link>
           ))}
-          <Button size="sm" nativeButton={false} render={<Link to="/#contact" />}>
+          <Button
+            size="sm"
+            className="btn-red"
+            nativeButton={false}
+            render={<Link to="/join" />}
+          >
             Join the team
           </Button>
         </nav>
@@ -91,9 +96,6 @@ export function Nav() {
                   not unmount on navigation the way a full page load used
                   to close it. */}
               <nav className="flex flex-col gap-1 px-4">
-                <SheetClose render={<Link to="/" className="border-b py-3 text-sm" />}>
-                  Home
-                </SheetClose>
                 {nav.map((item) => (
                   <SheetClose
                     key={item.href}
@@ -105,9 +107,9 @@ export function Nav() {
                 <SheetClose
                   render={
                     <Button
-                      className="mt-4"
+                      className="btn-red mt-4"
                       nativeButton={false}
-                      render={<Link to="/#contact" />}
+                      render={<Link to="/join" />}
                     />
                   }
                 >

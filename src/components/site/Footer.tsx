@@ -30,9 +30,6 @@ export function Footer() {
           <div>
             <p className="eyebrow">Pages</p>
             <nav className="mt-4 flex flex-col items-start gap-2.5">
-              <Link to="/" className="text-muted-foreground hover:text-foreground text-sm">
-                Home
-              </Link>
               {nav.map((item) => (
                 <Link
                   key={item.href}
