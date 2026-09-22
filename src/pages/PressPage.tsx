@@ -1,103 +1,102 @@
 import * as React from "react"
 import { ArrowUpRight } from "lucide-react"
 
-import { ImageSlot } from "@/components/site/ImageSlot"
-import { PageHeader } from "@/components/site/PageHeader"
 import { Reveal } from "@/components/site/Reveal"
 import { press, sectionColor } from "@/data/site"
+import { Seo } from "@/components/site/Seo"
+
+type PressItem = (typeof press)[number]
 
 /**
- * /press — every article, each one linked to the real thing.
+ * /press — every article, grouped by year, as a plain ledger.
  *
- * An item without an `href` renders as a plain card rather than a
- * dead link. There is exactly one of those right now (the DoD STEM
- * feature); see the note in src/data/site.ts.
+ * Same layout language as the award ledger on /awards: a year in the
+ * left column, the entries for that year to its right, one hairline
+ * between each. No imagery — the page is a list, not a gallery.
+ *
+ * An item without an `href` renders as plain text rather than a dead
+ * link. An item without a `year` lands in the trailing "Undated"
+ * group.
  */
 export function PressPage() {
-  const linked = press.filter((p) => p.href)
-  const unlinked = press.filter((p) => !p.href)
+  const groups = React.useMemo(() => {
+    const byYear = new Map<number | null, PressItem[]>()
+    for (const item of press) {
+      const key = item.year ?? null
+      byYear.set(key, [...(byYear.get(key) ?? []), item])
+    }
+    return [...byYear.entries()].sort(([a], [b]) => {
+      if (a === null) return 1
+      if (b === null) return -1
+      return b - a
+    })
+  }, [])
 
   return (
     <>
-      <PageHeader
-        eyebrow="In the press"
-        title={
-          <>
-            <span className="dim">What others</span> are saying.
-          </>
-        }
-        description="National television, the New Jersey State Senate, and our own sponsors — coverage of the Warhawks, linked to the source."
-        accent={sectionColor.press}
-      />
+      <Seo page="press" />
+      <header style={{ ["--accent"]: sectionColor.press } as React.CSSProperties}>
+        <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-6 sm:pt-24 sm:pb-8">
+          <Reveal>
+            <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
+              Warhawks In the Press.
+              <span className="text-muted-foreground block">
+                See what the media has to say about us.
+              </span>
+            </h1>
+          </Reveal>
+        </div>
+      </header>
 
       <section
         className="border-b"
         style={{ ["--accent"]: sectionColor.press } as React.CSSProperties}
       >
-        <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24">
-          <div className="grid gap-5 md:grid-cols-2">
-            {linked.map((p, i) => (
-              <Reveal key={p.href} delay={i * 70}>
-                <a
-                  href={p.href}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="row-hover group border-border/60 hover:border-border flex h-full flex-col overflow-hidden rounded-2xl border"
-                >
-                  {p.image ? (
-                    <ImageSlot
-                      src={p.image}
-                      alt={`${p.outlet}: ${p.title}`}
-                      aspect="aspect-video"
-                      rounded="rounded-none"
-                    />
-                  ) : null}
-                  <div className="flex flex-1 flex-col p-6">
-                    <p className="eyebrow accent-text flex items-center gap-2">
-                      <span className="accent-rule h-px w-4" />
-                      {p.outlet}
-                      {p.date ? (
-                        <span className="text-muted-foreground normal-case">· {p.date}</span>
-                      ) : null}
-                    </p>
-                    <h2 className="mt-4 text-lg leading-snug font-medium text-balance">
-                      “{p.title}”
-                    </h2>
-                    <p className="text-muted-foreground mt-3 text-sm text-pretty">
-                      {p.summary}
-                    </p>
-                    <span className="text-foreground mt-auto inline-flex items-center gap-1.5 pt-6 text-sm font-medium">
-                      Read at {p.outlet}
-                      <ArrowUpRight className="size-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
-                  </div>
-                </a>
-              </Reveal>
-            ))}
-          </div>
+        <div className="mx-auto w-full max-w-6xl px-6 pb-12 sm:pb-16">
+          {groups.map(([year, items], groupIndex) => (
+            <Reveal key={year ?? "undated"} delay={Math.min(groupIndex * 60, 240)}>
+              <div className="grid gap-x-10 gap-y-4 py-10 sm:grid-cols-[6rem_minmax(0,1fr)] sm:py-12">
+                <h2 className="mono accent-text text-sm font-semibold tabular-nums sm:pt-1">
+                  {year ?? "Undated"}
+                </h2>
 
-          {unlinked.length > 0 ? (
-            <Reveal className="mt-16 border-t pt-10">
-              <p className="eyebrow flex items-center gap-2.5">
-                <span className="accent-rule h-px w-6" />
-                Also covered by
-              </p>
-              <ul className="mt-6 grid gap-5 md:grid-cols-2">
-                {unlinked.map((p) => (
-                  <li
-                    key={p.title}
-                    className="border-border/60 flex h-full flex-col rounded-2xl border p-6"
-                  >
-                    <p className="eyebrow accent-text">{p.outlet}</p>
-                    <p className="mt-3 leading-snug font-medium text-balance">“{p.title}”</p>
-                    <p className="text-muted-foreground mt-3 text-sm text-pretty">
-                      {p.summary}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+                <ol className="border-t">
+                  {items.map((item) => {
+                    const body = (
+                      <>
+                        <p className="text-[17px] leading-snug font-semibold tracking-[-0.01em]">
+                          {item.outlet}
+                        </p>
+                        <p className="text-muted-foreground mt-3 text-pretty">
+                          {item.title}
+                          {item.href ? (
+                            <ArrowUpRight strokeWidth={1.5} className="ml-1.5 inline size-4 align-[-2px] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-foreground" />
+                          ) : null}
+                        </p>
+                      </>
+                    )
+
+                    return (
+                      <li key={item.title} className="border-b">
+                        {item.href ? (
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="row-hover group -mx-4 block rounded-lg px-4 py-6"
+                          >
+                            {body}
+                          </a>
+                        ) : (
+                          <div className="py-6">{body}</div>
+                        )}
+                      </li>
+                    )
+                  })}
+                </ol>
+              </div>
             </Reveal>
-          ) : null}
+          ))}
         </div>
       </section>
     </>

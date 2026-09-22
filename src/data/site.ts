@@ -11,7 +11,6 @@
 // ─────────────────────────────────────────────────────────────
 
 import aboutUsImage from "../../images/about_us_image/about_us_front.jpg"
-import dodStemImage from "../../images/DoD STEM Sponsors Student Innovators Through FIRST Robotics.webp"
 import hackJpsImage from "../../images/HackJPS.jpeg"
 import senatorDiegnanImage from "../../images/Office of Senator Patrick Diegnan.png"
 import stemDayImage from "../../images/StemDay.jpg"
@@ -28,7 +27,7 @@ export const team = {
   intro:
     "The Warhawks — John P. Stevens High School's FIRST Robotics team. Every season we design, build, and compete with a brand-new robot.",
   location: "Edison, NJ",
-  email: "warhawks2554@gmail.com",
+  email: "jpsrobotics@gmail.com",
   hackathonUrl: "https://hackjps.org",
   /** Team photo shown beside the "Who we are" copy in the About section. */
   photo: aboutUsImage as string | null,
@@ -73,9 +72,11 @@ export const seasonsCompeted = 2026 - team.rookieYear + 1
 
 export const nav = [
   { label: "Home", href: "/" },
+  { label: "About", href: "/about" },
   { label: "Team", href: "/team" },
   { label: "Press", href: "/press" },
   { label: "Sponsors", href: "/sponsors" },
+  { label: "Gallery", href: "/gallery" },
 ]
 
 // ─────────────────────────────────────────────────────────────
@@ -84,7 +85,7 @@ export const nav = [
 // ─────────────────────────────────────────────────────────────
 
 export const elsewhere: { label: string; href: string }[] = [
-  { label: "Hack.JPS", href: "https://hackjps.org" },
+  { label: "Hack JPS", href: "https://hackjps.org" },
   { label: "YouTube", href: "https://www.youtube.com/@warhawksteam2554" },
   { label: "Instagram", href: "https://www.instagram.com/jpsrobotics2554/" },
   { label: "Facebook", href: "https://www.facebook.com/jpsrobotics/" },
@@ -167,7 +168,7 @@ export const awards: {
   },
   {
     year: 2025,
-    name: "District Event Finalist",
+    name: "2nd Place — District Event Finalist",
     event: "FMA District Seneca Event",
   },
   { year: 2025, name: "Quality Award", event: "FMA District Seneca Event" },
@@ -235,7 +236,7 @@ export const events: {
   image?: string
 }[] = [
   {
-    name: "Hack.JPS",
+    name: "Hack JPS",
     tag: "Hackathon",
     blurb:
       "Our annual hackathon — students build and ship a project over one weekend.",
@@ -263,15 +264,22 @@ export const board: {
   members: { name: string; role: string; image?: string }[]
 }[] = [
   {
-    group: "Build Leadership",
+    group: "Leadership",
     members: [
       {
         name: "Ishaan",
+        image: "/exec_images/ishaan.png",
         role: "Build President",
       },
       {
         name: "Harshil K",
+        image: "/exec_images/harshil.png",
         role: "Build President",
+      },
+      {
+        name: "Meer",
+        image: "/exec_images/meer.png",
+        role: "Operations President",
       },
     ],
   },
@@ -280,10 +288,12 @@ export const board: {
     members: [
       {
         name: "Shastha",
+        image: "/exec_images/shastha.png",
         role: "Mechanical Captain",
       },
       {
         name: "Dhairya P",
+        image: "/exec_images/dhairya.png",
         role: "Mechanical Captain",
       },
       {
@@ -297,15 +307,20 @@ export const board: {
     ],
   },
   {
-    group: "Field Design",
+    group: "Field Design, Safety & Organization",
     members: [
       {
         name: "Mandar Padole",
+        image: "/exec_images/mandar.png",
         role: "Field Design Captain",
       },
       {
         name: "Kaushik C",
         role: "Field Design Captain",
+      },
+      {
+        name: "Arjun",
+        role: "Safety & Organization Captain",
       },
     ],
   },
@@ -314,6 +329,7 @@ export const board: {
     members: [
       {
         name: "Olivia",
+        image: "/exec_images/olivia.png",
         role: "Electrical Captain",
       },
       {
@@ -335,6 +351,7 @@ export const board: {
     members: [
       {
         name: "Sarthak",
+        image: "/exec_images/sarthak.png",
         role: "Programming Captain",
       },
       {
@@ -344,35 +361,20 @@ export const board: {
     ],
   },
   {
-    group: "Safety & Organization",
-    members: [
-      {
-        name: "Arjun",
-        role: "Safety & Organization Captain",
-      },
-    ],
-  },
-  {
     group: "Operations",
     members: [
-      {
-        name: "Meer",
-        role: "Operations President",
-      },
       {
         name: "Aryan",
         role: "Operations Programming Manager",
       },
       {
         name: "Prathmesh",
+        image: "/exec_images/prathmesh.png",
         role: "Director of Visuals Production",
       },
       {
-        name: "Aadi",
-        role: "Mentoring Liaison",
-      },
-      {
         name: "Olivia",
+        image: "/exec_images/olivia.png",
         role: "Funding Manager",
       },
       {
@@ -382,6 +384,10 @@ export const board: {
       {
         name: "Arya Vora",
         role: "PR Manager",
+      },
+      {
+        name: "Aadi",
+        role: "Mentoring Liaison",
       },
     ],
   },
@@ -412,14 +418,16 @@ export const sponsors: {
     name: "Hack Club",
     blurb:
       "A global community of students who build projects and learn to code together.",
-    logo: "/sponsor-logos/hack-club.png",
+    // Color flag on transparency — red reads on the dark page as-is.
+    // Renamed from hack-club.png when the color art replaced the black
+    // flag, so browsers can't serve the stale cached mark.
+    logo: "/sponsor-logos/hack-club-flag.png",
   },
   {
     name: "GradeScout",
     blurb:
       "A startup app that helps students stay on top of grades and assignments.",
     logo: "/sponsor-logos/gradescout.png",
-    logoInvert: true,
   },
   {
     name: "Kasa Baella Realty",
@@ -433,22 +441,23 @@ export const sponsors: {
     blurb:
       "Members share an interest in electronics through workshops, seminars, and community projects.",
     logo: "/sponsor-logos/etsnj.png",
-    logoInvert: true,
   },
   {
     name: "168 Hibachi Grill Inc.",
-    blurb: "Local hibachi restaurant supporting the Warhawks.",
+    blurb:
+      "A hibachi restaurant cooking teppanyaki-style Japanese food for Edison and the surrounding towns.",
   },
   {
     name: "EMS Marcon",
-    blurb: "A proud supporter of Team 2554.",
+    blurb:
+      "A Rahway, NJ marine automation company that has built cargo-control and engine-room systems for ships since 1978.",
     // Source art is a photo collage, not a logo — it cannot read at 28px
     // in monochrome. Falls back to the set name until a real mark exists.
     // logo: "/sponsor-logos/ems-marcon.png",
   },
   {
     name: "ValueMate",
-    blurb: "A proud supporter of Team 2554.",
+    blurb: "A local business backing the Warhawks' build season.",
   },
 ]
 
@@ -538,14 +547,27 @@ export const sponsorship = {
 export const press: {
   title: string
   outlet: string
+  /** Year of publication. Drives the year grouping on /press; an
+   *  item without one is listed last under "Undated". */
+  year?: number
   date?: string
   summary: string
   href?: string
   image?: string
 }[] = [
   {
+    title: "Code4Hope Hosts \"Hack to Business\" Workshop at HackJPS 2025",
+    outlet: "Code4Hope",
+    year: 2025,
+    date: "June 17, 2025",
+    summary:
+      "Code4Hope sponsored, mentored, and ran a \"Hack to Business\" workshop at HackJPS 2025, the Warhawks' two-day hackathon for high school students, and credits Team 2554 for the chance to teach local youth what goes into a project beyond the code.",
+    href: "https://blogs.code4hope.net/blog/code4hope-at-hackjps",
+  },
+  {
     title: "'First' Team 'WarHawks' Creates Device To Help Aid The Blind",
     outlet: "Cheddar News",
+    year: 2022, // VisualEyes' season; the Diegnan piece (May 2022) cites this segment
     summary:
       "Cheddar's Young Innovators series features Warhawks students Vivek Isukapalli and Priya Abiram and VisualEyes, the AI-powered hat they built to give blind and low-vision users spatial awareness.",
     href: "https://cheddar.com/media/first-team-warhawks-creates-device-to-help-aid-the-blind",
@@ -554,6 +576,7 @@ export const press: {
   {
     title: "Award-winning J.P. Stevens High School FIRST Robotics team honored",
     outlet: "Office of Senator Patrick Diegnan",
+    year: 2022,
     date: "May 2, 2022",
     summary:
       "State Senator Patrick Diegnan Jr. and Assemblymen Robert Karabinchak and Sterley Stanley recognise the Warhawks for VisualEyes and for programming courses that reached nearly 3,500 students worldwide. Originally reported by TAPinto Edison.",
@@ -567,21 +590,11 @@ export const press: {
   {
     title: "Supporting the Future of Innovation and STEM",
     outlet: "Optimum (Altice USA)",
+    year: 2022,
+    date: "May 6, 2022",
     summary:
       "Optimum's write-up of its Innovator Awards names Team 2554 of Edison, NJ as the Inspiration Award winner.",
     href: "https://www.optimum.com/about-us/news/articles/feature/community/supporting-future-innovation-and-stem",
-  },
-  {
-    title: "DoD STEM Sponsors Student Innovators Through FIRST Robotics",
-    outlet: "Department of Defense STEM",
-    summary:
-      "A DoD STEM feature on teams it sponsors, including the Warhawks and VisualEyes.",
-    // NO LINK ON PURPOSE. The original dodstem.us article could not be
-    // located — the site has since moved to dowstem.us and its blog
-    // archive does not go past 2020. Ask the team for the original URL
-    // and paste it here; until then this renders without a link rather
-    // than pointing somewhere wrong.
-    image: dodStemImage,
   },
 ]
 

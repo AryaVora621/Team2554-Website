@@ -29,7 +29,8 @@ export function Nav() {
   /** A page link is current when the pathname matches. Hash links
    *  (`/#contact`) point into the front page and are never marked —
    *  scroll position, not the route, decides where you are there. */
-  const isCurrent = (href: string) => !href.includes("#") && pathname === href
+  const current = pathname.replace(/\/+$/, "") || "/"
+  const isCurrent = (href: string) => !href.includes("#") && current === href
 
   return (
     <header
@@ -39,13 +40,12 @@ export function Nav() {
       )}
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-6">
-        <Link to="/" className="flex shrink-0 items-center gap-2">
+        <Link to="/" className="flex shrink-0 items-center">
           <img src={warhawksLogo} alt="The Warhawks — home" className="h-10 w-auto object-contain" />
-          <span className="eyebrow text-[0.7rem]">2554</span>
         </Link>
 
         <nav className="ml-auto hidden items-center gap-7 lg:flex">
-          {nav.map((item, i) => (
+          {nav.map((item) => (
             <Link
               key={item.href}
               to={item.href}
@@ -55,25 +55,12 @@ export function Nav() {
                 isCurrent(item.href) && "text-foreground"
               )}
             >
-              <span
-                className={cn(
-                  "mr-1.5",
-                  isCurrent(item.href) ? "accent-text" : "text-muted-foreground/50"
-                )}
-                style={
-                  isCurrent(item.href)
-                    ? ({ ["--accent"]: "var(--c-season)" } as React.CSSProperties)
-                    : undefined
-                }
-              >
-                {String(i + 1).padStart(2, "0")}
-              </span>
               {item.label}
             </Link>
           ))}
           <Button
             size="sm"
-            className="btn-red"
+            className="btn-green"
             nativeButton={false}
             render={<Link to="/join" />}
           >
@@ -88,9 +75,7 @@ export function Nav() {
             </SheetTrigger>
             <SheetContent side="right">
               <SheetHeader>
-                <SheetTitle className="flex items-baseline gap-2">
-                  The Warhawks <span className="eyebrow">2554</span>
-                </SheetTitle>
+                <SheetTitle>The Warhawks</SheetTitle>
               </SheetHeader>
               {/* Every item closes the sheet — on a router the panel does
                   not unmount on navigation the way a full page load used
@@ -107,7 +92,7 @@ export function Nav() {
                 <SheetClose
                   render={
                     <Button
-                      className="btn-red mt-4"
+                      className="btn-green mt-4"
                       nativeButton={false}
                       render={<Link to="/join" />}
                     />

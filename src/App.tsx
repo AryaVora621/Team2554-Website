@@ -3,8 +3,10 @@ import { BrowserRouter, Navigate, Route, Routes, useLocation } from "react-route
 
 import { Nav } from "@/components/site/Nav"
 import { Footer } from "@/components/site/Footer"
-import { TryoutsBanner } from "@/components/site/TryoutsBanner"
+import { AboutPage } from "@/pages/AboutPage"
 import { AwardsPage } from "@/pages/AwardsPage"
+import { GalleryPage } from "@/pages/GalleryPage"
+import { InfoPage } from "@/pages/InfoPage"
 import { HomePage } from "@/pages/HomePage"
 import { JoinPage } from "@/pages/JoinPage"
 import { PressPage } from "@/pages/PressPage"
@@ -35,13 +37,17 @@ function ScrollBehaviour() {
   return null
 }
 
-export function App() {
+/**
+ * Everything inside the router. Shared by the browser entry (wrapped
+ * in BrowserRouter) and the build-time prerender (wrapped in a
+ * StaticRouter per route), so both render the identical tree.
+ */
+export function AppShell() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollBehaviour />
       <div className="flex min-h-svh flex-col">
         <Nav />
-        <TryoutsBanner />
         <main className="flex-1">
           <Routes>
             <Route path="/" element={<HomePage />} />
@@ -50,6 +56,9 @@ export function App() {
             <Route path="/team" element={<TeamPage />} />
             <Route path="/press" element={<PressPage />} />
             <Route path="/sponsors" element={<SponsorsPage />} />
+            <Route path="/gallery" element={<GalleryPage />} />
+            <Route path="/about" element={<AboutPage />} />
+            <Route path="/info" element={<InfoPage />} />
             {/* Anything unknown lands on the front page rather than a
                 blank screen — this site is small enough not to need a
                 dedicated 404. */}
@@ -58,6 +67,14 @@ export function App() {
         </main>
         <Footer />
       </div>
+    </>
+  )
+}
+
+export function App() {
+  return (
+    <BrowserRouter>
+      <AppShell />
     </BrowserRouter>
   )
 }

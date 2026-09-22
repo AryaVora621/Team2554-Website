@@ -83,17 +83,23 @@
     --destructive: oklch(0.68 0.19 22);
     --border: oklch(1 0 0 / 8%);
     --input: oklch(1 0 0 / 12%);
-    --ring: oklch(0.60 0 0);
+    --ring: oklch(0.627 0.194 149.21);
 
-    /* Semantic colour. The ONLY chroma that ships.
-       Never the sole signal for a state — always paired with a
-       sign or an arrow glyph. */
-    --up: oklch(0.75 0.16 150);
+    /* The team accent. #15803D is the anchor; every other green on the
+       site is a lightness step on the same oklch hue (~150) — one
+       family, zero one-off greens. --team is a FILL colour (3.95:1 on
+       bg — large text/graphics only); accent TEXT uses --team-text.
+       A solid --team fill takes a white label (5.01:1, AA). */
+    --team: oklch(0.527 0.154 150.07);       /* #15803D */
+    --team-hover: oklch(0.448 0.119 151.33); /* hover of a solid fill */
+    --team-text: oklch(0.723 0.192 149.58);  /* accent text on dark, 8.7:1 */
+    --team-soft: color-mix(in oklch, var(--team) 12%, transparent);
+
+    /* Semantic colour. Never the sole signal for a state — always
+       paired with a sign or an arrow glyph. */
+    --up: oklch(0.723 0.192 149.58);
     --down: oklch(0.68 0.19 22);
     --amber: oklch(0.80 0.14 75);
-
-    /* Reserved: one accent slot for the Warhawks colour, added
-       later, meaning-bearing only. See TODOS.md. */
 
     --chart-1: oklch(0.95 0 0);
     --chart-2: oklch(0.82 0 0);
@@ -108,7 +114,7 @@
     --sidebar-accent: oklch(0.24 0 0);
     --sidebar-accent-foreground: oklch(0.985 0 0);
     --sidebar-border: oklch(1 0 0 / 8%);
-    --sidebar-ring: oklch(0.60 0 0);
+    --sidebar-ring: oklch(0.627 0.194 149.21);
 
     --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 }
@@ -142,16 +148,43 @@
   font-weight: 700;
 }
 
-/* Mono metadata — eyebrows, labels, the title block. The single
-   biggest "designed" tell in the system. */
+/* Closing-CTA headline. Sentence case, semibold, tightly kerned —
+   deliberately NOT .text-display: an 800-weight uppercase slab reads
+   as a poster, and a closing ask should read as a sentence. Modelled
+   on the linear.app closing CTA (Inter Display ~600, tight tracking,
+   short line height). */
+.cta-display {
+  font-weight: 600;
+  letter-spacing: -0.032em;
+  line-height: 1.12;
+}
+
+/* The one sanctioned glow on the site: a faint pool of the team green
+   behind the closing-CTA buttons. Content-bearing in the loosest
+   sense — it marks the ask — and deliberately near-subliminal: 14%
+   accent at the core, fully gone by 70% of the ellipse. Never on
+   cards, never anywhere else (rule 4 still stands for surfaces). */
+.cta-glow {
+  /* Centred ellipse, not bottom-anchored: it fades out on every side —
+     including the bottom — so there is no visible edge anywhere. */
+  background: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    color-mix(in oklch, var(--team) 18%, transparent),
+    transparent 72%
+  );
+}
+
+/* Eyebrows and labels. Sentence-case sans — the 11px all-caps mono
+   eyebrow is retired (DESIGN.md, Type). Nothing under 12px, no
+   uppercase below display size. */
 .eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.6875rem;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
+  font-size: 0.875rem;
+  letter-spacing: 0;
   font-weight: 500;
   color: var(--muted-foreground);
 }
+/* Mono is reserved for tabular NUMERALS — years, countdown digits,
+   spec values, the class code. Never labels or running text. */
 .mono {
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
@@ -177,6 +210,13 @@
 .hero-rise > *:nth-child(4) { animation-delay: 180ms; }
 .hero-rise > *:nth-child(5) { animation-delay: 240ms; }
 
+/* Image edge: 1px pure white at 10%, inset so it never widens the box.
+   Gives every photo the same faint depth on the near-black ground. */
+.img-outline {
+  outline: 1px solid oklch(1 0 0 / 0.1);
+  outline-offset: -1px;
+}
+
 .row-hover {
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
@@ -200,165 +240,20 @@
     transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* ── Construction dressing ───────────────────────────────────
-   The robot card is a placeholder for a photo that does not exist
-   yet, so it leans into the shop it stands in for: hazard tape on
-   the edges, a faint cutting-mat grid behind. All of it is driven
-   by --build-orange set on the card, so nothing here hardcodes a
-   colour the theme does not own. */
-.hazard-band {
-  background-image: repeating-linear-gradient(
-    -45deg,
-    var(--build-orange) 0 10px,
-    transparent 10px 20px
-  );
-  background-size: 28.28px 28.28px;
-  opacity: 0.55;
-}
-.hazard-band-animated {
-  animation: hazard-march 2.4s linear infinite;
-}
-@keyframes hazard-march {
-  from { background-position: 0 0; }
-  to   { background-position: 28.28px 0; }
-}
-
-/* Cutting-mat grid. Faded out toward the bottom so the footer strip
-   reads as a separate surface rather than a continuation. */
-.build-grid {
-  background-image:
-    linear-gradient(
-      to right,
-      color-mix(in oklch, var(--foreground) 5%, transparent) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      to bottom,
-      color-mix(in oklch, var(--foreground) 5%, transparent) 1px,
-      transparent 1px
-    );
-  background-size: 34px 34px;
-  mask-image: linear-gradient(to bottom, black 0%, transparent 85%);
-}
-
-/* The live pip next to BUILD IN PROGRESS. */
-.build-pulse {
-  animation: build-pulse 2s ease-in-out infinite;
-}
-@keyframes build-pulse {
-  0%, 100% { opacity: 1; }
-  50%      { opacity: 0.35; }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .hero-rise > * { animation: none; }
   .reveal-armed .reveal { opacity: 1; transform: none; transition: none; }
-  .tryouts-track { animation: none; }
-  .hazard-band-animated { animation: none; }
-  .build-pulse { animation: none; }
-}
-
-/* Sponsor marquee. The track is rendered twice; travelling exactly -50%
-   lands the clone where the original began, so the loop is seamless. */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-/* Recruitment alert. Two identical messages cross the viewport so the loop
-   is seamless; a caution mark leads each part, so the warning reads wherever
-   the ticker happens to be. */
-.tryouts-banner {
-  position: sticky;
-  top: 4rem;
-  z-index: 40;
-  display: flex;
-  min-height: 3rem;
-  overflow: hidden;
-  border-block: 1px solid color-mix(in oklch, var(--down) 82%, transparent);
-  background: oklch(0.095 0.008 22);
-  color: var(--down);
-  box-shadow: inset 0 0 24px color-mix(in oklch, var(--down) 8%, transparent);
-}
-
-.tryouts-ticker {
-  display: flex;
-  min-width: 0;
-  flex: 1;
-  align-items: center;
-  overflow: hidden;
-  mask-image: linear-gradient(to right, transparent, black 2.5rem, black calc(100% - 2.5rem), transparent);
-}
-
-.tryouts-track {
-  display: flex;
-  width: max-content;
-  min-width: max-content;
-  animation: tryouts-scroll 34s linear infinite;
-  will-change: transform;
-}
-
-.tryouts-message {
-  display: inline-flex;
-  min-width: 100vw;
-  flex: 0 0 auto;
-  align-items: center;
-  /* space-around, NOT flex-start. Each copy is forced to 100vw so the
-     track always outruns the viewport, and with flex-start the surplus
-     piled up as dead space at the end of every copy — the visible gap
-     when the loop came around. Distributing it puts that width between
-     the parts instead. Edge space is half the inter-part space, so copy
-     A's tail plus copy B's head add up to exactly one internal gap and
-     the seam is invisible. padding-inline is half of gap for the same
-     reason, for the case where the parts overflow 100vw on their own. */
-  justify-content: space-around;
-  gap: 3rem;
-  padding-inline: 1.5rem;
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  line-height: 1;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
-
-.tryouts-part {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-
-.tryouts-caution {
-  width: 1.05rem;
-  height: 1.05rem;
-  flex: 0 0 auto;
-  color: var(--down);
-}
-
-.tryouts-countdown {
-  display: inline-flex;
-  gap: 0.55rem;
-  border: 1px solid color-mix(in oklch, var(--down) 58%, transparent);
-  padding: 0.45rem 0.65rem;
-  background: #090909;
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0.08em;
-}
-
-@keyframes tryouts-scroll {
-  to { transform: translateX(-50%); }
 }
 
 /* ── Section accents ─────────────────────────────────────────────
-   One hue FAMILY, not six unrelated colours. Every section is a green,
-   separated by lightness and a small hue drift (140-168) so they read as
-   a ladder rather than a rainbow — and green is the team's own accent.
+   One hue FAMILY, not six unrelated colours. Every section is a
+   lightness step of the team accent (--team, #15803D, hue ~150) so
+   they read as a ladder rather than a rainbow.
 
-   Lightness stays at 0.70 or above so every shade clears AA on
-   --background. Measured ratios, darkest first:
-     team 7.87 · events 9.50 · press 10.16 · season/contact 11.28
-     sponsors 12.49 · about 13.64
+   Every step clears AA for small text on --background. Measured
+   ratios, darkest first:
+     team (#16a34a) 5.67 · events/press (#22c55e) 8.70
+     season/sponsors/contact (#4ade80) 11.19 · about (#86efac) 13.7
 
    Where they are allowed: the section index numeral, the rule beside it,
    and small marks (dots, chips, tags). NEVER a fill, a gradient, or a
@@ -366,17 +261,15 @@
    ────────────────────────────────────────────────────────────── */
 
 :root {
-  --c-about:    oklch(0.86 0.14 158);
-  --c-season:   oklch(0.80 0.17 150);
-  --c-events:   oklch(0.75 0.16 155);
-  --c-team:     oklch(0.70 0.15 150);
-  --c-sponsors: oklch(0.83 0.16 160);
-  --c-press:    oklch(0.77 0.17 146);
-  --c-contact:  oklch(0.80 0.17 150);
-
-  /* The one non-green accent: recruiting. Kept out of the ladder above
-     on purpose — it marks a single call to action, not a section. */
-  --c-join:     oklch(0.55 0.21 25);
+  /* Every step is the accent hue (~150, from --team / #15803D) at a
+     different lightness — derived, never invented. */
+  --c-about:    oklch(0.871 0.15 154.45);   /* green-300 */
+  --c-season:   oklch(0.792 0.209 151.71);  /* green-400 */
+  --c-events:   oklch(0.723 0.192 149.58);  /* green-500 */
+  --c-team:     oklch(0.627 0.194 149.21);  /* green-600 */
+  --c-sponsors: oklch(0.792 0.209 151.71);  /* green-400 */
+  --c-press:    oklch(0.723 0.192 149.58);  /* green-500 */
+  --c-contact:  oklch(0.792 0.209 151.71);  /* green-400 */
 }
 
 /* Set --accent on a section root; these read it. Falls back to neutral
@@ -407,23 +300,13 @@
   user-select: none;
 }
 
-/* Solid green action. Dark label, because white on this green measures
-   1.68:1 and fails badly — dark text measures 11.07:1. */
+/* Solid team-green action — the accent as a fill. White label
+   measures 5.01:1 on #15803D, clearing AA; hover steps DOWN the
+   same hue ladder rather than glowing brighter. */
 .btn-green {
-  background-color: var(--c-season);
-  color: oklch(0.16 0 0);
-}
-.btn-green:hover:not(:disabled) {
-  background-color: oklch(0.85 0.17 150);
-}
-
-/* Solid red action — the one recruiting CTA ("Join the team"), which is
-   deliberately the only thing on the site that is not green. White label:
-   this red measures 4.9:1 against white, clearing AA. */
-.btn-red {
-  background-color: var(--c-join);
+  background-color: var(--team);
   color: oklch(0.99 0 0);
 }
-.btn-red:hover:not(:disabled) {
-  background-color: oklch(0.61 0.21 25);
+.btn-green:hover:not(:disabled) {
+  background-color: var(--team-hover);
 }
