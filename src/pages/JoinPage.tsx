@@ -2,11 +2,13 @@ import * as React from "react"
 import { ArrowUpRight, Check, Copy } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { IconSwap } from "@/components/site/IconSwap"
 import { Reveal } from "@/components/site/Reveal"
-import { joining, team, tryouts } from "@/data/site"
+import { joining, sectionColor, team, tryouts } from "@/data/site"
 import classroomLogo from "../../images/logos/google-classroom.svg"
 import docsLogo from "../../images/logos/google-docs.png"
 import slidesLogo from "../../images/logos/google-slides.png"
+import { Seo } from "@/components/site/Seo"
 
 /** Reverts to the copy icon this long after a successful copy. */
 const COPIED_MS = 2000
@@ -41,7 +43,7 @@ function ClassroomCode() {
         {joining.classroomCode}
       </code>
       <Button variant="outline" onClick={copy} aria-label="Copy the class code">
-        {copied ? <Check /> : <Copy />}
+        <IconSwap active={copied} on={<Check />} off={<Copy />} />
         {copied ? "Copied" : "Copy code"}
       </Button>
       <Button
@@ -150,71 +152,66 @@ export function JoinPage() {
   ]
 
   return (
-    <div style={{ ["--accent"]: "var(--c-join)" } as React.CSSProperties}>
-      <header className="border-b">
-        <div className="mx-auto w-full max-w-6xl px-6 py-14 sm:py-20">
-          <Reveal className="grid gap-10 md:grid-cols-[minmax(0,1fr)_18rem] md:items-end">
-            <div>
-              <p className="eyebrow flex items-center gap-2.5 text-muted-foreground">
-                <span className="accent-rule h-px w-6" />
-                Team {team.number} / Tryouts
-              </p>
-              <h1 className="mt-7 text-3xl font-medium tracking-[-0.035em] text-balance sm:text-4xl">
-                Three steps to join the Warhawks.
-              </h1>
-            </div>
-
-            <div className="border-l pl-5">
-              <p className="text-sm leading-relaxed text-muted-foreground">
-                Open to all JPS students. No experience needed — most of the
-                team joined knowing nothing about robots.
-              </p>
-              <p className="mono mt-4 text-xs tracking-[0.16em] text-muted-foreground/70 uppercase">
-                Deadline · {tryouts.deadlineLabel}
-              </p>
-            </div>
+    <>
+      <Seo page="join" />
+      <section
+        className="border-b"
+        style={{ ["--accent"]: sectionColor.contact } as React.CSSProperties}
+      >
+        <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24">
+          {/* Same masthead voice as /sponsors, /team, and /press: the
+              claim in white, the elaboration in gray on its own line. */}
+          <Reveal>
+            <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
+              Join the Warhawks.
+              <span className="text-muted-foreground block">
+                Open to all JPS students. Applications are due{" "}
+                {tryouts.deadlineLabel}.
+              </span>
+            </h1>
           </Reveal>
-        </div>
-      </header>
 
-      <section className="border-b">
-        <div className="mx-auto w-full max-w-6xl px-6 py-12 sm:py-16">
-          <ol className="border-t">
-            {steps.map((step, index) => (
-              <Reveal key={step.title} delay={Math.min(index * 60, 180)}>
-                <li className="grid gap-x-8 gap-y-3 border-b py-10 sm:grid-cols-[4rem_minmax(0,1fr)]">
-                  <span className="mono accent-text text-sm font-semibold tabular-nums">
+          {/* The steps, as a ledger — the same rows the awards and press
+              pages use: numeral left, content right, one hairline each. */}
+          <Reveal delay={80}>
+            <ol className="mt-16 border-t sm:mt-24">
+              {steps.map((step, index) => (
+                <li
+                  key={step.title}
+                  className="grid gap-x-10 gap-y-3 border-b py-10 sm:grid-cols-[6rem_minmax(0,1fr)] sm:py-12"
+                >
+                  <span className="mono accent-text text-sm font-semibold tabular-nums sm:pt-1">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div className="max-w-2xl">
-                    <h2 className="flex items-center gap-2.5 font-medium tracking-tight text-pretty">
+                  <div>
+                    <h2 className="flex items-center gap-2.5 text-[17px] leading-snug font-semibold tracking-[-0.01em] text-pretty">
                       {step.title}
                       {step.mark}
                     </h2>
-                    <p className="mt-3 text-sm leading-relaxed text-muted-foreground text-pretty">
-                      {step.body}
-                    </p>
+                    <p className="text-muted-foreground mt-3 text-pretty">{step.body}</p>
                     {step.extra}
                   </div>
                 </li>
-              </Reveal>
-            ))}
-          </ol>
+              ))}
+            </ol>
+          </Reveal>
 
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2">
-            <p className="text-sm text-muted-foreground text-pretty">
-              Stuck on any of it? Email us and a student on the team will
-              answer.
-            </p>
-            <a
-              href={`mailto:${team.email}`}
-              className="text-sm text-foreground underline underline-offset-4"
-            >
-              {team.email}
-            </a>
-          </div>
+          <Reveal delay={140}>
+            <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2">
+              <p className="text-muted-foreground text-sm text-pretty">
+                Stuck on any of it? Email us and a student on the team will
+                answer.
+              </p>
+              <a
+                href={`mailto:${team.email}`}
+                className="text-foreground -my-3 inline-block py-3 text-sm underline underline-offset-4"
+              >
+                {team.email}
+              </a>
+            </div>
+          </Reveal>
         </div>
       </section>
-    </div>
+    </>
   )
 }

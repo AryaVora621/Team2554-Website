@@ -3,10 +3,9 @@ import { ArrowRight } from "lucide-react"
 import { Link } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
-import { ImageSlot } from "@/components/site/ImageSlot"
-import { PageHeader } from "@/components/site/PageHeader"
 import { Reveal } from "@/components/site/Reveal"
 import { board, sectionColor } from "@/data/site"
+import { Seo } from "@/components/site/Seo"
 
 function initials(name: string) {
   return name
@@ -17,71 +16,127 @@ function initials(name: string) {
     .toUpperCase()
 }
 
-/** /team — the executive board. Moved off the front page: a visitor
- *  who has not decided they care about the team yet does not need
- *  twenty-one headshots. */
-export function TeamPage() {
-  const total = board.reduce((n, g) => n + g.members.length, 0)
+/**
+ * A member tile, 1:1 with linear.app/about's team grid: a bare
+ * grayscale portrait (no card, no border), name in white beneath it,
+ * role in the accent under the name. Members without a photo hold
+ * the same box with their initials so the grid never gaps.
+ */
+function MemberTile({ member }: { member: { name: string; role: string; image?: string } }) {
+  return (
+    <figure>
+      <div className="bg-card img-outline relative aspect-square overflow-hidden rounded-md">
+        {member.image ? (
+          /* object-top: the source headshots are portrait; a centred
+             square crop takes the top of the head off. Anchoring to the
+             top keeps the face whole and crops the torso instead. */
+          <img
+            src={member.image}
+            alt={member.name}
+            loading="lazy"
+            width={480}
+            height={480}
+            className="absolute inset-0 h-full w-full object-cover object-top"
+          />
+        ) : (
+          <span className="text-muted-foreground/60 absolute inset-0 grid place-items-center text-2xl font-semibold tracking-tight">
+            {initials(member.name)}
+          </span>
+        )}
+      </div>
+      <figcaption className="mt-3.5">
+        <p className="text-sm font-semibold tracking-tight">{member.name}</p>
+        <p className="text-muted-foreground mt-0.5 text-[13px]">{member.role}</p>
+      </figcaption>
+    </figure>
+  )
+}
 
+/** /team — the executive board, laid out like linear.app/about:
+ *  a split masthead (claim left, voice right), then a bare portrait
+ *  grid per subteam. No cards, no borders — the faces are the page. */
+export function TeamPage() {
   return (
     <>
-      <PageHeader
-        eyebrow="Student leadership"
-        title={
-          <>
-            <span className="dim">Our</span> executive board.
-          </>
-        }
-        description={`${total} students lead the build, run the team, and pass what they know on to the next season.`}
-        accent={sectionColor.team}
-      />
-
+      <Seo page="team" />
       <section
         className="border-b"
         style={{ ["--accent"]: sectionColor.team } as React.CSSProperties}
       >
-        <div className="mx-auto w-full max-w-6xl space-y-14 px-6 py-20 sm:py-24">
-          {board.map((group) => (
-            <div key={group.group}>
-              <Reveal className="flex items-center gap-3 border-b pb-3">
-                <span className="accent-dot" />
-                <h2 className="eyebrow accent-text">{group.group}</h2>
-                <span className="mono text-muted-foreground/50 text-xs">
-                  {String(group.members.length).padStart(2, "0")}
-                </span>
-                <span className="bg-border h-px flex-1" />
-              </Reveal>
-
-              <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
-                {group.members.map((m, i) => (
-                  <Reveal key={`${m.name}-${m.role}`} delay={i * 50}>
-                    <div className="row-hover border-border/60 hover:border-border h-full rounded-xl border p-3">
-                      <ImageSlot
-                        src={m.image}
-                        alt={m.name}
-                        aspect="aspect-[3/4]"
-                        label={initials(m.name)}
-                      />
-                      <div className="mt-3 px-1 pb-1">
-                        <p className="font-medium tracking-tight">{m.name}</p>
-                        <p className="text-muted-foreground mt-0.5 text-sm">{m.role}</p>
-                      </div>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
+        <div className="mx-auto w-full max-w-6xl px-6 pt-16 pb-20 sm:pt-24 sm:pb-24">
+          {/* Split masthead: headline left, statement + recruiting
+              link right — the reference's exact arrangement. */}
+          <Reveal className="grid gap-10 lg:grid-cols-2 lg:gap-16">
+            <h1 className="cta-display max-w-md text-[clamp(1.9rem,3.6vw,2.6rem)]">
+              Meet the team behind the Warhawks
+            </h1>
+            {/* The voice statement is desktop furniture — on a phone it
+                pushes the faces (the point of the page) below the fold,
+                so it only appears from sm up. */}
+            <div className="hidden max-w-lg sm:block">
+              <p className="text-lg leading-relaxed text-foreground/90 sm:text-xl">
+                We are builders and programmers. Problem solvers and
+                storytellers. We are a diverse team of students, all makers
+                at heart.
+              </p>
+              <Link
+                to="/join"
+                className="text-muted-foreground hover:text-foreground group mt-5 -mb-3 inline-flex items-center gap-1.5 py-3 text-sm transition-colors"
+              >
+                We're recruiting
+                <ArrowRight strokeWidth={1.5} className="size-3.5 transition-transform group-hover:translate-x-0.5" />
+              </Link>
             </div>
-          ))}
+          </Reveal>
 
-          <Reveal className="flex flex-wrap items-center justify-between gap-5 border-t pt-10">
-            <p className="text-muted-foreground text-pretty">
-              The board is elected from the team each spring — every one of these roles is
-              filled by a student.
-            </p>
-            <Button className="btn-red" nativeButton={false} render={<Link to="/join" />}>
-              Join the team
-              <ArrowRight className="opacity-50" />
-            </Button>
+          <div className="mt-20 space-y-20 sm:mt-24">
+            {board.map((group) => (
+              <div key={group.group}>
+                <Reveal>
+                  <h2 className="eyebrow accent-text">{group.group}</h2>
+                </Reveal>
+                <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-4">
+                  {group.members.map((m, i) => (
+                    <Reveal key={`${m.name}-${m.role}`} delay={Math.min(i * 50, 200)}>
+                      <MemberTile member={m} />
+                    </Reveal>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Closing CTA — same pattern as /sponsors: two-line
+              .cta-display ask, backglow, two rounded-full pills. */}
+          <Reveal className="relative py-24 text-center sm:py-40">
+            <div
+              aria-hidden
+              className="cta-glow pointer-events-none absolute bottom-20 left-1/2 h-64 w-[min(38rem,90%)] -translate-x-1/2 sm:bottom-28"
+            />
+            <h2 className="cta-display relative mx-auto text-[clamp(1.75rem,3.6vw,2.75rem)]">
+              Be part of what we build.
+              <br />
+              Join the Warhawks today.
+            </h2>
+            <div className="relative mt-9 flex flex-wrap items-center justify-center gap-3">
+              <Button
+                size="lg"
+                nativeButton={false}
+                className="rounded-full px-7"
+                render={<Link to="/join" />}
+              >
+                Join the Team
+              </Button>
+              <Button
+                size="lg"
+                variant="secondary"
+                nativeButton={false}
+                className="rounded-full px-7"
+                render={<Link to="/#contact" />}
+              >
+                Contact Us
+              </Button>
+            </div>
           </Reveal>
         </div>
       </section>

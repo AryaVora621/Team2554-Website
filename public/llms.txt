@@ -1,0 +1,43 @@
+# FRC Team 2554 — The Warhawks
+
+> The Warhawks are the FIRST Robotics Competition (FRC) team at John P. Stevens High School in Edison, New Jersey. Founded in 2008, the team competes in the FIRST Mid-Atlantic district, designs and builds a new competition robot every season, and runs STEM outreach including the Hack JPS hackathon. This site is the team's official website.
+
+Key facts:
+- Team number: 2554
+- Team name: The Warhawks (also "JPS Robotics", "JPS Warhawks")
+- School: John P. Stevens High School, Edison, NJ, USA
+- Program: FIRST Robotics Competition, FIRST Mid-Atlantic district
+- Rookie year: 2008
+- Subteams: Mechanical, Electrical, Programming, Operations
+- Contact: jpsrobotics@gmail.com (general), jpsroboticsmarketing@gmail.com (sponsorship)
+- Competition record: https://www.thebluealliance.com/team/2554
+- Hackathon: https://hackjps.org
+
+## Pages
+
+- [Home](https://jpsrobotics2554.org/): Overview of the team and recent awards.
+- [About](https://jpsrobotics2554.org/about): Team story, history since 2008, and what each subteam does.
+- [Team](https://jpsrobotics2554.org/team): The student executive board and captains.
+- [Awards](https://jpsrobotics2554.org/awards): Complete award history, sourced from The Blue Alliance.
+- [Press](https://jpsrobotics2554.org/press): Media coverage, including Cheddar News, the NJ State Senate, Optimum, and Code4Hope.
+- [Sponsors](https://jpsrobotics2554.org/sponsors): Current sponsors and sponsorship tiers ($50 to $3,000+).
+- [Sponsorship packet (PDF)](https://jpsrobotics2554.org/sponsorship-packet.pdf): The 2025-2026 sponsorship tiers and benefits.
+- [Gallery](https://jpsrobotics2554.org/gallery): Photos from build season, competitions, and outreach.
+- [Join](https://jpsrobotics2554.org/join): How JPS students try out. No experience required.
+- [Info & links](https://jpsrobotics2554.org/info): Every external link for the team in one place.
+
+## Notable achievements
+
+- 2026: Gracious Professionalism Award, FMA District Seneca Event
+- 2025: District Event Finalist and Quality Award, FMA District Seneca Event; Team Sustainability Award, FMA District Centennial Event
+- 2022: Excellence in Innovation Award (Altice USA) and Excellence in Inspiration Award (Optimum Innovator Awards) for VisualEyes, an AI wearable that describes objects aloud for blind and low-vision users; featured on Cheddar News
+- 2021: FIRST Innovation Challenge Semi-Finalist, presented by Qualcomm
+- Free programming courses that reached nearly 3,500 students worldwide
+
+## Social
+
+- YouTube: https://www.youtube.com/@warhawksteam2554
+- Instagram: https://www.instagram.com/jpsrobotics2554/
+- Facebook: https://www.facebook.com/jpsrobotics/
+- TikTok: https://www.tiktok.com/@warhawks2554
+- GitHub: https://github.com/Team2554

@@ -1,11 +1,21 @@
 import { StrictMode } from "react"
-import { createRoot } from "react-dom/client"
+import { createRoot, hydrateRoot } from "react-dom/client"
 
 import "./index.css"
 import App from "./App.tsx"
 
-createRoot(document.getElementById("root")!).render(
+const root = document.getElementById("root")!
+const app = (
   <StrictMode>
     <App />
   </StrictMode>
 )
+
+// Prerendered pages (see scripts/prerender.mjs) arrive with markup
+// already in #root — attach to it rather than throwing it away. A
+// bare index.html (dev server, unknown routes) still client-renders.
+if (root.hasChildNodes()) {
+  hydrateRoot(root, app)
+} else {
+  createRoot(root).render(app)
+}

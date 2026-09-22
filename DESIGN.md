@@ -21,12 +21,17 @@ earned. Reviewed by `/plan-design-review` on 2026-08-25.
    `--card` vs `--background` is **1.06:1** — surfaces have no luminance
    separation, so a border is not optional on `<Panel>`. Without it the panel
    does not look flat, it disappears.
-3. **Color is rationed to meaning.** `--up` and `--down` mark a value going up or
-   down. Real sponsor logos keep their color. Everything else — every border,
-   label, icon tile, button, pill — is gray. Color is never used to make
-   something look nice.
+3. **Color is rationed to meaning.** The team accent `--team` (`#15803D`) marks
+   identity and action: the primary CTA, section index marks, accent text and
+   small marks (dots, rules, chips). `--up` and `--down` mark a value going up
+   or down. Real sponsor logos keep their color. Everything else — every
+   border, label, icon tile, pill — is gray. Color is never used to make
+   something look nice, and the accent is never a large surface fill.
 4. **Cards have no shadow, no gradient, no glow.** Icon tiles are flat dark
-   rounded squares with a plain icon. Never a gradient tile.
+   rounded squares with a plain icon. Never a gradient tile. One sanctioned
+   exception lives outside any card: `.cta-glow`, a near-subliminal radial
+   pool of `--team` behind the closing-CTA buttons (14% at the core, gone by
+   70%). It marks the ask; it appears nowhere else.
 5. **Every panel leads with a number**, set large, heavy, and `tabular-nums`.
 6. **Pills carry metadata** — rounded-full, hairline, 12px.
 7. **Buttons come in a matched pair** — light primary, dark hairline secondary,
@@ -44,11 +49,27 @@ earned. Reviewed by `/plan-design-review` on 2026-08-25.
 --border:     oklch(1 0 0 / 8%);  --input: oklch(1 0 0 / 12%);
 --ring:       oklch(0.60 0 0);
 --primary:    oklch(0.97 0 0);    --primary-foreground: oklch(0.16 0 0);
---up:         oklch(0.75 0.16 150);  /* positive delta only */
---down:       oklch(0.68 0.19 22);   /* negative delta only */
+--up:         oklch(0.723 0.192 149.58);  /* positive delta only */
+--down:       oklch(0.68 0.19 22);        /* negative delta only */
 --radius:     0.75rem;
-/* --team: reserved. One accent slot, added later, meaning-bearing only. */
+
+/* The team accent. #15803D is the anchor; everything else in the
+   family is derived from it on the same oklch hue (~150), never
+   invented ad hoc. */
+--team:       oklch(0.527 0.154 150.07);  /* #15803D — solid CTA fills */
+--team-hover: oklch(0.448 0.119 151.33);  /* hover of a solid --team fill */
+--team-text:  oklch(0.723 0.192 149.58);  /* accent TEXT on the dark bg */
+--team-soft:  color-mix(in oklch, var(--team) 12%, transparent); /* chips */
+--ring:       oklch(0.627 0.194 149.21);  /* focus rings take the accent */
 ```
+
+**Accent derivation.** `#15803D` sits on the oklch hue-150 line. Anything that
+needs "a green" — hover states, accent text, the section ladder, `--up` —
+takes a lightness step on that same hue, so the site has one green family and
+zero one-off greens. `--team` itself is a *fill* color: on `--background` it
+measures 3.95:1, which passes for large text and graphics but NOT body text,
+so accent-colored text always uses `--team-text` instead. A solid `--team`
+fill takes a white label (5.01:1, AA).
 
 Measured contrast (WCAG, sRGB) — all pass AA for body text:
 
@@ -56,8 +77,9 @@ Measured contrast (WCAG, sRGB) — all pass AA for body text:
 |---|---|---|---|
 | `--foreground` | `#fafafa` | 18.96 | 17.85 |
 | `--muted-foreground` | `#989898` | 6.87 | 6.47 |
-| `--ring` | `#808080` | 5.01 | 4.72 |
-| `--up` | `#55c975` | 9.47 | 8.91 |
+| `--team-text` | `#22c55e` | 8.70 | 8.19 |
+| `--team` (fill; white label on top: 5.01) | `#15803d` | 3.95 (large/graphics only) | 3.72 |
+| `--up` | `#22c55e` | 8.70 | 8.19 |
 | `--down` | `#f75c61` | 6.29 | 5.92 |
 
 `--up` / `--down` are never the only signal — always paired with a sign or arrow.
@@ -69,17 +91,25 @@ the mono in particular must not vary by platform.
 
 - **Display** (headline, `<Stat>` numerals, the `2554` anchor): a tight grotesk.
 - **Body**: Inter.
-- **Mono** (title block, pills, labels, all metadata): one pinned real face.
+- **Mono**: reserved for **tabular numerals only** — years, countdown digits,
+  spec values, the class code. Never for labels or running text.
+
+**The micro-caps eyebrow is retired.** The 11px all-caps letterspaced mono
+label (eyebrows, pills, metadata) read as boilerplate "AI dashboard" texture
+and hurt legibility at small sizes. Eyebrows and labels are now sentence-case
+sans. No `text-transform: uppercase` below display size, no letterspacing
+wider than +0.02em, nothing under 12px.
 
 | Role | Size | Weight | Tracking |
 |---|---|---|---|
 | Display | `clamp(2.5rem, 5.5vw, 4rem)` | 700 | −0.03em, lh 1.06 |
+| CTA display (`.cta-display`) | `clamp(1.75rem, 3.6vw, 2.75rem)` | 600 | −0.032em, lh 1.12, **sentence case** — never uppercase; closing asks read as sentences, not posters. Exactly two lines, one sentence per line. Paired with two `size="lg"` rounded-full pills (light primary + `secondary` dark, `px-7`). |
 | H2 | `clamp(1.75rem, 2.8vw, 2.25rem)` | 700 | −0.02em, lh 1.15 |
 | Panel title | 17px | 600 | −0.01em |
 | Stat numeral | `clamp(1.75rem, 2.5vw, 2.5rem)` | 700 | −0.02em, `tabular-nums` |
 | Body | 16px | 400 | lh 1.6, ≤55ch, `--muted-foreground` |
-| Stat label | 13px | 400 | `--muted-foreground` |
-| Pill / meta | 12px | 500 | +0.01em |
+| Eyebrow / label | 14px | 500 | sentence case, sans, `--muted-foreground` |
+| Pill / meta | 12px | 500 | sentence case, sans |
 
 Headline: max three lines at any breakpoint, two preferred. Two-tone emphasis
 puts **distinctive** words in white and the generic phrase in
@@ -135,21 +165,22 @@ and the build copies `index.html` to `404.html` for GitHub Pages.
 
 | Section | Page | Audience | Job | Layout (not this) |
 |---|---|---|---|---|
-| Hero | `/` | both | Identify + two paths | **Orbit**: centred type, four large photo tiles ringing it at varied tilt and scale, `2554` tile breaking the plane. The tiles carry the team mark, Hack.JPS, STEM day, and the VisualEyes broadcast — each captioned in mono so the image is evidence, not decoration. |
-| Impact | `/` | both | Why the club matters | Four bare figures on a hairline grid, then ONE project told properly (not a six-thumbnail outreach grid) |
-| Robot | `/` | both | Prove we build | One wide photo band + a spec row. Both data-gated — see `robot` in `src/data/site.ts` |
-| Events | `/` | recruit | First contact | A three-across strip, no imagery. Events are something we run, not the headline |
-| Sponsors | `/` | sponsor | Who backs us | Patrons wall in one frame (not logo tiles) |
+| Hero | `/` | both | Identify + two paths | **Wordmark**: the full Warhawks wordmark centred on an empty canvas, two actions beneath (solid `--team` primary + hairline secondary), sponsor marquee below the rule. The orbit of photo tiles was cut 2026-09-21 — it crowded the fold; the photos live on in the sections below. |
+| Awards | `/` | sponsor | Credibility | The five newest awards as a ledger, linking to the full history on `/awards` |
+| Sponsors | `/sponsors` | sponsor | Who backs us | Logo strip + name table on its own page; the front page carries only the strip inside About |
 | Join | `/` | recruit | Convert | Last section, promoted out of 8th place |
 | Season arc | `/journey` | recruit | Show the work | Numbered ledger rows (not 5 icon cards) |
 | Subteams | `/journey` | recruit | Show the craft | Numbered ledger rows (not 4 icon cards) |
 | Awards | `/journey` | sponsor | Credibility | Year-grouped ledger (not badge tiles) |
 | Board | `/team` | both | Names and faces | Masthead credits table (not an avatar grid) |
-| Press | `/press` | sponsor | Credibility | Editorial cards, every one linked out |
+| Press | `/press` | sponsor | Credibility | Year-grouped ledger, one hairline per item, every one linked out (not image cards) |
 | Footer | all | both | Complete index | Masthead columns under an oversized `2554` |
 
-Nav keeps four links plus a primary **Join** button. The footer is the complete
-index. It links nothing back to `jpsrobotics2554.org` — this site IS that site.
+Nav keeps four plain links plus a primary **Join** button in the accent green —
+no index numbers on the links (a menu is not a numbered run), and no team
+number beside the logo (the wordmark already carries it). The old red
+recruiting CTA is retired: every call to action is `--team` green, so action
+has one colour sitewide. The footer is the complete index. It links nothing back to `jpsrobotics2554.org` — this site IS that site.
 
 **The season section is gone.** It hard-coded REBUILT, the 2026 game. A section
 whose whole job is "prove it's current" goes stale faster than anything else on
@@ -188,7 +219,7 @@ couldn't.
 3. **Chart bars: 9px wide, 9px gap.** Wider bars read as squares, not bars.
 4. **Two-tone headline: the distinctive word takes white, the generic word takes
    `--muted-foreground`.** Never inverted. `THE` is gray; `WARHAWKS` is white.
-5. **Exactly one element on the site carries a drop shadow** — the `2554` tile
-   that breaks the plane above the hero headline. Nothing else.
+5. **Nothing on the site carries a drop shadow.** (The one exception used to
+   be the hero's `2554` tile; it was cut with the orbit on 2026-09-21.)
 
 Locked hero: `~/.gstack/projects/aadibhatia/designs/hero-anchor-20260825/APPROVED-hero.html`

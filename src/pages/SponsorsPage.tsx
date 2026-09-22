@@ -1,23 +1,10 @@
 import * as React from "react"
-import { ArrowUpRight, FileText } from "lucide-react"
 
-import { cn } from "@/lib/utils"
 import { Button } from "@/components/ui/button"
-import { ImageSlot } from "@/components/site/ImageSlot"
-import { PageHeader } from "@/components/site/PageHeader"
 import { Reveal } from "@/components/site/Reveal"
+import { SponsorStrip } from "@/components/site/SponsorStrip"
 import { sectionColor, sponsors, sponsorship, team } from "@/data/site"
-
-function monogram(name: string) {
-  return name
-    .replace(/^\d+\s*/, "")
-    .split(" ")
-    .map((w) => w[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase()
-}
+import { Seo } from "@/components/site/Seo"
 
 /**
  * /sponsors — the companies backing the team, and what it takes to
@@ -30,135 +17,90 @@ function monogram(name: string) {
  * Tier copy comes from `sponsorship` in data/site.ts, transcribed
  * from the team's own packet (public/sponsorship-packet.pdf).
  */
+/** Spells small counts out — "Eight companies", not "8 companies".
+ *  Falls back to digits past twelve, where a numeral reads better. */
+function spellCount(n: number) {
+  const words = [
+    "Zero", "One", "Two", "Three", "Four", "Five", "Six",
+    "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve",
+  ]
+  return words[n] ?? String(n)
+}
+
 export function SponsorsPage() {
+  // Sponsors without a usable mark fill a bare name/description
+  // table beneath the shared logo strip.
+  const withoutLogos = sponsors.filter((s) => !s.logo)
+
   return (
     <>
-      <PageHeader
-        eyebrow="Our sponsors"
-        title={
-          <>
-            <span className="dim">Powered by</span> our supporters.
-          </>
-        }
-        description={`${sponsors.length} companies and neighbours pay for the parts, the batteries, and the competition entries. We are a public-school club — none of this is funded by the school.`}
-        accent={sectionColor.sponsors}
-      />
-
+      <Seo page="sponsors" />
       <section
         className="border-b"
         style={{ ["--accent"]: sectionColor.sponsors } as React.CSSProperties}
       >
         <div className="mx-auto w-full max-w-6xl px-6 py-20 sm:py-24">
-          <Reveal className="flex items-center gap-3 border-b pb-3">
-            <span className="accent-dot" />
-            <h2 className="eyebrow accent-text">Currently backing the team</h2>
-            <span className="mono text-muted-foreground/50 text-xs">
-              {String(sponsors.length).padStart(2, "0")}
-            </span>
-            <span className="bg-border h-px flex-1" />
+          {/* Two-tone headline: the claim in white, the elaboration in
+              gray — never inverted (DESIGN.md, composition rule 4). */}
+          <Reveal>
+            {/* Same voice as the closing CTA — .cta-display, full
+                container width, no max-w cap. */}
+            <h1 className="cta-display text-[clamp(1.75rem,3.6vw,2.75rem)]">
+              Powered by our community of supporters.{" "}
+              <span className="text-muted-foreground">
+                {spellCount(sponsors.length)} companies and neighbors funding the
+                engineers, the builders, and the marketers of the future.
+              </span>
+            </h1>
           </Reveal>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {sponsors.map((s, i) => (
-              <Reveal key={s.name} delay={i * 60}>
-                <div className="row-hover border-border/60 hover:border-border flex h-full flex-col rounded-2xl border p-6">
-                  <div className="flex items-center gap-4">
-                    <ImageSlot
-                      src={s.logo}
-                      alt={s.name}
-                      aspect="aspect-square"
-                      rounded="rounded-lg"
-                      fit="contain"
-                      className={cn("size-14 shrink-0", s.logoInvert && "bg-white")}
-                      label={monogram(s.name)}
-                    />
-                    <h3 className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
-                      <span className="accent-dot shrink-0" />
-                      {s.name}
-                    </h3>
-                  </div>
-                  <p className="text-muted-foreground mt-4 text-sm text-pretty">
+          {/* The logo strip — shared with the front-page About section. */}
+          <Reveal delay={80}>
+            <SponsorStrip className="mt-16 sm:mt-24" />
+          </Reveal>
+
+          {/* Sponsors without a usable mark. No column headers — the
+              rows are self-explanatory: name left, description right. */}
+          <Reveal delay={140}>
+            <ul className="mt-16 border-t sm:mt-20">
+              {withoutLogos.map((s) => (
+                <li
+                  key={s.name}
+                  className="row-hover grid gap-x-8 gap-y-1 border-b py-5 sm:grid-cols-[minmax(0,16rem)_minmax(0,1fr)]"
+                >
+                  <p className="text-sm font-semibold tracking-tight">{s.name}</p>
+                  <p className="text-muted-foreground text-sm text-pretty sm:justify-self-end sm:text-right">
                     {s.blurb}
                   </p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+                </li>
+              ))}
+            </ul>
+          </Reveal>
 
-          {/* The membership packet, on the page. A sponsor deciding
-              between $300 and $500 should not have to open a PDF to
-              see what changes. Each card leads with its dollar range
-              because the figure is the thing being compared, and
-              lists only what that tier ADDS to the one before it. */}
-          <Reveal className="mt-16 flex flex-wrap items-center gap-3 border-b pb-3">
-            <span className="accent-dot" />
-            <h2 className="eyebrow accent-text">
-              Sponsorship tiers · {sponsorship.packetSeason}
+          {/* Closing CTA. The tier wall is gone — the packet PDF is the
+              canonical tier list, and the page ends on one clear ask
+              instead of six cards of dollar ranges. */}
+          <Reveal className="relative py-24 text-center sm:py-40">
+            {/* Backglow. One soft pool of the team green rising behind
+                the buttons — kept far below attention-grabbing: 14%
+                accent at the core, gone by 70% of the ellipse. */}
+            <div
+              aria-hidden
+              className="cta-glow pointer-events-none absolute bottom-20 left-1/2 h-64 w-[min(38rem,90%)] -translate-x-1/2 sm:bottom-28"
+            />
+            {/* Sized so each sentence holds ONE line — two lines total.
+                The clamp ceiling is deliberately below what the column
+                could fit; the break is the composition. */}
+            <h2 className="cta-display relative mx-auto text-[clamp(1.75rem,3.6vw,2.75rem)]">
+              Help build the future.
+              <br />
+              Become a sponsor today.
             </h2>
-            <span className="mono text-muted-foreground/50 text-xs">
-              {String(sponsorship.tiers.length).padStart(2, "0")}
-            </span>
-            <span className="bg-border h-px flex-1" />
-          </Reveal>
-
-          <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {sponsorship.tiers.map((tier, i) => (
-              <Reveal key={tier.name} delay={i * 60}>
-                <div className="row-hover border-border/60 hover:border-border flex h-full flex-col rounded-2xl border p-6">
-                  <p className="text-display accent-text text-3xl tabular-nums">
-                    {tier.range}
-                  </p>
-                  <p className="eyebrow mt-3">{tier.name}</p>
-                  <ul className="mt-5 space-y-2.5 border-t pt-5">
-                    {i > 0 ? (
-                      <li className="text-muted-foreground text-sm">
-                        Everything in {sponsorship.tiers[i - 1].name}, plus:
-                      </li>
-                    ) : null}
-                    {tier.adds.map((benefit) => (
-                      <li
-                        key={benefit}
-                        className="flex gap-2.5 text-sm text-pretty"
-                      >
-                        <span className="accent-dot mt-2 shrink-0" />
-                        {benefit}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-
-          <Reveal className="mt-6">
-            <p className="text-muted-foreground max-w-2xl text-sm text-pretty">
-              {sponsorship.inKindNote}
-            </p>
-          </Reveal>
-
-          <Reveal className="mt-12 flex flex-col items-start justify-between gap-5 border-t pt-10 sm:flex-row sm:items-center">
-            <div>
-              <p className="flex items-center gap-2.5 text-lg font-semibold tracking-tight">
-                <span className="accent-dot shrink-0" />
-                Want to see your logo here?
-              </p>
-              <p className="text-muted-foreground mt-1 text-sm text-pretty">
-                Read the packet, then email{" "}
-                <a
-                  href={`mailto:${sponsorship.contactEmail}`}
-                  className="hover:text-foreground"
-                >
-                  {sponsorship.contactEmail}
-                </a>{" "}
-                to confirm your level — or reply to us if we have already been
-                in touch.
-              </p>
-            </div>
-            <div className="flex shrink-0 flex-wrap gap-2">
+            <div className="relative mt-9 flex flex-wrap items-center justify-center gap-3">
               <Button
                 size="lg"
                 nativeButton={false}
-                className="group"
+                className="rounded-full px-7"
                 render={
                   <a
                     href={`mailto:${sponsorship.contactEmail}?cc=${team.email}&subject=${encodeURIComponent(
@@ -167,14 +109,13 @@ export function SponsorsPage() {
                   />
                 }
               >
-                Become a sponsor
-                <ArrowUpRight className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                Contact Us
               </Button>
               <Button
                 size="lg"
-                variant="outline"
+                variant="secondary"
                 nativeButton={false}
-                className="group"
+                className="rounded-full px-7"
                 render={
                   <a
                     href={sponsorship.packetUrl}
@@ -183,8 +124,7 @@ export function SponsorsPage() {
                   />
                 }
               >
-                Sponsorship packet (PDF)
-                <FileText className="transition-transform group-hover:translate-y-px" />
+                Sponsorship Packet
               </Button>
             </div>
           </Reveal>

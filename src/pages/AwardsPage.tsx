@@ -2,6 +2,7 @@ import * as React from "react"
 
 import { Reveal } from "@/components/site/Reveal"
 import { awards, sectionColor } from "@/data/site"
+import { Seo } from "@/components/site/Seo"
 
 /** /awards — the complete recognition history, kept separate from the
  * home page so the recent-awards preview can stay concise. */
@@ -11,6 +12,7 @@ export function AwardsPage() {
 
   return (
     <>
+      <Seo page="awards" />
       <header
         className="border-b"
         style={{ ["--accent"]: sectionColor.impact } as React.CSSProperties}
@@ -32,8 +34,8 @@ export function AwardsPage() {
                 Fourteen moments that mark the work—from a rookie season to the teams and
                 students recognized today.
               </p>
-              <p className="mono mt-4 text-xs tracking-[0.16em] text-muted-foreground/70 uppercase">
-                {firstYear}—{latestYear} · {awards.length} entries
+              <p className="mt-4 text-sm text-muted-foreground/70">
+                <span className="mono">{firstYear}—{latestYear}</span> · {awards.length} entries
               </p>
             </div>
           </Reveal>
