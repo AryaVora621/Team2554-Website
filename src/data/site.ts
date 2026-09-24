@@ -443,6 +443,14 @@ export const sponsors: {
     logo: "/sponsor-logos/etsnj.png",
   },
   {
+    name: "True Edu",
+    blurb:
+      "An education company backing the Warhawks' build season.",
+    // Colour shield emblem on transparency — reads on the dark page
+    // as-is, so no invert.
+    logo: "/sponsor-logos/true-edu.avif",
+  },
+  {
     name: "168 Hibachi Grill Inc.",
     blurb:
       "A hibachi restaurant cooking teppanyaki-style Japanese food for Edison and the surrounding towns.",
