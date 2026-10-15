@@ -9,11 +9,17 @@ const HEAD =
  * crown, heavy brow ridge shading the eye, yellow cere, short hooked
  * beak, pale throat, and the dark malar stripe below the eye. Mirrored
  * to face left, toward the page copy; the neck fades into the
- * background. Decorative, so hidden from screen readers.
+ * background. It blinks every few seconds (not under
+ * prefers-reduced-motion). Decorative, so hidden from screen readers.
  */
 export function Hawk({ className }: { className?: string }) {
   return (
     <svg viewBox="60 50 150 190" aria-hidden className={cn(className)}>
+      <style>{`
+        .hawk-lid { transform-box: fill-box; transform-origin: top; transform: scaleY(0); animation: hawk-blink 4.5s infinite; }
+        @keyframes hawk-blink { 0%, 90%, 100% { transform: scaleY(0) } 93%, 95% { transform: scaleY(1) } }
+        @media (prefers-reduced-motion: reduce) { .hawk-lid { animation: none } }
+      `}</style>
       <defs>
         <linearGradient id="hawk-head" x1="0" y1="0" x2="0" y2="1">
           <stop offset="0" stopColor="#4a3221" />
@@ -95,6 +101,8 @@ export function Hawk({ className }: { className?: string }) {
         <circle cx="155" cy="93" r="8.5" fill="url(#hawk-iris)" />
         <circle cx="156" cy="93.5" r="4.2" fill="#050302" />
         <circle cx="152.5" cy="90" r="1.7" fill="#fff" opacity=".85" />
+        {/* Eyelid: rests folded up under the brow, sweeps down to blink. */}
+        <circle cx="155" cy="93" r="10.5" fill="#5a3d26" className="hawk-lid" />
         <path
           fill="#2a1c10"
           opacity=".9"
