@@ -33,36 +33,6 @@ export const team = {
   photo: aboutUsImage as string | null,
 }
 
-/**
- * Tryouts. The deadline is the ONLY date claimed anywhere on the site, so
- * it lives here — the ticker banner and the robot-section callout both read
- * it rather than each hardcoding their own copy of September 30.
- */
-export const tryouts = {
-  /** Local time, end of day. */
-  deadline: new Date("2026-09-30T23:59:59-04:00"),
-  deadlineLabel: "September 30",
-  facts: [
-    { label: "Deadline", value: "September 30" },
-    { label: "Experience", value: "None required" },
-    { label: "Open to", value: "All JPS students" },
-  ],
-}
-
-/**
- * How to join, step by step — the content of /join.
- *
- * `slideshowUrl` is deliberately null: drop the Google Slides *embed*
- * URL in (File → Share → Publish to web → Embed) and the page swaps the
- * placeholder for the real deck with no other change.
- */
-export const joining = {
-  classroomCode: "3g4wrlfw",
-  classroomUrl: "https://classroom.google.com/",
-  slideshowUrl: null as string | null,
-  slideshowTitle: "Interest meeting slideshow",
-}
-
 /** Seasons competed, inclusive of the rookie year. */
 export const seasonsCompeted = 2026 - team.rookieYear + 1
 
@@ -441,6 +411,20 @@ export const sponsors: {
     blurb:
       "Members share an interest in electronics through workshops, seminars, and community projects.",
     logo: "/sponsor-logos/etsnj.png",
+  },
+  {
+    name: "True Edu",
+    blurb:
+      "An education company backing the Warhawks' build season.",
+    // Colour shield emblem on transparency — reads on the dark page
+    // as-is, so no invert.
+    logo: "/sponsor-logos/true-edu.avif",
+  },
+  {
+    name: "Picatinny STEM",
+    blurb:
+      "The STEM outreach program at Picatinny Arsenal, the U.S. Army's armaments research center in New Jersey.",
+    // No logo art yet. Drop one in public/sponsor-logos/ and set `logo`.
   },
   {
     name: "168 Hibachi Grill Inc.",

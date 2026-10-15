@@ -2,8 +2,8 @@ import { cn } from "@/lib/utils"
 import { sponsors } from "@/data/site"
 
 /**
- * The sponsor logo strip — a single row from sm up, a 3×2 grid below
- * it. Shared by /sponsors and the front-page About section so the two
+ * The sponsor logo strip — a single row from sm up, a three-column grid
+ * below it. Shared by /sponsors and the front-page About section so the two
  * never drift.
  *
  * Default: grayscale at rest, brightening on hover (the /sponsors
@@ -39,8 +39,8 @@ export function SponsorStrip({
        the mark — Optimum's orange dot — keeps its real hue. */
     <ul
       className={cn(
-        // Below sm the six marks sit in a fixed 3×2 grid — six logos on
-        // one 360px line render illegibly small. Each cell centres its
+        // Below sm the marks sit in a fixed three-column grid — seven
+        // logos on one 360px line render illegibly small. Each cell centres its
         // mark, and the mark scales up to the cell's width (max-w-full +
         // object-contain below) so the two rows fill out with nothing
         // cropped. From sm up the strip is the single justified row it
@@ -50,7 +50,18 @@ export function SponsorStrip({
       )}
     >
       {stripLogos.map((s) => (
-        <li key={s.name} className="group flex w-full justify-center sm:w-auto">
+        <li
+          key={s.name}
+          className={cn(
+            "group flex w-full justify-center sm:w-auto",
+            // The mark count no longer divides by three, so the last
+            // row is short. Centre its orphan rather than let it hang
+            // against the left edge. No-op once the count is a
+            // multiple of three again, and never applies from sm up
+            // where the strip is one flex row.
+            stripLogos.length % 3 === 1 && "last:col-start-2 sm:last:col-start-auto"
+          )}
+        >
           <img
             src={s.logo}
             alt={s.name}
@@ -62,10 +73,11 @@ export function SponsorStrip({
               // a vertical emblem+word lockup.
               // Below sm each mark fills its grid cell's width (w-full +
               // object-contain, capped by the cell-height class) so the
-              // 3×2 grid reads full and nothing crops; from sm up the
+              // grid reads full and nothing crops; from sm up the
               // marks go back to the height-led single-row sizing.
               s.name === "Hack Club" ? "h-14 sm:h-12 lg:h-16"
-                : s.name === "FIRST Robotics Competition" ? "h-12 sm:h-11 lg:h-14"
+                : s.name === "FIRST Robotics Competition" ||
+                  s.name === "True Edu" ? "h-12 sm:h-11 lg:h-14"
                 : "h-10 sm:h-8 lg:h-11",
               "w-full object-contain sm:w-auto",
               color

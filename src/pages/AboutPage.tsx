@@ -109,11 +109,11 @@ export function AboutPage() {
           {/* The full-width media slot — their video, our team. */}
           <Reveal delay={80} className="mt-12 sm:mt-16">
             {/* Cropped a touch shorter than 16:9; the crop is anchored
-                low (65%) so it eats the building above the group and
-                only grazes the grass below. */}
+                low (65%) so it eats the wall above the group and keeps
+                the 2554 sign at their feet. */}
             <img
-              src="/about/full-team.jpg"
-              alt={`The full Warhawks team with their competition robot outside ${team.school}`}
+              src="/og-image.jpg"
+              alt="The Warhawks with their medals, robot, and lit-up 2554 sign at a competition"
               className="aspect-[4/3] w-full rounded-lg border object-cover object-[center_65%] sm:aspect-[1.9/1]"
             />
           </Reveal>

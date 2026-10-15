@@ -16,13 +16,11 @@ import {
   awards,
   board,
   elsewhere,
-  joining,
   press,
   seasonsCompeted,
   sponsors,
   sponsorship,
   team,
-  tryouts,
 } from "@/data/site"
 
 /** Canonical origin. No trailing slash. */
@@ -134,7 +132,7 @@ export const routes: Record<RouteKey, RouteMeta> = {
   join: {
     path: "/join",
     title: `Join the Team | FRC Team ${team.number} The Warhawks at ${school}`,
-    description: `How to join the Warhawks robotics team at ${school}: join the Google Classroom, read the interest-meeting slideshow, and finish the tryout assignments by ${tryouts.deadlineLabel}. No experience required.`,
+    description: `Applications to join the Warhawks robotics team at ${school} are closed for this season. Check back next season.`,
     pageType: "WebPage",
     label: "Join",
     changefreq: "monthly",
@@ -143,7 +141,7 @@ export const routes: Record<RouteKey, RouteMeta> = {
   info: {
     path: "/info",
     title: `Info & Links | FRC Team ${team.number} The Warhawks`,
-    description: `Every link for FRC Team ${team.number} in one place: FIRST Robotics Competition, The Blue Alliance record, Hack JPS, Google Classroom for tryouts, the sponsorship packet, and the team's social channels.`,
+    description: `Every link for FRC Team ${team.number} in one place: FIRST Robotics Competition, The Blue Alliance record, Hack JPS, the sponsorship packet, and the team's social channels.`,
     pageType: "WebPage",
     label: "Info",
     changefreq: "monthly",
@@ -394,35 +392,6 @@ function routeNodes(key: RouteKey): unknown[] {
             description: `${t.range}: ${t.adds.join("; ")}`,
             priceCurrency: "USD",
           })),
-        },
-      ]
-    case "join":
-      return [
-        {
-          "@type": "HowTo",
-          name: `How to join FRC Team ${team.number} at ${team.school}`,
-          description: routes.join.description,
-          step: [
-            {
-              "@type": "HowToStep",
-              position: 1,
-              name: "Join the Google Classroom",
-              text: `Sign in with a school Google account and join with class code ${joining.classroomCode}.`,
-              url: joining.classroomUrl,
-            },
-            {
-              "@type": "HowToStep",
-              position: 2,
-              name: "Read the interest-meeting slideshow",
-              text: "It covers what the team does across a season, the subteams, and the time commitment.",
-            },
-            {
-              "@type": "HowToStep",
-              position: 3,
-              name: `Finish the assignments by ${tryouts.deadlineLabel}`,
-              text: `Complete every assignment posted in the Google Classroom before ${tryouts.deadlineLabel}.`,
-            },
-          ],
         },
       ]
     case "about":

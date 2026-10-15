@@ -1,8 +1,11 @@
 // ─────────────────────────────────────────────────────────────
 // Gallery. Ported 1:1 from the team's previous site (its
-// app/gallery/page.tsx image list) — same captions, dates, and
-// categories. The one omission: the about_us_front team photo,
-// which the About section already features.
+// app/gallery/page.tsx image list) — same captions and categories.
+// Dates come from each photo's EXIF capture date (all 2025); the old
+// site's 2023–2024 labels were wrong. pep-rally.jpg has no EXIF; the
+// team dates it March 2024, the only photo from before 2025. The one
+// omission: the about_us_front team photo, which the About section
+// already features.
 // Add a photo: drop the file in public/gallery/ and add one entry.
 // ─────────────────────────────────────────────────────────────
 
@@ -23,9 +26,9 @@ export const galleryImages: GalleryImage[] = [
     src: "/gallery/build-season.jpg",
     alt: "Build Season",
     caption: "Students working together during build season",
-    date: "January 2024",
-    year: 2024,
-    month: 1,
+    date: "February 2025",
+    year: 2025,
+    month: 2,
     category: "Build Season",
   },
   {
@@ -33,9 +36,9 @@ export const galleryImages: GalleryImage[] = [
     src: "/gallery/team-meeting.jpg",
     alt: "Team Meeting",
     caption: "Weekly strategy meeting with all subteams",
-    date: "February 2024",
-    year: 2024,
-    month: 2,
+    date: "January 2025",
+    year: 2025,
+    month: 1,
     category: "Team",
   },
   {
@@ -43,9 +46,9 @@ export const galleryImages: GalleryImage[] = [
     src: "/gallery/workshop.jpg",
     alt: "Team Workshop",
     caption: "Working on the robot's mechanical systems",
-    date: "December 2023",
-    year: 2023,
-    month: 12,
+    date: "January 2025",
+    year: 2025,
+    month: 1,
     category: "Workshop",
   },
   {
@@ -53,16 +56,16 @@ export const galleryImages: GalleryImage[] = [
     src: "/gallery/outreach.jpg",
     alt: "Outreach Event",
     caption: "Team 2554 at the local STEM fair inspiring future engineers",
-    date: "February 2024",
-    year: 2024,
-    month: 2,
+    date: "June 2025",
+    year: 2025,
+    month: 6,
     category: "Outreach",
   },
   {
     id: 5,
-    src: "/gallery/stem-day.jpg",
-    alt: "STEM Day",
-    caption: "Demonstrating our robot at the school science fair",
+    src: "/gallery/pep-rally.jpg",
+    alt: "JPS Spring Pep Rally",
+    caption: "Showing off our robot at the JPS spring pep rally",
     date: "March 2024",
     year: 2024,
     month: 3,
@@ -73,9 +76,9 @@ export const galleryImages: GalleryImage[] = [
     src: "/gallery/hackjps.jpg",
     alt: "Hack JPS",
     caption: "Our annual hackathon where students collaborate and innovate",
-    date: "April 2024",
-    year: 2024,
-    month: 4,
+    date: "June 2025",
+    year: 2025,
+    month: 6,
     category: "Outreach",
   },
   {
@@ -83,9 +86,9 @@ export const galleryImages: GalleryImage[] = [
     src: "/gallery/lehigh-competition.jpg",
     alt: "Lehigh Competition",
     caption: "Competing at Lehigh University",
-    date: "March 2024",
-    year: 2024,
-    month: 3,
+    date: "April 2025",
+    year: 2025,
+    month: 4,
     category: "Competition",
   },
   {
@@ -93,9 +96,9 @@ export const galleryImages: GalleryImage[] = [
     src: "/gallery/mechanical-work.jpg",
     alt: "Mechanical Team",
     caption: "Mechanical team working on robot design",
-    date: "January 2024",
-    year: 2024,
-    month: 1,
+    date: "February 2025",
+    year: 2025,
+    month: 2,
     category: "Build Season",
   },
   {
@@ -103,9 +106,9 @@ export const galleryImages: GalleryImage[] = [
     src: "/gallery/electrical-work.jpg",
     alt: "Electrical Team",
     caption: "Electrical team organizing the electrical board",
-    date: "January 2024",
-    year: 2024,
-    month: 1,
+    date: "February 2025",
+    year: 2025,
+    month: 2,
     category: "Build Season",
   },
   {
@@ -113,9 +116,9 @@ export const galleryImages: GalleryImage[] = [
     src: "/gallery/programming-work-1.jpg",
     alt: "Programming Team",
     caption: "Programming team developing robot code",
-    date: "January 2024",
-    year: 2024,
-    month: 1,
+    date: "February 2025",
+    year: 2025,
+    month: 2,
     category: "Build Season",
   },
   {
@@ -123,8 +126,8 @@ export const galleryImages: GalleryImage[] = [
     src: "/gallery/programming-work-2.jpg",
     alt: "Programming Team Work",
     caption: "Students working on autonomous routines",
-    date: "February 2024",
-    year: 2024,
+    date: "February 2025",
+    year: 2025,
     month: 2,
     category: "Build Season",
   },
@@ -133,8 +136,8 @@ export const galleryImages: GalleryImage[] = [
     src: "/gallery/programming-work-3.jpg",
     alt: "Programming Session",
     caption: "Collaborative programming session",
-    date: "February 2024",
-    year: 2024,
+    date: "February 2025",
+    year: 2025,
     month: 2,
     category: "Build Season",
   },

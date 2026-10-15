@@ -1,10 +1,9 @@
 import * as React from "react"
-import { ArrowUpRight, Copy, Check } from "lucide-react"
+import { ArrowUpRight } from "lucide-react"
 import { Link } from "react-router-dom"
 
-import { IconSwap } from "@/components/site/IconSwap"
 import { Reveal } from "@/components/site/Reveal"
-import { joining, sectionColor, sponsorship, team } from "@/data/site"
+import { sectionColor, sponsorship, team } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 
 /**
@@ -54,14 +53,6 @@ const groups: { title: string; links: InfoLink[] }[] = [
         href: "https://hackjps.org",
         external: true,
         linkLabel: "hackjps.org",
-      },
-      {
-        title: "Google Classroom",
-        description:
-          "Where tryouts happen: the slideshow, the assignments, and every announcement.",
-        href: joining.classroomUrl,
-        external: true,
-        linkLabel: "Open Classroom",
       },
       {
         title: "Sponsorship packet",
@@ -118,53 +109,6 @@ const groups: { title: string; links: InfoLink[] }[] = [
     ],
   },
 ]
-
-/** The class code gets its own card with a copy button — it is the
- *  one thing here a visitor has to carry into another app. */
-function ClassCodeCard() {
-  const [copied, setCopied] = React.useState(false)
-
-  React.useEffect(() => {
-    if (!copied) return
-    const id = window.setTimeout(() => setCopied(false), 2000)
-    return () => window.clearTimeout(id)
-  }, [copied])
-
-  async function copy() {
-    try {
-      await navigator.clipboard.writeText(joining.classroomCode)
-      setCopied(true)
-    } catch {
-      // Clipboard can be blocked; the code is on screen either way.
-    }
-  }
-
-  return (
-    <div className="border-border/60 flex h-full flex-col rounded-2xl border p-6">
-      <h3 className="font-semibold tracking-tight">Classroom code</h3>
-      <p className="text-muted-foreground mt-2 text-sm text-pretty">
-        Joining for tryouts? This is the code for our Google Classroom.
-      </p>
-      <div className="mt-auto flex items-center gap-2 pt-5">
-        <code className="mono bg-muted/40 rounded-lg border px-3 py-2 text-base tracking-[0.18em] select-all">
-          {joining.classroomCode}
-        </code>
-        <button
-          type="button"
-          onClick={copy}
-          aria-label="Copy the class code"
-          className="text-muted-foreground hover:text-foreground grid size-10 place-items-center rounded-lg border transition-colors"
-        >
-          <IconSwap
-            active={copied}
-            on={<Check className="size-4" />}
-            off={<Copy className="size-4" />}
-          />
-        </button>
-      </div>
-    </div>
-  )
-}
 
 function InfoCard({ link }: { link: InfoLink }) {
   const inner = (
@@ -228,11 +172,6 @@ export function InfoPage() {
                     <InfoCard link={link} />
                   </Reveal>
                 ))}
-                {group.title === "Things we run" ? (
-                  <Reveal delay={180}>
-                    <ClassCodeCard />
-                  </Reveal>
-                ) : null}
               </div>
             </div>
           ))}
