@@ -1,66 +1,136 @@
 import { cn } from "@/lib/utils"
 
+/** Head and neck outline, shared by the fill and the texture clip. */
+const HEAD =
+  "M172 80 C166 66 148 58 126 60 C100 62 80 74 72 96 C66 112 68 126 72 140 C74 170 72 200 70 240 L178 240 C176 210 174 180 174 158 C174 142 176 130 174 120 C173 116 172 113 170 110 Z"
+
 /**
- * The Warhawk — drawn after the team logo: head facing right, feathers
- * swept back in green streaks edged white, a yellow hooked beak, and a
- * white brow slashed down over a narrowed eye. Colours are the
- * logo's own, fixed so the mark always matches it. It squints
- * every few seconds and lunges on hover; both stop under
- * prefers-reduced-motion. Decorative, so hidden from screen readers.
+ * A red-tailed hawk's head in profile, drawn to the real anatomy: flat
+ * crown, heavy brow ridge shading the eye, yellow cere, short hooked
+ * beak, pale throat, and the dark malar stripe below the eye. Mirrored
+ * to face left, toward the page copy; the neck fades into the
+ * background. Decorative, so hidden from screen readers.
  */
 export function Hawk({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 240 160"
-      aria-hidden
-      className={cn(
-        "transition-transform duration-500 ease-out hover:translate-x-2 hover:rotate-3 motion-reduce:transition-none motion-reduce:hover:transform-none",
-        className
-      )}
-    >
-      <style>{`
-        .hawk-eye { transform-box: fill-box; transform-origin: center; animation: hawk-squint 5s infinite; }
-        @keyframes hawk-squint { 0%, 92%, 100% { transform: scaleY(1) } 96% { transform: scaleY(0.15) } }
-        @media (prefers-reduced-motion: reduce) { .hawk-eye { animation: none } }
-      `}</style>
-      <g strokeLinejoin="round" strokeLinecap="round" strokeWidth="2.5">
-        {/* Swept-back feather streaks, throat first so the crown overlaps. */}
-        <g fill="#15803d" stroke="#e5e7eb">
-          <path d="M176 100 C140 100 106 112 70 132 C118 122 152 120 184 114 Z" />
-          <path d="M166 80 C126 72 82 78 36 100 C90 92 128 94 170 100 Z" />
-          <path d="M166 60 C128 48 78 46 22 64 C78 64 120 70 162 82 Z" />
-          <path d="M188 46 C148 24 96 18 14 30 C68 36 112 44 150 60 Z" />
-        </g>
-        {/* Face. */}
-        <path
-          fill="#0b2e1a"
-          stroke="#e5e7eb"
-          d="M146 50 C168 42 186 42 196 48 L196 92 C186 106 170 114 152 112 C162 96 162 72 146 50 Z"
-        />
-        {/* Beak: upper mandible with the hook, lower mandible, cere line. */}
-        <path
-          fill="#facc15"
-          stroke="#a16207"
-          d="M190 44 C206 44 222 50 230 62 C238 76 237 96 225 116 C224 102 220 93 213 91 C206 90 198 92 192 94 Z"
-        />
-        <path fill="#ca8a04" stroke="#a16207" d="M192 94 L212 91 C208 98 200 102 190 102 Z" />
-        <path fill="none" stroke="#a16207" d="M196 50 C200 60 200 72 196 82" />
-        <g className="hawk-eye">
+    <svg viewBox="60 50 150 190" aria-hidden className={cn(className)}>
+      <defs>
+        <linearGradient id="hawk-head" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#4a3221" />
+          <stop offset=".5" stopColor="#77522f" />
+          <stop offset="1" stopColor="#8a6440" />
+        </linearGradient>
+        <linearGradient id="hawk-beak" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#5d6268" />
+          <stop offset=".55" stopColor="#2b2d31" />
+          <stop offset="1" stopColor="#0e0e10" />
+        </linearGradient>
+        <radialGradient id="hawk-iris" cx=".45" cy=".4" r=".6">
+          <stop offset="0" stopColor="#8a531f" />
+          <stop offset="1" stopColor="#2a170a" />
+        </radialGradient>
+        <linearGradient id="hawk-throat" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#f1e6d2" />
+          <stop offset="1" stopColor="#d6c09c" />
+        </linearGradient>
+        <linearGradient id="hawk-fade-g" x1="0" y1="0" x2="0" y2="1">
+          <stop offset=".72" stopColor="#fff" />
+          <stop offset="1" stopColor="#000" />
+        </linearGradient>
+        <mask id="hawk-fade">
+          <rect x="0" y="0" width="240" height="240" fill="url(#hawk-fade-g)" />
+        </mask>
+        <clipPath id="hawk-clip">
+          <path d={HEAD} />
+        </clipPath>
+      </defs>
+
+      {/* Drawn facing right; mirrored about the viewBox centre. */}
+      <g transform="translate(270 0) scale(-1 1)">
+        <g mask="url(#hawk-fade)">
+          <path fill="url(#hawk-head)" d={HEAD} />
+          {/* Pale throat. */}
           <path
-            fill="#facc15"
-            stroke="#0a0a0a"
-            strokeWidth="1.5"
-            d="M156 63 C168 63 181 67 192 74 C178 79 164 74 156 63 Z"
+            fill="url(#hawk-throat)"
+            d="M170 112 C175 118 176 128 174 140 C172 156 174 186 176 214 L178 240 L134 240 C136 210 138 182 144 158 C150 136 158 120 170 112 Z"
           />
-          <circle cx="180" cy="71" r="3.2" fill="#0a0a0a" />
+          {/* Tawny cheek, then the dark malar stripe below the eye. */}
+          <path
+            fill="#a87c4f"
+            opacity=".8"
+            d="M126 100 C140 104 154 108 168 112 C162 122 152 128 142 130 C130 130 122 120 126 100 Z"
+          />
+          <path
+            fill="#3a2516"
+            d="M160 111 C152 118 144 128 140 140 C138 148 137 156 137 164 C142 150 150 134 164 116 Z"
+          />
+          {/* Feather scallops on the crown and nape, and throat streaks. */}
+          <g
+            clipPath="url(#hawk-clip)"
+            fill="none"
+            stroke="#2f1f13"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            opacity=".45"
+          >
+            <path d="M96 70 q6 4 12 2 M114 64 q6 4 12 2 M84 86 q6 4 12 2 M102 82 q6 4 12 2 M120 76 q6 4 12 2 M80 104 q6 4 12 2 M98 100 q6 4 12 2 M76 124 q6 4 12 2 M94 120 q6 4 12 2 M112 118 q6 4 12 2 M72 146 q6 4 12 2 M90 142 q6 4 12 2 M108 140 q6 4 12 2 M68 168 q6 4 12 2 M86 164 q6 4 12 2 M104 162 q6 4 12 2 M120 160 q6 4 12 2 M64 190 q6 4 12 2 M82 186 q6 4 12 2 M100 184 q6 4 12 2 M116 182 q6 4 12 2" />
+          </g>
+          <path
+            fill="none"
+            stroke="#9a7a52"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            opacity=".6"
+            d="M150 168 l-1 7 M156 184 l-1 7 M146 196 l-1 7 M154 206 l-1 7"
+          />
         </g>
-        {/* Brow, drawn over the eye's top edge for the glare. */}
+
+        {/* Brow ridge — the overhang that gives a hawk its glare. */}
         <path
-          fill="#e5e7eb"
-          stroke="#e5e7eb"
-          d="M138 46 C160 46 182 52 200 62 L196 68 C182 64 168 62 154 62 Z"
+          fill="#3a2718"
+          d="M128 82 C142 72 162 72 178 82 C170 85 162 88 156 89 C146 86 136 84 128 82 Z"
         />
-        <path fill="none" stroke="#e5e7eb" opacity=".6" d="M160 82 C170 84 180 88 188 94" />
+        {/* Eye, with the brow's shadow over its top edge. */}
+        <circle cx="155" cy="93" r="10" fill="#1a1008" />
+        <circle cx="155" cy="93" r="8.5" fill="url(#hawk-iris)" />
+        <circle cx="156" cy="93.5" r="4.2" fill="#050302" />
+        <circle cx="152.5" cy="90" r="1.7" fill="#fff" opacity=".85" />
+        <path
+          fill="#2a1c10"
+          opacity=".9"
+          d="M143 86 C151 81 163 81 171 86 C165 89 159 90 155 90 C151 90 147 89 143 86 Z"
+        />
+        {/* Cere and nostril. */}
+        <path
+          fill="#e3b22f"
+          d="M172 80 C176 78 181 79 185 82 L186 104 C180 106 175 108 170 110 C172 100 172 90 172 80 Z"
+        />
+        <ellipse cx="179" cy="91" rx="2.3" ry="1.5" fill="#3a2a10" />
+        {/* Upper mandible: continues the forehead line, then hooks. */}
+        <path
+          fill="url(#hawk-beak)"
+          d="M184 81 C192 82 198 87 201 96 C204 106 202 118 195 128 C195 121 193 116 189 113 C186 111 183 110 179 110 L186 104 Z"
+        />
+        <path
+          fill="#3d4045"
+          d="M170 110 C177 110 184 111 189 113 C186 117 180 119 175 118 C172 117 170 115 169 113 Z"
+        />
+        {/* Gape line and a highlight along the beak's ridge. */}
+        <path
+          fill="none"
+          stroke="#1a1209"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          d="M189 113 C180 111 171 110 162 109"
+        />
+        <path
+          fill="none"
+          stroke="#8a8f96"
+          strokeWidth="1.4"
+          strokeLinecap="round"
+          opacity=".6"
+          d="M187 85 C193 88 197 94 198 101"
+        />
       </g>
     </svg>
   )

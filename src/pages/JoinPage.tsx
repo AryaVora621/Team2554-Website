@@ -26,7 +26,7 @@ export function JoinPage() {
             </h1>
           </Reveal>
           <Reveal delay={80} className="justify-self-center">
-            <Hawk className="w-80 sm:w-96 lg:w-[30rem]" />
+            <Hawk className="w-64 sm:w-80 lg:w-[22rem]" />
           </Reveal>
         </div>
       </section>
