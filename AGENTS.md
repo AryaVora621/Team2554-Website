@@ -22,7 +22,7 @@ npm install
 npm run dev         # local dev server
 npm run build       # typecheck + client build + SSR build + prerender (the real check)
 npm run typecheck
-npm run lint        # has pre-existing errors; don't add new ones
+npm run lint        # must pass clean
 npm run format
 ```
 
