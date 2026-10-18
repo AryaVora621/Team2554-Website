@@ -83,7 +83,7 @@ export function TeamPage() {
                 to="/join"
                 className="text-muted-foreground hover:text-foreground group mt-5 -mb-3 inline-flex items-center gap-1.5 py-3 text-sm transition-colors"
               >
-                We're recruiting
+                Learn more
                 <ArrowRight strokeWidth={1.5} className="size-3.5 transition-transform group-hover:translate-x-0.5" />
               </Link>
             </div>
