@@ -11,10 +11,6 @@
 // ─────────────────────────────────────────────────────────────
 
 import aboutUsImage from "../../images/about_us_image/about_us_front.jpg"
-import hackJpsImage from "../../images/HackJPS.jpeg"
-import senatorDiegnanImage from "../../images/Office of Senator Patrick Diegnan.png"
-import stemDayImage from "../../images/StemDay.jpg"
-import visualEyesImage from "../../images/VisualEyes.png"
 
 export const team = {
   number: "2554",
@@ -66,52 +62,8 @@ export const elsewhere: { label: string; href: string }[] = [
 ]
 
 // ─────────────────────────────────────────────────────────────
-// Impact. Every figure here is externally verifiable — either from
-// The Blue Alliance's record for 2554, or from the press articles
-// linked in `press` below. Do not add a number you cannot source.
-// ─────────────────────────────────────────────────────────────
-
-export const impact = {
-  headline: "Reach beyond the field.",
-  summary:
-    "A robot is six weeks of the year. The rest of it we spend getting other people into engineering — running a hackathon, teaching kids to code, and building things that solve real problems for real people.",
-  stats: [
-    {
-      value: "3,500+",
-      label: "Students reached",
-      note: "Free programming courses, taught worldwide",
-    },
-    {
-      value: String(seasonsCompeted),
-      label: "Seasons competed",
-      note: "Every year since 2008",
-    },
-    {
-      value: "389",
-      label: "Official matches",
-      note: "FIRST Mid-Atlantic district",
-    },
-    {
-      value: "4",
-      label: "Subteams",
-      note: "Mechanical, Electrical, Programming, Operations",
-    },
-  ],
-  /** The one project that best explains why the team exists. */
-  spotlight: {
-    name: "VisualEyes",
-    blurb:
-      "An AI-powered wearable that recognises objects out loud for people who are blind or have low vision. It won the team Altice USA's Excellence in Innovation Award and put the Warhawks on national television.",
-    href: "https://cheddar.com/media/first-team-warhawks-creates-device-to-help-aid-the-blind",
-    image: visualEyesImage,
-  },
-}
-
-// ─────────────────────────────────────────────────────────────
 // Award history, newest first. Sourced from The Blue Alliance
 // unless an `outlet` is given (those come from the linked press).
-// `awardsByRecentSeason` feeds the hero chart — it must stay in
-// sync with this list.
 // ─────────────────────────────────────────────────────────────
 
 export const awards: {
@@ -184,49 +136,6 @@ export const awards: {
   },
 ]
 
-/** Awards per season, 2021 → 2026. Derived from `awards`; the hero
- *  charts it, so it is computed rather than hand-typed. */
-export const awardsByRecentSeason = [2021, 2022, 2023, 2024, 2025, 2026].map(
-  (year) => ({
-    year,
-    count: awards.filter((a) => a.year === year).length,
-  })
-)
-
-// ─────────────────────────────────────────────────────────────
-// Outreach events. Deliberately a short strip on the front page —
-// these are things we run, not the headline.
-// ─────────────────────────────────────────────────────────────
-
-export const events: {
-  name: string
-  tag: string
-  blurb: string
-  href?: string
-  image?: string
-}[] = [
-  {
-    name: "Hack JPS",
-    tag: "Hackathon",
-    blurb:
-      "Our annual hackathon — students build and ship a project over one weekend.",
-    href: "https://hackjps.org",
-    image: hackJpsImage,
-  },
-  {
-    name: "JPS STEM Day",
-    tag: "Outreach",
-    blurb: "Hands-on demos that put younger students in front of a real robot.",
-    image: stemDayImage,
-  },
-  {
-    name: "Video Game Night",
-    tag: "Social",
-    blurb:
-      "An open evening for anyone curious about the team. No experience needed.",
-  },
-]
-
 // Executive Board 2026–2027, grouped by area.
 // Add a photo per person: give any member an `image: "/path.jpg"`.
 export const board: {
@@ -238,17 +147,17 @@ export const board: {
     members: [
       {
         name: "Ishaan",
-        image: "/exec_images/ishaan.png",
+        image: "/exec_images/ishaan.jpg",
         role: "Build President",
       },
       {
         name: "Harshil K",
-        image: "/exec_images/harshil.png",
+        image: "/exec_images/harshil.jpg",
         role: "Build President",
       },
       {
         name: "Meer",
-        image: "/exec_images/meer.png",
+        image: "/exec_images/meer.jpg",
         role: "Operations President",
       },
     ],
@@ -258,12 +167,12 @@ export const board: {
     members: [
       {
         name: "Shastha",
-        image: "/exec_images/shastha.png",
+        image: "/exec_images/shastha.jpg",
         role: "Mechanical Captain",
       },
       {
         name: "Dhairya P",
-        image: "/exec_images/dhairya.png",
+        image: "/exec_images/dhairya.jpg",
         role: "Mechanical Captain",
       },
       {
@@ -281,7 +190,7 @@ export const board: {
     members: [
       {
         name: "Mandar Padole",
-        image: "/exec_images/mandar.png",
+        image: "/exec_images/mandar.jpg",
         role: "Field Design Captain",
       },
       {
@@ -299,7 +208,7 @@ export const board: {
     members: [
       {
         name: "Olivia",
-        image: "/exec_images/olivia.png",
+        image: "/exec_images/olivia.jpg",
         role: "Electrical Captain",
       },
       {
@@ -321,7 +230,7 @@ export const board: {
     members: [
       {
         name: "Sarthak",
-        image: "/exec_images/sarthak.png",
+        image: "/exec_images/sarthak.jpg",
         role: "Programming Captain",
       },
       {
@@ -339,12 +248,12 @@ export const board: {
       },
       {
         name: "Prathmesh",
-        image: "/exec_images/prathmesh.png",
+        image: "/exec_images/prathmesh.jpg",
         role: "Director of Visuals Production",
       },
       {
         name: "Olivia",
-        image: "/exec_images/olivia.png",
+        image: "/exec_images/olivia.jpg",
         role: "Funding Manager",
       },
       {
@@ -552,7 +461,6 @@ export const press: {
   date?: string
   summary: string
   href?: string
-  image?: string
 }[] = [
   {
     title: "Code4Hope Hosts \"Hack to Business\" Workshop at HackJPS 2025",
@@ -570,7 +478,6 @@ export const press: {
     summary:
       "Cheddar's Young Innovators series features Warhawks students Vivek Isukapalli and Priya Abiram and VisualEyes, the AI-powered hat they built to give blind and low-vision users spatial awareness.",
     href: "https://cheddar.com/media/first-team-warhawks-creates-device-to-help-aid-the-blind",
-    image: visualEyesImage,
   },
   {
     title: "Award-winning J.P. Stevens High School FIRST Robotics team honored",
@@ -584,7 +491,6 @@ export const press: {
     // first published. Listed once rather than twice — two cards under an
     // identical headline read as a bug, not as two outlets:
     // https://www.tapinto.net/towns/edison/sections/education/articles/award-winning-j-p-stevens-high-school-first-robotics-team-honored
-    image: senatorDiegnanImage,
   },
   {
     title: "Supporting the Future of Innovation and STEM",
@@ -598,35 +504,6 @@ export const press: {
 ]
 
 // ─────────────────────────────────────────────────────────────
-// Robot spec sheet.
-//
-// ⚠ EMPTY ON PURPOSE. The previous values here (118 lb, 4.8 s cycle,
-// 14,208 lines of code) were invented placeholders and were being
-// rendered on the front page as fact. Fill these in with the real
-// machine's figures and they will appear; leave one `null` and that
-// card is simply not rendered. Nothing fabricated ships.
-// ─────────────────────────────────────────────────────────────
-
-export const robot: {
-  /** e.g. "Sentinel" or "2027 competition robot". Shown as the photo's
-   *  caption. Leave null and the caption row is not rendered at all —
-   *  do NOT put a game title here. A hard-coded game name is what made
-   *  the old Season section go stale the moment the season ended. */
-  name: string | null
-  photo: string | null
-  specs: { label: string; value: string }[]
-} = {
-  name: null,
-  photo: null,
-  specs: [
-    // { label: "Drivetrain", value: "Swerve" },
-    // { label: "Weight", value: "118 lb" },
-    // { label: "Top speed", value: "16.2 ft/s" },
-    // { label: "Language", value: "Java" },
-  ],
-}
-
-// ─────────────────────────────────────────────────────────────
 // Section accents. One green family, separated by lightness.
 // Used ONLY on the index numeral, its rule, and small marks.
 // ─────────────────────────────────────────────────────────────
@@ -634,8 +511,6 @@ export const robot: {
 export const sectionColor = {
   about: "var(--c-about)",
   impact: "var(--c-about)",
-  build: "var(--c-season)",
-  events: "var(--c-events)",
   team: "var(--c-team)",
   sponsors: "var(--c-sponsors)",
   press: "var(--c-press)",

@@ -1,16 +1,9 @@
 import * as React from "react"
-import { Calendar, Search } from "lucide-react"
+import { Search } from "lucide-react"
 
 import { Input } from "@/components/ui/input"
 import { Reveal } from "@/components/site/Reveal"
 import { sectionColor } from "@/data/site"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
 import { galleryImages } from "@/data/gallery"
 import { Seo } from "@/components/site/Seo"
 
@@ -29,7 +22,15 @@ const months = [
   "July", "August", "September", "October", "November", "December",
 ]
 
-const years = ["All Years", "2024", "2023", "2022", "2021"]
+// From the data, newest first, so a new photo's year shows up on its own.
+const years = [
+  "All Years",
+  ...[...new Set(galleryImages.map((i) => String(i.year)))].sort().reverse(),
+]
+
+// Matches the Input beside it.
+const selectClass =
+  "h-8 shrink-0 rounded-lg border border-input bg-input/30 px-2.5 text-base outline-none transition-colors focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 md:text-sm"
 
 function GalleryImage({
   src,
@@ -132,38 +133,29 @@ export function GalleryPage() {
               />
             </div>
 
-            <Select
+            {/* Native selects: right picker on every phone, and no
+                popover library in the bundle for two short lists. */}
+            <select
+              aria-label="Year"
               value={selectedYear}
-              onValueChange={(v) => setSelectedYear(v ?? "All Years")}
+              onChange={(e) => setSelectedYear(e.target.value)}
+              className={selectClass}
             >
-              <SelectTrigger className="w-auto shrink-0 md:w-[140px]">
-                <Calendar className="text-muted-foreground mr-1 hidden size-4 md:block" />
-                <SelectValue placeholder="Year" />
-              </SelectTrigger>
-              <SelectContent>
-                {years.map((year) => (
-                  <SelectItem key={year} value={year}>
-                    {year}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              {years.map((year) => (
+                <option key={year}>{year}</option>
+              ))}
+            </select>
 
-            <Select
+            <select
+              aria-label="Month"
               value={selectedMonth}
-              onValueChange={(v) => setSelectedMonth(v ?? "All Months")}
+              onChange={(e) => setSelectedMonth(e.target.value)}
+              className={selectClass}
             >
-              <SelectTrigger className="w-auto shrink-0 md:w-[160px]">
-                <SelectValue placeholder="Month" />
-              </SelectTrigger>
-              <SelectContent>
-                {months.map((month) => (
-                  <SelectItem key={month} value={month}>
-                    {month}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+              {months.map((month) => (
+                <option key={month}>{month}</option>
+              ))}
+            </select>
           </div>
 
           {filteredImages.length > 0 ? (

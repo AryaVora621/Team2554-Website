@@ -1,4 +1,5 @@
-@import "tailwindcss";
+@import "tailwindcss" source("../src");
+@source "../index.html";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 @import "@fontsource-variable/inter";
@@ -224,15 +225,14 @@
   background-color: color-mix(in oklch, var(--foreground) 3%, transparent);
 }
 
-/* Scroll reveal. Only hides once JS has confirmed it can reveal
-   again — see Reveal.tsx. Without the .reveal-armed gate the
-   content stays invisible forever for print, crawlers, and
-   screenshots, which is what the live site does today. */
-.reveal-armed .reveal {
+/* Scroll reveal. Reveal.tsx adds .reveal-hidden only to content that
+   starts below the fold, after JS runs, so no-JS visitors, crawlers and
+   the prerendered first screen never see hidden content. */
+.reveal-hidden {
   opacity: 0;
   transform: translateY(14px);
 }
-.reveal-armed .reveal.in {
+.reveal-hidden.reveal-in {
   opacity: 1;
   transform: none;
   transition:
@@ -242,7 +242,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .hero-rise > * { animation: none; }
-  .reveal-armed .reveal { opacity: 1; transform: none; transition: none; }
+  .reveal-hidden { opacity: 1; transform: none; transition: none; }
 }
 
 /* ── Section accents ─────────────────────────────────────────────
@@ -265,7 +265,6 @@
      different lightness — derived, never invented. */
   --c-about:    oklch(0.871 0.15 154.45);   /* green-300 */
   --c-season:   oklch(0.792 0.209 151.71);  /* green-400 */
-  --c-events:   oklch(0.723 0.192 149.58);  /* green-500 */
   --c-team:     oklch(0.627 0.194 149.21);  /* green-600 */
   --c-sponsors: oklch(0.792 0.209 151.71);  /* green-400 */
   --c-press:    oklch(0.723 0.192 149.58);  /* green-500 */
