@@ -93,7 +93,7 @@ export function TeamPage() {
             {board.map((group) => (
               <div key={group.group}>
                 <Reveal>
-                  <h2 className="eyebrow accent-text text-center">{group.group}</h2>
+                  <h2 className="eyebrow accent-text">{group.group}</h2>
                 </Reveal>
                 {/* Flex-wrap rather than grid so short rows centre; widths
                     mirror the old 2/3/4-column grid minus its gaps. */}
