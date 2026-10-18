@@ -109,7 +109,7 @@ export function TeamPage() {
           {/* Legacy — every past president, names only, in columns
               ruled like the rest of the page. */}
           <Reveal className="mt-28 sm:mt-32">
-            <h2 className="eyebrow accent-text">Legacy</h2>
+            <h2 className="cta-display text-[1.75rem] sm:text-[2rem]">Legacy</h2>
             <p className="text-muted-foreground mt-3 text-sm">
               Every past president of Team 2554
             </p>
