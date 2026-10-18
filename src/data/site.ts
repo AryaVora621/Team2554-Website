@@ -156,7 +156,7 @@ export const board: {
         role: "Build President",
       },
       {
-        name: "Meer",
+        name: "Meer Patel",
         image: "/exec_images/meer.jpg",
         role: "Admin President",
       },
@@ -243,7 +243,7 @@ export const board: {
     group: "Operations",
     members: [
       {
-        name: "Aryan",
+        name: "Aryan Mittal",
         role: "Operations Programming Manager",
       },
       {
