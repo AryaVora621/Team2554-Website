@@ -4,7 +4,7 @@ import { Link } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
 import { Reveal } from "@/components/site/Reveal"
-import { board, sectionColor } from "@/data/site"
+import { board, legacyPresidents, sectionColor } from "@/data/site"
 import { Seo } from "@/components/site/Seo"
 
 function initials(name: string) {
@@ -93,11 +93,17 @@ export function TeamPage() {
             {board.map((group) => (
               <div key={group.group}>
                 <Reveal>
-                  <h2 className="eyebrow accent-text">{group.group}</h2>
+                  <h2 className="eyebrow accent-text text-center">{group.group}</h2>
                 </Reveal>
-                <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-4">
+                {/* Flex-wrap rather than grid so short rows centre; widths
+                    mirror the old 2/3/4-column grid minus its gaps. */}
+                <div className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-12">
                   {group.members.map((m, i) => (
-                    <Reveal key={`${m.name}-${m.role}`} delay={Math.min(i * 50, 200)}>
+                    <Reveal
+                      key={`${m.name}-${m.role}`}
+                      delay={Math.min(i * 50, 200)}
+                      className="w-[calc((100%-1rem)/2)] sm:w-[calc((100%-4rem)/3)] lg:w-[calc((100%-6rem)/4)]"
+                    >
                       <MemberTile member={m} />
                     </Reveal>
                   ))}
@@ -105,6 +111,22 @@ export function TeamPage() {
               </div>
             ))}
           </div>
+
+          {/* Legacy — every past president, names only. */}
+          <Reveal className="mt-28 text-center sm:mt-32">
+            <h2 className="eyebrow accent-text">Legacy</h2>
+            <p className="text-muted-foreground mt-3 text-sm">
+              Every past president of Team 2554
+            </p>
+            <dl className="mt-10 space-y-5">
+              {legacyPresidents.map((p) => (
+                <div key={p.year}>
+                  <dt className="text-sm font-semibold tracking-tight">{p.year}</dt>
+                  <dd className="text-muted-foreground mt-0.5 text-[13px]">{p.names}</dd>
+                </div>
+              ))}
+            </dl>
+          </Reveal>
 
           {/* Closing CTA — same pattern as /sponsors: two-line
               .cta-display ask, backglow, two rounded-full pills. */}

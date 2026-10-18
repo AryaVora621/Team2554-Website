@@ -349,7 +349,7 @@ export const board: {
       },
       {
         name: "Ibrahim Ahmad",
-        role: "PR Manager",
+        role: "Operations Manager",
       },
       {
         name: "Arya Vora",
@@ -361,6 +361,21 @@ export const board: {
       },
     ],
   },
+]
+
+export const legacyPresidents: { year: string; names: string }[] = [
+  { year: "2025", names: "Aditya Saini, Adi Chawathe, Anumeha Haldar" },
+  { year: "2024", names: "Sai Voruganti, Krishan Trikha, Naishadh Patel" },
+  { year: "2023", names: "Nazmin Abbasi & Vivek Isukapalli" },
+  { year: "2022", names: "Vian Miranda, Priya Abiram, Soham Chawathe" },
+  { year: "2021", names: "Ahnaf Rahim, Shivan Mukherjee, Shicharan K.S." },
+  { year: "2020", names: "Himani Vaid & Jeevanatham Murugan" },
+  { year: "2019", names: "Vipul, Neeraj" },
+  { year: "2018", names: "Samarth, Kevin" },
+  { year: "2017", names: "Samarth, Daniel" },
+  { year: "2016", names: "Adam, Eric" },
+  { year: "2015", names: "Mandev, Susan" },
+  { year: "2014", names: "Sam Mao, Nikki Huang" },
 ]
 
 /**
