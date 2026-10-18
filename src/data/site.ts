@@ -158,7 +158,7 @@ export const board: {
       {
         name: "Meer",
         image: "/exec_images/meer.jpg",
-        role: "Operations President",
+        role: "Admin President",
       },
     ],
   },
