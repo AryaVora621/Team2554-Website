@@ -272,19 +272,21 @@ export const board: {
   },
 ]
 
-export const legacyPresidents: { year: string; names: string }[] = [
-  { year: "2025", names: "Aditya Saini, Adi Chawathe, Anumeha Haldar" },
-  { year: "2024", names: "Sai Voruganti, Krishan Trikha, Naishadh Patel" },
-  { year: "2023", names: "Nazmin Abbasi & Vivek Isukapalli" },
-  { year: "2022", names: "Vian Miranda, Priya Abiram, Soham Chawathe" },
-  { year: "2021", names: "Ahnaf Rahim, Shivan Mukherjee, Shicharan K.S." },
-  { year: "2020", names: "Himani Vaid & Jeevanatham Murugan" },
-  { year: "2019", names: "Vipul, Neeraj" },
-  { year: "2018", names: "Samarth, Kevin" },
-  { year: "2017", names: "Samarth, Daniel" },
-  { year: "2016", names: "Adam, Eric" },
-  { year: "2015", names: "Mandev, Susan" },
-  { year: "2014", names: "Sam Mao, Nikki Huang" },
+/** Past presidents, newest first. `season` is the school year. */
+export const legacyPresidents: { season: string; names: string }[] = [
+  { season: "2025–2026", names: "Shridhar Garg, Medhansh Gada, Trisha Panchangmath" },
+  { season: "2024–2025", names: "Aditya Saini, Adi Chawathe, Anumeha Haldar" },
+  { season: "2023–2024", names: "Sai Voruganti, Krishan Trikha, Naishadh Patel" },
+  { season: "2022–2023", names: "Nazmin Abbasi & Vivek Isukapalli" },
+  { season: "2021–2022", names: "Vian Miranda, Priya Abiram, Soham Chawathe" },
+  { season: "2020–2021", names: "Ahnaf Rahim, Shivan Mukherjee, Shicharan K.S." },
+  { season: "2019–2020", names: "Himani Vaid & Jeevanatham Murugan" },
+  { season: "2018–2019", names: "Vipul, Neeraj" },
+  { season: "2017–2018", names: "Samarth, Kevin" },
+  { season: "2016–2017", names: "Samarth, Daniel" },
+  { season: "2015–2016", names: "Adam, Eric" },
+  { season: "2014–2015", names: "Mandev, Susan" },
+  { season: "2013–2014", names: "Sam Mao, Nikki Huang" },
 ]
 
 /**

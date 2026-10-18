@@ -95,15 +95,9 @@ export function TeamPage() {
                 <Reveal>
                   <h2 className="eyebrow accent-text">{group.group}</h2>
                 </Reveal>
-                {/* Flex-wrap rather than grid so short rows centre; widths
-                    mirror the old 2/3/4-column grid minus its gaps. */}
-                <div className="mt-6 flex flex-wrap justify-center gap-x-4 gap-y-10 sm:gap-x-8 sm:gap-y-12">
+                <div className="mt-6 grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-12 lg:grid-cols-4">
                   {group.members.map((m, i) => (
-                    <Reveal
-                      key={`${m.name}-${m.role}`}
-                      delay={Math.min(i * 50, 200)}
-                      className="w-[calc((100%-1rem)/2)] sm:w-[calc((100%-4rem)/3)] lg:w-[calc((100%-6rem)/4)]"
-                    >
+                    <Reveal key={`${m.name}-${m.role}`} delay={Math.min(i * 50, 200)}>
                       <MemberTile member={m} />
                     </Reveal>
                   ))}
@@ -112,17 +106,18 @@ export function TeamPage() {
             ))}
           </div>
 
-          {/* Legacy — every past president, names only. */}
-          <Reveal className="mt-28 text-center sm:mt-32">
+          {/* Legacy — every past president, names only, in columns
+              ruled like the rest of the page. */}
+          <Reveal className="mt-28 sm:mt-32">
             <h2 className="eyebrow accent-text">Legacy</h2>
             <p className="text-muted-foreground mt-3 text-sm">
               Every past president of Team 2554
             </p>
-            <dl className="mt-10 space-y-5">
+            <dl className="mt-8 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
               {legacyPresidents.map((p) => (
-                <div key={p.year}>
-                  <dt className="text-sm font-semibold tracking-tight">{p.year}</dt>
-                  <dd className="text-muted-foreground mt-0.5 text-[13px]">{p.names}</dd>
+                <div key={p.season} className="border-t py-4">
+                  <dt className="accent-text text-xs font-medium tabular-nums">{p.season}</dt>
+                  <dd className="mt-1 text-sm">{p.names}</dd>
                 </div>
               ))}
             </dl>
