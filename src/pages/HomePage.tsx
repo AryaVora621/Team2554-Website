@@ -6,12 +6,14 @@ import { Button } from "@/components/ui/button"
 import { ClosingCta } from "@/components/site/ClosingCta"
 import { Hero } from "@/components/site/Hero"
 import { Seo } from "@/components/site/Seo"
+import { Stats } from "@/components/site/Stats"
 
 /**
  * The front page, in the order a visitor needs it:
  *
  *   Hero    identity
  *   About   who we are
+ *   Stats   the team in four numbers
  *   Awards  what the work has earned
  *   CTA     join / sponsor
  *
@@ -25,6 +27,7 @@ export function HomePage() {
       <Seo page="home" />
       <Hero />
       <About />
+      <Stats />
       <Awards />
       <section className="border-b">
         <div className="mx-auto w-full max-w-6xl px-6">

@@ -35,7 +35,7 @@ export function Nav() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 transition-colors duration-200",
+        "site-nav sticky top-0 z-50 transition-colors duration-200",
         scrolled ? "bg-background/80 border-b backdrop-blur-md" : "border-b border-transparent"
       )}
     >

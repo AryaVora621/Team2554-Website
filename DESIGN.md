@@ -27,7 +27,7 @@ earned. Reviewed by `/plan-design-review` on 2026-08-25.
 4. **Cards have no shadow, no gradient, no glow.** Icon tiles are flat dark
    rounded squares with a plain icon. Never a gradient tile. One sanctioned
    exception lives outside any card: `.cta-glow`, a near-subliminal radial
-   pool of `--team` behind the hero wordmark and the closing-CTA buttons (18%
+   pool of `--team` behind the hero robot and the closing-CTA buttons (18%
    at the core, gone by about 70%). It marks the ask; it appears nowhere else.
 5. **Every panel leads with a number**, set large, heavy, and `tabular-nums`.
 6. **Pills carry metadata** — rounded-full, hairline, 12px.
@@ -125,7 +125,8 @@ lg  1024px  Full nav replaces the menu sheet; board grid 4 columns; About splits
 ## Components
 
 - `src/components/site/` holds the page sections (Hero, Nav, Footer, About,
-  Awards, SponsorStrip, ClosingCta, ImageSlot, Reveal, Seo, Hawk).
+  Awards, Stats, SponsorStrip, ClosingCta, RobotStage, Lightbox, ImageSlot,
+  Reveal, Seo, Hawk).
 - `src/components/ui/` holds the generic primitives (Button, Input, Sheet).
 
 There is no separate card or chip library. Anything that looks like a card
@@ -146,7 +147,7 @@ page.
 | `/awards` | The full award history. |
 | `/press` | Every article, each linked to the real thing. |
 | `/sponsors` | Who backs us and how to become a sponsor. |
-| `/gallery` | Photos, searchable and filterable by date. |
+| `/gallery` | Photos, searchable and filterable by date; a photo opens full-size. |
 | `/join` | Recruiting status. |
 | `/info` | Every link and contact in one place. |
 
@@ -158,8 +159,9 @@ build also writes `404.html` and `sitemap.xml`.
 
 | Section | Page | Audience | Job | Layout |
 |---|---|---|---|---|
-| Hero | `/` | both | Identify + two paths | The Warhawks wordmark centred on an empty canvas, two actions beneath (solid `--team` primary + hairline secondary). |
+| Hero | `/` | both | Identify + two paths | The Warhawks wordmark and two actions (solid `--team` primary + hairline secondary) over the robot drawing. |
 | About | `/` | both | Who we are | Sponsor strip, a two-tone statement, the team photo. |
+| Stats | `/` | sponsor | Scale at a glance | Four numerals in a hairline-ruled row, every one derived from `data/site.ts`. |
 | Awards | `/` | sponsor | Credibility | The five newest awards as a ledger, linking to `/awards`. |
 | Closing CTA | every page | both | Convert | `<ClosingCta>`: two lines, two pill buttons. |
 | Story, history, subteams | `/about` | recruit | Show the work | Split rows: heading left, lead and copy right. |
@@ -184,10 +186,41 @@ the derived figures survived the change, the chart did not.)
 
 ## Motion
 
-150ms hover. The hero rises in once (500ms, staggered), and sections below
-the fold fade up once as they scroll into view (`<Reveal>`, 600ms), both on
-`cubic-bezier(0.16, 1, 0.3, 1)`. Everything else is hover/focus.
-`prefers-reduced-motion` disables all of it.
+One piece of motion is the centrepiece: the hero robot. Everything else stays
+quiet so it reads as the one moving thing on the page.
+
+- **Hero robot.** Draws in once on load, turns slowly, follows a sideways drag
+  or the arrow keys, and raises its elevator as the page scrolls.
+- **Hero copy.** Rises in once (500ms, staggered).
+- **Sections below the fold** fade up once as they scroll in (`<Reveal>`, 600ms).
+- **Stat numerals** count up once when they scroll in.
+- **Page changes** cross-fade (140ms out, 280ms in) through the View
+  Transitions API where the browser has it.
+- Hover and focus changes take 150ms.
+
+All easing is `cubic-bezier(0.16, 1, 0.3, 1)`. Under `prefers-reduced-motion`
+the robot holds still (it still turns when dragged), numerals show their final
+value, and reveals and page transitions are off. Do not add per-card hover
+effects or more entrance animations; they are what makes a page look generated.
+
+## The hero robot
+
+`src/components/site/robot/scene.ts`, mounted by `<RobotStage>`.
+
+- It is a hairline drawing, not a render: `--muted-foreground` lines for
+  structure, the accent green only for parts that move (wheels, the elevator's
+  moving stage, the scorer's rollers). Faces are filled with `--background` so
+  hidden lines stay hidden. No lighting, no textures, no shadows.
+- three.js is fetched with `import()` after the page is idle. It must never be
+  imported at the top level of anything the pages import, or it lands in the
+  main bundle and the prerender.
+- The model is an estimate built from photos of the 2025 robot. The caption
+  under it says so. **To use real CAD:** export the robot as a `.glb`, put it in
+  `public/models/`, and replace `buildRobot()` with a `GLTFLoader` that draws
+  each mesh's edges the same way. Keep the caption honest about which robot it
+  is.
+- Without WebGL the stage removes itself and the hero is the wordmark and
+  buttons.
 
 ## Accessibility
 
