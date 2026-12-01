@@ -19,9 +19,11 @@ export const team = {
   program: "FIRST Robotics Competition",
   district: "FIRST Mid-Atlantic",
   rookieYear: 2008,
+  /** Most recent season played. Bump it each January at kickoff. */
+  latestSeason: 2026,
   tagline: "Building tomorrow's engineers today.",
   intro:
-    "The Warhawks — John P. Stevens High School's FIRST Robotics team. Every season we design, build, and compete with a brand-new robot.",
+    "The Warhawks are John P. Stevens High School's FIRST Robotics team. Every season we design, build, and compete with a brand-new robot.",
   location: "Edison, NJ",
   email: "jpsrobotics@gmail.com",
   hackathonUrl: "https://hackjps.org",
@@ -30,7 +32,7 @@ export const team = {
 }
 
 /** Seasons competed, inclusive of the rookie year. */
-export const seasonsCompeted = 2026 - team.rookieYear + 1
+export const seasonsCompeted = team.latestSeason - team.rookieYear + 1
 
 // ─────────────────────────────────────────────────────────────
 // Routes. `nav` drives the header and the footer.
@@ -90,7 +92,7 @@ export const awards: {
   },
   {
     year: 2025,
-    name: "2nd Place — District Event Finalist",
+    name: "2nd Place, District Event Finalist",
     event: "FMA District Seneca Event",
   },
   { year: 2025, name: "Quality Award", event: "FMA District Seneca Event" },
@@ -461,7 +463,7 @@ export const sponsorship = {
   ],
   /** Straight from the packet — non-cash help counts. */
   inKindNote:
-    "Non-monetary contributions count too. If your organisation would rather give materials, machining, or expertise, tell us — it may qualify for a higher sponsorship level.",
+    "Non-monetary contributions count too. If your organisation would rather give materials, machining, or expertise, tell us. It may qualify for a higher sponsorship level.",
 }
 
 // ─────────────────────────────────────────────────────────────

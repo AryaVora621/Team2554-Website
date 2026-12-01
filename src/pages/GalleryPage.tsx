@@ -50,6 +50,8 @@ function GalleryImage({
           src={src}
           alt={alt}
           loading="lazy"
+          width={960}
+          height={720}
           className="absolute inset-0 h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
         {/* Touch screens have no hover, so below md the caption is

@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { Link } from "react-router-dom"
 
 import { Button } from "@/components/ui/button"
@@ -19,13 +19,17 @@ export function Hero() {
         className="cta-glow pointer-events-none absolute top-1/2 left-1/2 h-72 w-[min(44rem,90%)] -translate-x-1/2 -translate-y-[40%] sm:h-96"
       />
       <div className="hero-rise relative mx-auto flex min-h-[26rem] w-full max-w-5xl flex-col items-center justify-center px-6 py-16 text-center sm:min-h-[34rem] sm:py-20 lg:min-h-[42rem]">
-        <img
-          src="/warhawks-logo-2-smol_orig.png"
-          alt="The Warhawks, FRC Team 2554"
-          width={1500}
-          height={236}
-          className="w-full max-w-3xl"
-        />
+        {/* The wordmark is the page heading; its alt text is what
+            screen readers and crawlers read as the h1. */}
+        <h1 className="w-full max-w-3xl">
+          <img
+            src="/warhawks-logo-2-smol_orig.png"
+            alt="The Warhawks, FRC Team 2554"
+            width={1509}
+            height={234}
+            className="w-full"
+          />
+        </h1>
 
         <div className="mt-8 flex flex-wrap justify-center gap-3 sm:mt-12">
           <Button
@@ -41,10 +45,10 @@ export function Hero() {
             size="lg"
             variant="outline"
             nativeButton={false}
-            render={<Link to="/#events" />}
+            render={<Link to="/gallery" />}
           >
             Outreach
-            <ArrowUpRight className="opacity-50" />
+            <ArrowRight className="opacity-50" />
           </Button>
         </div>
       </div>

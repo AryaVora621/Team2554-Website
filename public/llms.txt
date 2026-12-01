@@ -12,7 +12,7 @@
 - Subteams: Mechanical, Electrical, Programming, Operations
 - Mission: Empowering students to innovate and make impact through FIRST Robotics competition.
 - Contact: jpsrobotics@gmail.com (general; students answer everything sent here), jpsroboticsmarketing@gmail.com (sponsorship)
-- Contact form: https://jpsrobotics2554.org/#contact
+- Contact: https://jpsrobotics2554.org/info#contact
 - Competition record: https://www.thebluealliance.com/team/2554
 - Hackathon: https://hackjps.org
 - Documentation: https://docs.jpsrobotics2554.org

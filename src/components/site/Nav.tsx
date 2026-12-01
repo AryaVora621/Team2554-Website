@@ -41,7 +41,13 @@ export function Nav() {
     >
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center gap-6 px-6">
         <Link to="/" className="flex shrink-0 items-center">
-          <img src={warhawksLogo} alt="The Warhawks — home" className="h-10 w-auto object-contain" />
+          <img
+            src={warhawksLogo}
+            alt="The Warhawks home"
+            width={156}
+            height={60}
+            className="h-10 w-auto object-contain"
+          />
         </Link>
 
         <nav className="ml-auto hidden items-center gap-7 lg:flex">
